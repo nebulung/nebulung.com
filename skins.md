@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Skins"
-permalink: /skins/
+permalink: /skins-md-backup/
 description: "linux theme"
 ---
 
