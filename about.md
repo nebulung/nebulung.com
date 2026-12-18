@@ -7,9 +7,6 @@ description: "about"
 
 <div class="profile-wrap" align="center">
 <img style="border: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none; display: block;" src="{{ '/filez/selfie.gif' | relative_url }}" />
-<div class="typewriter-overlay">
-<span class="typewriter-text" id="tw"></span>
-</div>
 </div>
 <style>
 audio {opacity:0.25;transition: opacity 0.5s ease-in-out; }
