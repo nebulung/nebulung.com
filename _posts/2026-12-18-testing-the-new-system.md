@@ -7,8 +7,8 @@ tags: ["Misc"]
 description: ""
 ---
 
-**terminal**
-{:.test}
+**test**
+{:.codelabel}
 
 ```bash
 custom_template/debug=""
@@ -20,5 +20,3 @@ texture_format/etc2_astc=false
 shader_baker/enabled=false
 binary_format/architecture="x86_64"
 ```
-
-rr
