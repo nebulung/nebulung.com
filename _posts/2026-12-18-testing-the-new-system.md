@@ -7,13 +7,16 @@ tags: ["Misc"]
 description: ""
 ---
 
-Testing
+**terminal**
+{:.test}
 
-`custom_template/debug=""
+```bash
+custom_template/debug=""
 custom_template/release=""
 debug/export_console_wrapper=1
 binary_format/embed_pck=true
 texture_format/s3tc_bptc=true
 texture_format/etc2_astc=false
 shader_baker/enabled=false
-binary_format/architecture="x86_64"`
+binary_format/architecture="x86_64"
+```
