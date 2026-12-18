@@ -76,6 +76,8 @@ audio:hover {opacity:0.65}
 </audio>
 </div>
 
+<div class="projects-box" markdown="1">
+
 ## Projects
 
 ### [The Akralith]({{ '/akralith/' | relative_url }})
@@ -101,3 +103,5 @@ Linux desklets, dotfiles, startpages, and other small tools on [GitHub](https://
 ### Music
 
 Tracks and experiments on [SoundCloud](https://soundcloud.com/unsound-1).
+
+</div>
