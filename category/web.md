@@ -1,7 +1,8 @@
 ---
 layout: page
 title: "Category: web"
-permalink: /category/web/
+permalink: /category-web-md-backup/
+published: false
 description: Posts in the web category.
 ---
 

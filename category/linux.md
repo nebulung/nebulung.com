@@ -1,7 +1,8 @@
 ---
 layout: page
 title: "Category: linux"
-permalink: /category/linux/
+permalink: /category-linux-md-backup/
+published: false
 description: Posts in the linux category.
 ---
 

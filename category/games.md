@@ -1,7 +1,8 @@
 ---
 layout: page
 title: "Category: games"
-permalink: /category/games/
+permalink: /category-games-md-backup/
+published: false
 description: Posts in the games category.
 ---
 

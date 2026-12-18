@@ -1,7 +1,8 @@
 ---
 layout: page
 title: "Category: music"
-permalink: /category/music/
+permalink: /category-music-md-backup/
+published: false
 description: Posts in the music category.
 ---
 

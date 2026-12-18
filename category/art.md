@@ -1,7 +1,8 @@
 ---
 layout: page
 title: "Category: art"
-permalink: /category/art/
+permalink: /category-art-md-backup/
+published: false
 description: Posts in the art category.
 ---
 
