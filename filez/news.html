@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Entertainment Console</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+        :root {
+            --bg: #0d1318;
+            --cbg: #0b1014;
+            --grid-color: #04472f;
+            --grid-size: 25px;
+            --grid-thickness: 1px;
+            --primary: #00ffa699;
+            --secondary: #7d72de;
+            --accent: #e49b4e;
+            --accent2: #1a4669;
+            --accent3: #2c95e7;
+            --accent4: #4ae37d;
+            --accent5: #d65dd6;
+            --accent5-fade: #d65dd650;
+            --dim: #00ffa670;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Space Mono', 'Source Code Pro', 'Courier New', monospace;
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right,
+                    var(--grid-color) var(--grid-thickness),
+                    transparent var(--grid-thickness)),
+                linear-gradient(to bottom,
+                    var(--grid-color) var(--grid-thickness),
+                    transparent var(--grid-thickness));
+            background-size: var(--grid-size) var(--grid-size);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #00ffa680;
+            margin: 0 0 2rem 0;
+            text-shadow: 4px 4px 0 #00000060;
+        }
+
+        .panel {
+            width: 90%;
+            max-width: 850px;
+            min-height: 640px;
+            background: #0b1014 url("https://i.imgur.com/2jepPKc.png") no-repeat 0px 24px;
+            border: 1px solid #13212d99;
+            border-radius: 6px;
+            box-shadow: 6px 6px 0 #0b101480;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .titlebar {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            background: linear-gradient(to top, #0b1014 0%, #13212d70 100%);
+            font-size: 0.65rem;
+            color: var(--dim);
+            border-bottom: none;
+        }
+
+        .titlebar .buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .titlebar .btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn.close {
+            background: var(--accent2);
+        }
+
+        .btn.min {
+            background: var(--accent2);
+        }
+
+        .btn.max {
+            background: var(--accent2);
+        }
+
+        .terminal {
+            flex: 1;
+            padding: 1.7rem;
+            color: var(--dim);
+            font-size: 0.75rem;
+            line-height: 1.4;
+            overflow-y: auto;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 0.71rem;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            text-align: left;
+        }
+
+        .divider {
+            color: var(--grid-color);
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .gradient-label {
+            background: linear-gradient(to bottom, var(--accent5), var(--accent5-fade));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .music-item,
+        .podcast-item,
+        .news-item,
+        .tool-item {
+            display: block;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.3rem 0;
+            border-left: 2px solid transparent;
+            padding-left: 0.5rem;
+            transition: all 0.2s;
+            font-size: 0.9em;
+        }
+
+        .music-item:hover,
+        .podcast-item:hover,
+        .news-item:hover,
+        .tool-item:hover {
+            color: var(--accent3);
+            border-left-color: var(--accent2);
+            background: #20639730;
+            cursor: pointer;
+        }
+
+        .status {
+            color: var(--accent2);
+            font-size: 0.6rem;
+            margin-left: 1rem;
+        }
+
+        .stream-label {
+            display: flex !important;
+            font-size: 0.6rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to bottom, var(--accent5), var(--accent5-fade));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            display: none !important;
+        }
+
+        .media-player {
+            padding: 0.3rem;
+            margin-bottom: 0.5rem;
+            background: #0d131899;
+            border: 1px solid #0c1e2c;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            max-width: 100%;
+        }
+
+        .media-player .controls {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .media-player button {
+            color: var(--bg);
+            font-size: 7px;
+            border: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            opacity: 0.8;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(44, 149, 231, 0.25) 0%, transparent 60%),
+                linear-gradient(135deg,
+                    #1a4669 0%,
+                    #163650 25%,
+                    #112738 50%,
+                    #163650 75%,
+                    #1a4669 100%);
+        }
+
+        .media-player button:hover {
+            color: var(--accent3);
+            opacity: 1.0;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(44, 149, 231, 0.35) 0%, transparent 60%),
+                linear-gradient(135deg,
+                    #245a81 0%,
+                    #1f4a6b 25%,
+                    #162e45 50%,
+                    #1f4a6b 75%,
+                    #245a81 100%);
+        }
+
+        .progress-bar {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bg);
+            border: 1px dotted var(--grid-color);
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+
+        .progress-bar::-webkit-slider-runnable-track {
+            height: 4px;
+            background: linear-gradient(to right,
+                    var(--accent3) 0%,
+                    var(--accent3) var(--progress, 0%),
+                    var(--grid-color) var(--progress, 0%),
+                    var(--grid-color) 100%);
+            border-radius: 2px;
+        }
+
+        .progress-bar::-moz-range-track {
+            height: 4px;
+            border-radius: 2px;
+            border: none;
+        }
+
+        .progress-bar::-moz-range-progress {
+            height: 4px;
+            background: var(--accent3);
+            border-radius: 2px;
+        }
+
+        .progress-bar::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent3);
+            cursor: pointer;
+            border: 0px solid var(--bg);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            transition: all 0.15s ease;
+        }
+
+        .progress-bar::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg);
+            cursor: pointer;
+            border: 1px solid var(--accent2);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .time-display {
+            color: var(--dim);
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .podcast-playlist {
+            margin-top: 0.4rem;
+            padding-left: 0.6rem;
+            border-left: 1px dashed #083b27;
+        }
+
+        .podcast-playlist .episode {
+            font-size: 0.65rem;
+            padding: 0.2rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .podcast-playlist .episode:hover {
+            color: var(--accent3);
+        }
+
+        .podcast-current {
+            font-size: 0.6rem;
+            color: var(--dim);
+            margin-left: 0.5rem;
+        }
+
+        .loading {
+            color: var(--accent2);
+            font-style: italic;
+            animation: pulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                opacity: 0.6;
+            }
+            to {
+                opacity: 1.0;
+            }
+        }
+
+        .error {
+            color: var(--accent);
+            font-size: 0.6rem;
+            opacity: 0.8;
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg) 25%, rgba(4, 71, 47, 0.2) 50%, var(--bg) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 4px;
+            height: 1.2em;
+            margin: 0.2rem 0;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .media-player {
+                flex-wrap: wrap;
+                gap: 0.25rem;
+            }
+            .media-player button {
+                flex: 1;
+                min-width: 60px;
+            }
+            .progress-bar {
+                order: 3;
+                width: 100%;
+                margin: 0.25rem 0 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="panel">
+            <div class="titlebar">
+                <div class="buttons">
+                    <span class="btn close"></span>
+                    <span class="btn min"></span>
+                    <span class="btn max"></span>
+                </div>
+                <span>user@machine: ~</span>
+            </div>
+            <div class="terminal">
+                <div class="content-grid">
+                    <!-- LEFT COLUMN -->
+                    <div>
+                        <div class="section">
+                            <div class="section-header">[AUDIO STREAMS - CODING MUSIC]</div>
+
+                            <div class="stream-label">Blade Runner Radio <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="RrkrdYm3HPQ" id="yt-stream-1"></div>
+
+                            <div class="stream-label">Lofi Girl Synthwave <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="4xDzrJKXOOY" id="yt-stream-2"></div>
+
+                            <div class="stream-label">Terminal 1987 <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="gopYmb38DgM" id="yt-stream-3"></div>
+
+                            <div class="stream-label">Art of Minimal <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="UYOb37KRFqk" id="yt-stream-4"></div>
+
+                            <!-- REPLACED: Dark Cargo Mix -> Live Stream: Claude FM -->
+                            <div class="stream-label">Claude FM <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="YmQ7jRgf4f0" id="yt-stream-claude"></div>
+
+                            <!-- NEW STREAMS ADDED BELOW -->
+                            <div class="stream-label">Dark Hacker Terminal <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="YmQ7jRgf4f0" id="yt-stream-hacker"></div>
+
+                            <div class="stream-label">Coding Music <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="zAhpwwdtFII" id="yt-stream-coding"></div>
+
+                            <div class="stream-label">24/7 System Hybernation <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="WinuxggmZO4" id="yt-stream-hybernation"></div>
+
+                            <div class="stream-label">Matrix Night <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="jRnAYAfnR-4" id="yt-stream-matrix"></div>
+
+                            <div class="section-header">[AUDIO STREAMS - NEWS]</div>
+                            <div class="stream-label">CBS News <span class="status">● LIVE</span></div>
+                            <div class="yt-stream" data-video="f_o5dAaVUa8" id="yt-stream-6"></div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN -->
+                    <div>
+                        <div class="section">
+                            <div class="section-header">[PODCAST FEEDS]</div>
+                            <div id="podcast-feeds-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="youtube-players" style="display:none;"></div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        /*****************************************************************************
+         * Entertainment Console - Audio Streams & Podcast Feeds Only
+         *****************************************************************************/
+
+        const PROXIES = [
+            url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+            url => `https://cors-anywhere.herokuapp.com/${url}`,
+            url => `https://thingproxy.freeboard.io/fetch/${url}`,
+            url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+        ];
+
+        const PODCAST_FEEDS = [
+            { id: 'startalk', name: 'StarTalk Radio', url: 'https://feeds.simplecast.com/4T39_jAj' },
+            { id: 'npr', name: 'NPR News', url: 'https://feeds.npr.org/500005/podcast.xml' },
+            { id: 'pbs', name: 'PBS Newshour', url: 'https://www.pbs.org/newshour/feeds/rss/podcasts/show' },
+            { id: 'mind', name: 'Mindscape', url: 'https://feeds.libsyn.com/604590/rss' },
+            { id: 'QAA', name: 'QAA', url: 'https://feeds.soundcloud.com/users/soundcloud:users:492135420/sounds.rss' },
+        ];
+
+        const EPISODES_PER_FEED = 2;
+        const CACHE_TTL_MINUTES = 60;
+        const BACKGROUND_REFRESH_MINUTES = 60;
+
+        const audioPlayers = [];
+        const ytPlayers = {};
+        let currentPlaying = null;
+
+        async function robustFetch(url, retries = 3) {
+            const errors = [];
+            try {
+                const directResponse = await fetch(url, {
+                    mode: 'cors',
+                    headers: { 'Accept': 'application/rss+xml, application/xml, text/xml' }
+                });
+                if (directResponse.ok) return directResponse;
+            } catch (e) { errors.push(`Direct: ${e.message}`); }
+
+            for (let proxyIndex = 0; proxyIndex < PROXIES.length; proxyIndex++) {
+                for (let attempt = 0; attempt < retries; attempt++) {
+                    try {
+                        const proxyUrl = PROXIES[proxyIndex](url);
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(() => controller.abort(), 8000);
+                        const response = await fetch(proxyUrl, {
+                            signal: controller.signal,
+                            headers: { 'Accept': 'application/rss+xml, application/xml, text/xml' }
+                        });
+                        clearTimeout(timeoutId);
+                        if (response.ok) {
+                            const text = await response.text();
+                            if (text.includes('<?xml') || text.includes('<rss') || text.includes('<feed')) {
+                                return { text: () => Promise.resolve(text), ok: true };
+                            }
+                        }
+                    } catch (e) {
+                        errors.push(
+                            `Proxy ${proxyIndex + 1}, attempt ${attempt + 1}: ${e.message}`);
+                        await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+                    }
+                }
+            }
+            throw new Error(`All proxies failed: ${errors.join('; ')}`);
+        }
+
+        function compressString(str) { return str.replace(/>\s+</g, '><').replace(/\s+/g, ' ').trim(); }
+
+        async function cachedFetchXML(url, cacheKey, ttlMinutes = CACHE_TTL_MINUTES) {
+            const now = Date.now();
+            const cached = localStorage.getItem(cacheKey);
+            if (cached) {
+                try {
+                    const { timestamp, data } = JSON.parse(cached);
+                    if (now - timestamp < ttlMinutes * 60 * 1000) {
+                        return new DOMParser().parseFromString(data, "application/xml");
+                    }
+                } catch (e) { console.warn(`Cache parse error:`, e); }
+            }
+            const response = await robustFetch(url);
+            const text = await response.text();
+            const compressed = compressString(text);
+            localStorage.setItem(cacheKey, JSON.stringify({ timestamp: now, data: compressed,
+                compressed: true }));
+            return new DOMParser().parseFromString(text, "application/xml");
+        }
+
+        function fmtTime(seconds) {
+            if (!isFinite(seconds) || isNaN(seconds)) return '--:--';
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function timeAgo(pubDate) {
+            const then = new Date(pubDate);
+            if (isNaN(then)) return '';
+            const diff = (Date.now() - then.getTime()) / 1000;
+            if (diff < 60) return `${Math.floor(diff)}s ago`;
+            if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
+            if (diff < 86400) return `${Math.floor(diff/3600)}h ago`;
+            return `${Math.floor(diff/86400)}d ago`;
+        }
+
+        function makeAudioPlayerUI({ id, initialTitle = 'No episode loaded' }) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'media-player';
+            wrapper.dataset.playerId = id;
+            const controls = document.createElement('div');
+            controls.className = 'controls';
+            const playPauseBtn = document.createElement('button');
+            playPauseBtn.className = 'playpause-btn';
+            playPauseBtn.textContent = '▶';
+            const stopBtn = document.createElement('button');
+            stopBtn.className = 'stop-btn';
+            stopBtn.textContent = '⏹';
+            controls.appendChild(playPauseBtn);
+            controls.appendChild(stopBtn);
+            const progress = document.createElement('input');
+            progress.type = 'range';
+            progress.className = 'progress-bar';
+            progress.min = 0;
+            progress.max = 100;
+            progress.step = 0.1;
+            progress.value = 0;
+            const timeDisplay = document.createElement('span');
+            timeDisplay.className = 'time-display';
+            timeDisplay.textContent = '--:--';
+            const meta = document.createElement('div');
+            meta.style.display = 'flex';
+            meta.style.flexDirection = 'column';
+            meta.style.marginLeft = '0.5rem';
+            meta.style.flex = '0 0 45%';
+            const titleEl = document.createElement('div');
+            titleEl.style.fontSize = '0.6rem';
+            titleEl.style.color = 'var(--accent3)';
+            titleEl.textContent = initialTitle;
+            const currentEl = document.createElement('div');
+            currentEl.className = 'podcast-current';
+            meta.appendChild(titleEl);
+            meta.appendChild(currentEl);
+            const audio = document.createElement('audio');
+            audio.preload = 'metadata';
+            audio.style.display = 'none';
+            wrapper.appendChild(controls);
+            wrapper.appendChild(progress);
+            wrapper.appendChild(timeDisplay);
+            wrapper.appendChild(meta);
+            wrapper.appendChild(audio);
+            return { wrapper, audio, playPauseBtn, stopBtn, progress, timeDisplay, titleEl, currentEl };
+        }
+
+        function setupAudioControls(audio, playPauseBtn, stopBtn, progress, timeDisplay, playerId) {
+            let progressTimer = null;
+            playPauseBtn.addEventListener('click', () => {
+                if (!audio.src) return;
+                if (audio.paused) {
+                    for (let p of Object.values(ytPlayers)) p.player.pauseVideo();
+                    audioPlayers.forEach(({ audio: a }) => { if (a !== audio && !a.paused) a
+                        .pause(); });
+                    audio.play().catch(e => console.error);
+                } else audio.pause();
+            });
+            stopBtn.addEventListener('click', () => {
+                audio.pause();
+                audio.currentTime = 0;
+                progress.value = 0;
+                progress.style.setProperty('--progress', '0%');
+                timeDisplay.textContent = '--:--';
+                playPauseBtn.textContent = '▶';
+                currentPlaying = null;
+            });
+            audio.addEventListener('play', () => {
+                playPauseBtn.textContent = '⏸';
+                if (progressTimer) clearInterval(progressTimer);
+                progressTimer = setInterval(() => {
+                    if (audio.duration > 0) {
+                        let pct = (audio.currentTime / audio.duration) * 100;
+                        progress.value = pct;
+                        progress.style.setProperty('--progress', pct + '%');
+                        timeDisplay.textContent = fmtTime(audio.currentTime);
+                    }
+                }, 500);
+            });
+            audio.addEventListener('pause', () => {
+                playPauseBtn.textContent = '▶';
+                if (progressTimer) clearInterval(progressTimer);
+                progressTimer = null;
+            });
+            audio.addEventListener('ended', () => {
+                playPauseBtn.textContent = '▶';
+                if (progressTimer) clearInterval(progressTimer);
+                progressTimer = null;
+            });
+        }
+
+        function makeYouTubePlayerUI({ id, label = 'YouTube Stream' }) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'media-player';
+            wrapper.dataset.playerId = id;
+            const controls = document.createElement('div');
+            controls.className = 'controls';
+            const playPauseBtn = document.createElement('button');
+            playPauseBtn.textContent = '▶';
+            const stopBtn = document.createElement('button');
+            stopBtn.textContent = '⏹';
+            controls.appendChild(playPauseBtn);
+            controls.appendChild(stopBtn);
+            const progress = document.createElement('input');
+            progress.type = 'range';
+            progress.className = 'progress-bar';
+            progress.min = 0;
+            progress.max = 100;
+            progress.step = 0.1;
+            progress.value = 0;
+            const timeDisplay = document.createElement('span');
+            timeDisplay.className = 'time-display';
+            timeDisplay.textContent = '--:--';
+            const meta = document.createElement('div');
+            meta.style.display = 'flex';
+            meta.style.flexDirection = 'column';
+            meta.style.marginLeft = '0.5rem';
+            meta.style.flex = '0 0 45%';
+            const titleEl = document.createElement('div');
+            titleEl.style.fontSize = '0.6rem';
+            titleEl.style.color = 'var(--accent3)';
+            titleEl.textContent = label;
+            const currentEl = document.createElement('div');
+            currentEl.className = 'podcast-current';
+            currentEl.textContent = 'YouTube stream';
+            meta.appendChild(titleEl);
+            meta.appendChild(currentEl);
+            wrapper.appendChild(controls);
+            wrapper.appendChild(progress);
+            wrapper.appendChild(timeDisplay);
+            wrapper.appendChild(meta);
+            return { wrapper, playPauseBtn, stopBtn, progress, timeDisplay, titleEl, currentEl };
+        }
+
+        function onYouTubeIframeAPIReady() {
+            const ytNodes = document.querySelectorAll('.yt-stream');
+            ytNodes.forEach((node, idx) => {
+                const videoId = node.dataset.video;
+                const uid = `yt-player-${Date.now()}-${idx}-${Math.random()}`;
+                let label = 'YouTube Stream';
+                if (node.previousElementSibling && node.previousElementSibling.classList.contains(
+                        'stream-label'))
+                    label = node.previousElementSibling.textContent.trim();
+                const ui = makeYouTubePlayerUI({ id: uid, label });
+                node.innerHTML = '';
+                node.appendChild(ui.wrapper);
+                const iframeHolder = document.createElement('div');
+                iframeHolder.id = uid;
+                iframeHolder.style.display = 'none';
+                document.getElementById('youtube-players').appendChild(iframeHolder);
+                const player = new YT.Player(uid, {
+                    videoId,
+                    playerVars: { playsinline: 1, controls: 0, rel: 0, disablekb: 1 },
+                    events: {
+                        onReady: () => {
+                            ytPlayers[uid] = { player, ui };
+                            ui.playPauseBtn.addEventListener('click', () => {
+                                const state = player.getPlayerState();
+                                if (state === YT.PlayerState.PLAYING) player
+                                    .pauseVideo();
+                                else {
+                                    audioPlayers.forEach(({ audio }) => audio.pause());
+                                    for (let id in ytPlayers)
+                                        if (id !== uid) ytPlayers[id].player
+                                            .pauseVideo();
+                                    player.playVideo();
+                                }
+                            });
+                            ui.stopBtn.addEventListener('click', () => {
+                                player.stopVideo();
+                                ui.playPauseBtn.textContent = '▶';
+                                ui.progress.value = 0;
+                                ui.progress.style.setProperty('--progress', '0%');
+                                ui.timeDisplay.textContent = '--:--';
+                                currentPlaying = null;
+                            });
+                            setInterval(() => {
+                                try {
+                                    const dur = player.getDuration();
+                                    const cur = player.getCurrentTime();
+                                    if (isFinite(dur) && dur > 0) {
+                                        let pct = (cur / dur) * 100;
+                                        ui.progress.value = pct;
+                                        ui.progress.style.setProperty('--progress',
+                                            pct + '%');
+                                        ui.timeDisplay.textContent = fmtTime(cur);
+                                    }
+                                } catch (e) {}
+                            }, 1000);
+                        },
+                        onStateChange: (e) => {
+                            if (e.data === YT.PlayerState.PLAYING) {
+                                ui.playPauseBtn.textContent = '⏸';
+                                currentPlaying = { type: 'yt', id: uid };
+                            }
+                            if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState
+                                .ENDED)
+                                ui.playPauseBtn.textContent = '▶';
+                        }
+                    }
+                });
+            });
+        }
+
+        async function loadPodcasts() {
+            const container = document.getElementById('podcast-feeds-container');
+            if (!container) return;
+            container.innerHTML = '<div class="loading">Loading podcast feeds...</div>';
+            const results = await Promise.allSettled(PODCAST_FEEDS.map(async feed => {
+                const feedBox = document.createElement('div');
+                feedBox.style.marginBottom = '1rem';
+                const header = document.createElement('div');
+                header.className = 'stream-label';
+                header.textContent = feed.name;
+                feedBox.appendChild(header);
+                const playerId = `pod-audio-${feed.id}`;
+                const ui = makeAudioPlayerUI({ id: playerId, initialTitle: `${feed.name} — loading...` });
+                feedBox.appendChild(ui.wrapper);
+                const playlist = document.createElement('div');
+                playlist.className = 'podcast-playlist';
+                playlist.innerHTML = '<div class="loading">Loading episodes...</div>';
+                feedBox.appendChild(playlist);
+                const { audio, playPauseBtn, stopBtn, progress, timeDisplay, titleEl, currentEl } = ui;
+                audioPlayers.push({ audio, containerId: playerId, ui });
+                setupAudioControls(audio, playPauseBtn, stopBtn, progress, timeDisplay, playerId);
+                try {
+                    const xml = await cachedFetchXML(feed.url, `podcast-${feed.id}`);
+                    let items = Array.from(xml.querySelectorAll('item'));
+                    if (!items.length) items = Array.from(xml.querySelectorAll('entry'));
+                    if (!items.length) throw new Error('No episodes');
+                    titleEl.textContent = feed.name;
+                    playlist.innerHTML = '';
+                    items.slice(0, EPISODES_PER_FEED).forEach(item => {
+                        const epTitle = item.querySelector('title')?.textContent.trim() || 'Episode';
+                        const pubNode = item.querySelector('pubDate, updated, published');
+                        const pubDate = pubNode ? pubNode.textContent : '';
+                        let audioUrl = item.querySelector('enclosure')?.getAttribute('url') ||
+                            item.querySelector('media\\:content')?.getAttribute('url') ||
+                            item.querySelector('link[rel="enclosure"]')?.getAttribute('href');
+                        if (!audioUrl) {
+                            const match = item.innerHTML.match(
+                                /https?:\/\/[^'">\s]+\.mp3(\?[^'">\s]*)?/i);
+                            if (match) audioUrl = match[0];
+                        }
+                        const epRow = document.createElement('div');
+                        epRow.className = 'episode';
+                        epRow.innerHTML =
+                            `<div>${epTitle}</div><div class="status">${pubDate ? timeAgo(pubDate) : ''}</div>`;
+                        if (audioUrl) epRow.addEventListener('click', () => {
+                            audio.src = audioUrl;
+                            titleEl.textContent = `${feed.name} — ${epTitle}`;
+                            currentEl.textContent = pubDate ? timeAgo(pubDate) : 'Now';
+                            for (let p of Object.values(ytPlayers)) p.player.pauseVideo();
+                            audio.play().catch(e => console.error);
+                        });
+                        else epRow.style.opacity = '0.5';
+                        playlist.appendChild(epRow);
+                    });
+                } catch (e) {
+                    playlist.innerHTML = `<div class="error">Failed: ${e.message}</div>`;
+                    titleEl.textContent = `${feed.name} — error`;
+                }
+                return feedBox;
+            }));
+            container.innerHTML = '';
+            results.forEach(r => { if (r.status === 'fulfilled') container.appendChild(r.value); });
+        }
+
+        window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+        (async function init() {
+            await loadPodcasts();
+        })();
+    </script>
+</body>
+</html>

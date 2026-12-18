@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Podcast Flow | Dark Material Feed</title>
+  <!-- Material Icons + Roboto (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Simple CSS reset & custom styles -->
+  <style>
+        * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #121212;
+      font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #e0e0e0;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* main container — FULL WIDTH on all browsers */
+    .app-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 32px 16px;
+      /* Firefox fix: ensure block layout expands */
+      display: block;
+    }
+
+    /* (rest of scrollbar, top-bar, etc stays identical) */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1e1e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 8px;
+    }
+
+    /* top bar unchanged */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #2c2c2c;
+      width: 100%;
+    }
+    .logo-area h1 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      background: linear-gradient(135deg, #ffffff, #b0b0ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo-area p {
+      font-size: 0.75rem;
+      color: #9e9e9e;
+      font-weight: 400;
+    }
+    .material-icons.icon-btn {
+      color: #e0e0e0;
+      background: #2c2c2c;
+      padding: 8px;
+      border-radius: 28px;
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .search-section {
+      margin-bottom: 24px;
+      width: 100%;
+    }
+    .material-search {
+      display: flex;
+      align-items: center;
+      background: #1f1f1f;
+      border-radius: 28px;
+      padding: 4px 16px;
+      border: 1px solid #333;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .material-search:focus-within {
+      border-color: #bb86fc;
+      box-shadow: 0 0 0 2px rgba(187, 134, 252, 0.2);
+    }
+    .material-search .material-icons {
+      color: #9e9e9e;
+      margin-right: 12px;
+      font-size: 20px;
+    }
+    .material-search input {
+      background: transparent;
+      border: none;
+      padding: 12px 0;
+      font-size: 1rem;
+      font-family: 'Roboto', sans-serif;
+      color: #f0f0f0;
+      width: 100%;
+      outline: none;
+    }
+    .material-search input::placeholder {
+      color: #6b6b6b;
+      font-weight: 400;
+    }
+
+    .podcast-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .episode-card {
+      background: #1e1e1e;
+      border-radius: 20px;
+      padding: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid #2a2a2a;
+      width: 100%;
+    }
+    .episode-card:active {
+      transform: scale(0.99);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .episode-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+    .duration {
+      font-family: monospace;
+      font-size: 0.75rem;
+      background: #2c2c2c;
+      padding: 4px 10px;
+      border-radius: 20px;
+      color: #b9b9ff;
+      font-weight: 500;
+    }
+
+    .podcast-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: #b0b0b0;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .podcast-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .podcast-name .material-icons {
+      font-size: 16px;
+      color: #bb86fc;
+    }
+    .episode-date {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .description {
+      font-size: 0.85rem;
+      color: #c7c7c7;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .material-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(187, 134, 252, 0.12);
+      padding: 8px 16px;
+      border-radius: 32px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #cfb6ff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Roboto', sans-serif;
+    }
+    .material-btn .material-icons {
+      font-size: 18px;
+    }
+    .material-btn:hover, .material-btn:focus {
+      background: rgba(187, 134, 252, 0.25);
+    }
+    .material-btn:active {
+      background: rgba(187, 134, 252, 0.35);
+    }
+    .outline-btn {
+      background: transparent;
+      border: 1px solid #3a3a3a;
+      color: #dddddd;
+    }
+    .outline-btn .material-icons {
+      color: #c0c0c0;
+    }
+
+    .status-message {
+      text-align: center;
+      padding: 48px 20px;
+      background: #1a1a1a;
+      border-radius: 28px;
+      color: #9e9e9e;
+      width: 100%;
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 3px solid #2c2c2c;
+      border-top-color: #bb86fc;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .snackbar {
+      visibility: hidden;
+      min-width: 200px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 28px;
+      padding: 12px 24px;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      background-color: rgba(40, 40, 40, 0.95);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    @media (max-width: 500px) {
+      .snackbar {
+        white-space: normal;
+        text-align: center;
+        min-width: 160px;
+        font-size: 0.8rem;
+      }
+    }
+    .snackbar.show {
+      visibility: visible;
+      animation: fadeInOut 2s ease;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; bottom: 10px; }
+      15% { opacity: 1; bottom: 30px; }
+      85% { opacity: 1; bottom: 30px; }
+      100% { opacity: 0; bottom: 10px; visibility: hidden; }
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #6a6a6a;
+      width: 100%;
+    }
+    a {
+      color: #bb86fc;
+      text-decoration: none;
+    }
+    @media (max-width: 480px) {
+      .app-container {
+        padding: 16px 12px 24px;
+      }
+      .material-btn {
+        padding: 6px 12px;
+      }
+      .snackbar {
+        white-space: normal;
+        max-width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Material Top Bar -->
+  <div class="top-bar">
+    <div class="logo-area">
+      <h1>PodcastFlow2</h1>
+      <p>curated audio · dark material feed</p>
+    </div>
+    <span class="material-icons icon-btn">rss_feed</span>
+  </div>
+
+  <!-- Search Filter -->
+  <div class="search-section">
+    <div class="material-search">
+      <span class="material-icons">search</span>
+      <input type="text" id="searchInput" placeholder="Filter episodes by title, podcast, or topic..." autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Podcast Feed Container (dynamic cards) -->
+  <div id="podcastFeed" class="podcast-feed">
+    <!-- loading state injected via JS -->
+    <div class="status-message">
+      <div class="loading-spinner"></div>
+      <div>Loading fresh episodes...</div>
+    </div>
+  </div>
+  <footer>
+    <span>🎧 Material Design • Open podcast standards</span>
+  </footer>
+</div>
+
+<!-- Snackbar Toast -->
+<div id="snackbar" class="snackbar">✨ Added to queue</div>
+
+<script>
+  // ---------- MOCK PODCAST FEED DATA (standards-compliant structure) ----------
+  // Represents a rich podcast feed with episodes following RSS-like fields.
+  const rawPodcastFeed = [
+    {
+      id: "ep1",
+      podcastName: "Darknet Diaries",
+      episodeTitle: "The Xbox Underground",
+      duration: "52:14",
+      releaseDate: "2025-02-10",
+      description: "A deep dive into the hacker ring that infiltrated Xbox Live and Microsoft’s internal network. Material design meets true cybercrime storytelling.",
+      audioUrl: "#",
+      artwork: null
+    },
+    {
+      id: "ep2",
+      podcastName: "Material Matters",
+      episodeTitle: "Design Systems in the Dark Era",
+      duration: "38:22",
+      releaseDate: "2025-02-18",
+      description: "Exploring how Material Design evolves with dark mode, dynamic color, and accessible theming for modern mobile experiences.",
+      audioUrl: "#",
+    },
+    {
+      id: "ep3",
+      podcastName: "Syntax.fm",
+      episodeTitle: "Web Components & Podcast Players",
+      duration: "01:04:10",
+      releaseDate: "2025-02-14",
+      description: "Wes and Scott talk about building accessible audio players and embedding podcast feeds using vanilla JS. Standards FTW.",
+      audioUrl: "#",
+    },
+    {
+      id: "ep4",
+      podcastName: "The AI Breakdown",
+      episodeTitle: "Generative Audio & Synthetic Hosts",
+      duration: "45:03",
+      releaseDate: "2025-02-20",
+      description: "Can AI generate compelling podcast episodes? We test the frontier of voice synthesis and ethical considerations.",
+      audioUrl: "#",
+    },
+    {
+      id: "ep5",
+      podcastName: "Tech Won't Save Us",
+      episodeTitle: "Material Design vs. The Web",
+      duration: "59:47",
+      releaseDate: "2025-02-05",
+      description: "Is Google’s design language truly open? A critical look at design systems and mobile web standards.",
+      audioUrl: "#",
+    },
+    {
+      id: "ep6",
+      podcastName: "Dark Mode Dispatch",
+      episodeTitle: "UI/UX for Night Owls",
+      duration: "29:31",
+      releaseDate: "2025-02-19",
+      description: "Best practices for high-contrast, dark-themed interfaces, following WCAG and material guidelines.",
+      audioUrl: "#",
+    }
+  ];
+
+  // helper: format relative date (just show friendly or YYYY-MM-DD)
+  function formatDate(dateString) {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString;
+    const now = new Date();
+    const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+    if (diffDays === 0) return "Today";
+    if (diffDays === 1) return "Yesterday";
+    if (diffDays < 7) return `${diffDays} days ago`;
+    return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  // format duration helper: ensure mm:ss or hh:mm:ss displays neatly
+  function formatDuration(dur) {
+    return dur; // already nicely formatted in mock, but we keep generic
+  }
+
+  // Snackbar feedback system
+  function showSnackbar(message) {
+    const snack = document.getElementById('snackbar');
+    if (!snack) return;
+    snack.textContent = message || '✓ Action completed';
+    snack.classList.add('show');
+    setTimeout(() => {
+      snack.classList.remove('show');
+      // restore default message for next calls
+      setTimeout(() => { if(snack.textContent !== '✨ Added to queue') snack.textContent = '✨ Added to queue'; }, 300);
+    }, 2000);
+  }
+
+  // render podcast cards based on filter query
+  function renderFeed(filterText = "") {
+    const feedContainer = document.getElementById('podcastFeed');
+    if (!feedContainer) return;
+    
+    const lowerFilter = filterText.toLowerCase().trim();
+    let filteredEpisodes = [...rawPodcastFeed];
+    
+    if (lowerFilter !== "") {
+      filteredEpisodes = rawPodcastFeed.filter(ep => 
+        ep.episodeTitle.toLowerCase().includes(lowerFilter) ||
+        ep.podcastName.toLowerCase().includes(lowerFilter) ||
+        ep.description.toLowerCase().includes(lowerFilter)
+      );
+    }
+    
+    if (filteredEpisodes.length === 0) {
+      feedContainer.innerHTML = `
+        <div class="status-message">
+          <span class="material-icons" style="font-size: 48px; color:#777;">podcasts</span>
+          <p style="margin-top: 12px;">No matching episodes found.<br>Try another keyword ✨</p>
+        </div>
+      `;
+      return;
+    }
+    
+    // Build cards dynamically with Material Design elements
+    const cardsHTML = filteredEpisodes.map(ep => {
+      const releaseDateFormatted = formatDate(ep.releaseDate);
+      // encode safe ID for event listeners (use data-id)
+      return `
+        <div class="episode-card" data-episode-id="${ep.id}" data-episode-title="${escapeHtml(ep.episodeTitle)}" data-podcast-name="${escapeHtml(ep.podcastName)}">
+          <div class="card-header">
+            <span class="episode-title">${escapeHtml(ep.episodeTitle)}</span>
+            <span class="duration">${ep.duration}</span>
+          </div>
+          <div class="podcast-meta">
+            <div class="podcast-name">
+              <span class="material-icons">mic</span>
+              <span>${escapeHtml(ep.podcastName)}</span>
+            </div>
+            <div class="episode-date">
+              <span class="material-icons" style="font-size: 14px;">schedule</span>
+              <span>${releaseDateFormatted}</span>
+            </div>
+          </div>
+          <div class="description">${escapeHtml(ep.description)}</div>
+          <div class="action-row">
+            <button class="material-btn play-btn" data-id="${ep.id}" data-action="play">
+              <span class="material-icons">play_arrow</span> Play
+            </button>
+            <button class="material-btn outline-btn download-btn" data-id="${ep.id}" data-action="download">
+              <span class="material-icons">download</span> Download
+            </button>
+            <button class="material-btn outline-btn more-btn" data-id="${ep.id}" data-action="more">
+              <span class="material-icons">more_vert</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    feedContainer.innerHTML = cardsHTML;
+    
+    // attach event listeners to all dynamic interactive buttons
+    attachCardEventListeners();
+  }
+  
+  // simple XSS escape
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+  
+  // attach listeners to dynamically generated buttons
+  function attachCardEventListeners() {
+    // Play buttons
+    document.querySelectorAll('.play-btn').forEach(btn => {
+      btn.removeEventListener('click', handlePlay);
+      btn.addEventListener('click', handlePlay);
+    });
+    // Download buttons
+    document.querySelectorAll('.download-btn').forEach(btn => {
+      btn.removeEventListener('click', handleDownload);
+      btn.addEventListener('click', handleDownload);
+    });
+    // More buttons (contextual)
+    document.querySelectorAll('.more-btn').forEach(btn => {
+      btn.removeEventListener('click', handleMore);
+      btn.addEventListener('click', handleMore);
+    });
+  }
+  
+  // handlers with snackbar feedback & standards-compliant console info
+  function handlePlay(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const episodeId = btn.getAttribute('data-id');
+    const episode = rawPodcastFeed.find(ep => ep.id === episodeId);
+    if (episode) {
+      // simulate streaming/play action
+      console.log(`[PLAY] ${episode.podcastName} - ${episode.episodeTitle} (${episode.duration})`);
+      showSnackbar(`▶️ Playing: ${episode.episodeTitle.substring(0, 40)}`);
+      // In real app you'd trigger audio. For demonstration, we just toast.
+      // Additional: could create an <audio> element, but to keep demo clean we simulate.
+    } else {
+      showSnackbar(`⚠️ Episode not ready`);
+    }
+  }
+  
+  function handleDownload(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const episodeId = btn.getAttribute('data-id');
+    const episode = rawPodcastFeed.find(ep => ep.id === episodeId);
+    if (episode) {
+      console.log(`[DOWNLOAD] ${episode.episodeTitle} requested.`);
+      showSnackbar(`📥 Downloading: ${episode.episodeTitle.substring(0, 35)}`);
+      // In a real PWA, you'd use cache API or trigger download.
+    } else {
+      showSnackbar(`Download failed`);
+    }
+  }
+  
+  function handleMore(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const episodeId = btn.getAttribute('data-id');
+    const episode = rawPodcastFeed.find(ep => ep.id === episodeId);
+    if (episode) {
+      console.log(`[MORE] options for ${episode.episodeTitle}`);
+      showSnackbar(`🔖 More options: share, queue, details`);
+      // Expandable menu could be added, but snackbar demonstrates interactivity.
+    }
+  }
+  
+  // Search debounce for better performance
+  let debounceTimer;
+  function onSearchInput(event) {
+    clearTimeout(debounceTimer);
+    const val = event.target.value;
+    debounceTimer = setTimeout(() => {
+      renderFeed(val);
+    }, 280);
+  }
+  
+  // initial load and attach search listener
+  document.addEventListener('DOMContentLoaded', () => {
+    // simulate loading (tiny delay to show loading experience? but we can just render immediately)
+    // For realism, we quickly render after a micro delay.
+    const feedContainer = document.getElementById('podcastFeed');
+    if (feedContainer) {
+      // show loading briefly? but we already have mock data; directly render.
+      renderFeed('');
+    }
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', onSearchInput);
+    }
+  });
+  
+  // optional: add service worker? not needed for demo, but code is standards compliant and accessible.
+  // also adding material ripple-like hint: cards have active transform.
+</script>
+</body>
+</html>
