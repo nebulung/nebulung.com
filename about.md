@@ -88,9 +88,9 @@ A parchment-styled grimoire in 29 chapters — Ether, Xal'tharoth the Devourer, 
 
 A Matrix fan-game guide and character site.
 
-### [Games]({{ '/games/' | relative_url }})
+### Games
 
-Browser games in progress, playable inline — Arcology, Crash Override 1995, Neuromesh, and more. Finished games live on [itch.io](https://nebulung.itch.io), including [Y'all](https://nebulung.itch.io/yall), a Backrooms found-footage horror game.
+Finished games live on [itch.io](https://nebulung.itch.io), including [Y'all](https://nebulung.itch.io/yall), a Backrooms found-footage horror game.
 
 ### [Themes]({{ '/skins/' | relative_url }})
 
