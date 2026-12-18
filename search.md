@@ -8,8 +8,8 @@ description: Search posts on nebulung.com.
 # Search
 
 <form id="search-form" role="search">
-  <input class="search-input" type="text" id="search-box" name="q" placeholder="search posts" aria-label="Search posts">
-  <input class="search-button" type="submit" value="go">
+<input class="search-input" type="text" id="search-box" name="q" placeholder="search posts" aria-label="Search posts">
+<input class="search-button" type="submit" value="go">
 </form>
 
 <div id="search-results"></div>

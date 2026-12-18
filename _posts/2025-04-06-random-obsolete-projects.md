@@ -128,11 +128,11 @@ htmly_type: post
 </style>
 
 <div class="hacker-text">
-  <video autoplay muted loop playsinline>
-    <source src="https://i.imgur.com/JpPH2kS.mp4" type="video/mp4">
+<video autoplay muted loop playsinline>
+<source src="https://i.imgur.com/JpPH2kS.mp4" type="video/mp4">
     Your browser does not support the video tag.
-  </video>
-  <pre id="terminal-output"></pre>
+</video>
+<pre id="terminal-output"></pre>
 </div>
 
 <script>

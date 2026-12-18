@@ -404,47 +404,47 @@ description: "Hacker Game"
 </style>
 
 <div id="coWrap">
-  <div id="coToolbar">
-    <span id="coToolbarTitle">crash override // 1995</span>
-    <div id="coSpacer"></div>
-    <span id="coTime">0:00 / 0:00</span>
-    <div id="coControls">
-      <button class="co-tbtn" id="coPrevBtn" title="Previous track"><span class="co-tbar"></span><span class="co-tri-left"></span></button>
-      <button class="co-tbtn" id="coPlayBtn" title="Play/Pause"><span class="co-tri-play"></span></button>
-      <button class="co-tbtn" id="coNextBtn" title="Next track"><span class="co-tri-right"></span><span class="co-tbar"></span></button>
-    </div>
-    <input type="range" id="coVolSlider" min="0" max="100" value="20" title="Volume">
-  </div>
-  <div id="coShell">
-    <div id="coColumns">
-      <div id="coLeft">
-        <div id="coSceneLabelArea">
-          <span id="coSceneLabel"></span>
-          <button id="coStatsToggle" class="stats-toggle">[STATS]</button>
-        </div>
-        <div id="coStatsPanel">
-          <div class="stats-row">
-            <span class="stats-item">REPUTATION: <span id="coStatReputation">—</span></span>
-            <span class="stats-item">MOM: <span id="coStatMom">0%</span>
-              <div class="meter"><div class="meter-fill" id="coMomMeter"></div></div>
-            </span>
-          </div>
-          <div class="stats-row">
-            <span class="stats-item">ENDINGS: <span id="coStatEndings">0/6</span></span>
-            <span class="stats-item">NOTEBOOK: <span id="coStatNotebook">✗</span></span>
-          </div>
-          <div class="stats-row">
-            <span class="stats-item">HANDLE: <span id="coStatHandle">—</span></span>
-          </div>
-        </div>
-        <div id="coSceneText"></div>
-        <div id="coChoices"></div>
-      </div>
-      <div id="coRight">
-        <div id="coImagePlaceholder"></div>
-      </div>
-    </div>
-  </div>
+<div id="coToolbar">
+<span id="coToolbarTitle">crash override // 1995</span>
+<div id="coSpacer"></div>
+<span id="coTime">0:00 / 0:00</span>
+<div id="coControls">
+<button class="co-tbtn" id="coPrevBtn" title="Previous track"><span class="co-tbar"></span><span class="co-tri-left"></span></button>
+<button class="co-tbtn" id="coPlayBtn" title="Play/Pause"><span class="co-tri-play"></span></button>
+<button class="co-tbtn" id="coNextBtn" title="Next track"><span class="co-tri-right"></span><span class="co-tbar"></span></button>
+</div>
+<input type="range" id="coVolSlider" min="0" max="100" value="20" title="Volume">
+</div>
+<div id="coShell">
+<div id="coColumns">
+<div id="coLeft">
+<div id="coSceneLabelArea">
+<span id="coSceneLabel"></span>
+<button id="coStatsToggle" class="stats-toggle">[STATS]</button>
+</div>
+<div id="coStatsPanel">
+<div class="stats-row">
+<span class="stats-item">REPUTATION: <span id="coStatReputation">—</span></span>
+<span class="stats-item">MOM: <span id="coStatMom">0%</span>
+<div class="meter"><div class="meter-fill" id="coMomMeter"></div></div>
+</span>
+</div>
+<div class="stats-row">
+<span class="stats-item">ENDINGS: <span id="coStatEndings">0/6</span></span>
+<span class="stats-item">NOTEBOOK: <span id="coStatNotebook">✗</span></span>
+</div>
+<div class="stats-row">
+<span class="stats-item">HANDLE: <span id="coStatHandle">—</span></span>
+</div>
+</div>
+<div id="coSceneText"></div>
+<div id="coChoices"></div>
+</div>
+<div id="coRight">
+<div id="coImagePlaceholder"></div>
+</div>
+</div>
+</div>
 </div>
 
 <script src="/filez/xm.js"></script>

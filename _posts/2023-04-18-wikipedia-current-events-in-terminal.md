@@ -17,7 +17,7 @@ w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | less +/"$(date '
 
 <div id="codelabel">Filtered <a href="#img1">-output</a>
 <a href="#" class="lightbox" id="img1">
-  <span style="background-image: url(/filez/output.png)"></span></a></div>
+<span style="background-image: url(/filez/output.png)"></span></a></div>
     w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | grep -v -e "^  • edit" -e "^  • watch" -e "^  • history" | cat -s | less +/"$(date "+%B %d")"
 
 <style>

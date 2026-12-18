@@ -322,157 +322,157 @@ description: "#gm * { box-sizing: border-box; } /* ── TOOLBAR ── */ #gmT
     .gm-meter-fill.red { background: #6b3a3a; }
   </style>
 
-  <!-- ── TOOLBAR ── -->
-  <div id="gmToolbar">
-    <div>
-      <span id="gmTitle">neuromesh</span>
-      <span id="gmTitleSub">// a text adventure in the sprawl</span>
-    </div>
-    <div id="gmStatus">
-      <span class="online">■ JACKED IN</span>
-      <span>CYCLE: 14</span>
-    </div>
-  </div>
+<!-- ── TOOLBAR ── -->
+<div id="gmToolbar">
+<div>
+<span id="gmTitle">neuromesh</span>
+<span id="gmTitleSub">// a text adventure in the sprawl</span>
+</div>
+<div id="gmStatus">
+<span class="online">■ JACKED IN</span>
+<span>CYCLE: 14</span>
+</div>
+</div>
 
-  <!-- ── MAIN SHELL ── -->
-  <div id="gmShell">
-    <div id="gmColumns">
+<!-- ── MAIN SHELL ── -->
+<div id="gmShell">
+<div id="gmColumns">
 
-      <!-- LEFT SIDEBAR -->
-      <div id="gmLeft">
-        <div class="gm-panel">
-          <div class="gm-panel-title">_user</div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">handle</span>
-            <span class="gm-stat-value highlight">COWBOY</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">rep</span>
-            <span class="gm-stat-value">1</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">credits</span>
-            <span class="gm-stat-value">¥ 1,250</span>
-          </div>
-        </div>
+<!-- LEFT SIDEBAR -->
+<div id="gmLeft">
+<div class="gm-panel">
+<div class="gm-panel-title">_user</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">handle</span>
+<span class="gm-stat-value highlight">COWBOY</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">rep</span>
+<span class="gm-stat-value">1</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">credits</span>
+<span class="gm-stat-value">¥ 1,250</span>
+</div>
+</div>
 
-        <div class="gm-panel">
-          <div class="gm-panel-title">_stats</div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">int</span>
-            <span class="gm-stat-value">6</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">ref</span>
-            <span class="gm-stat-value">7</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">tech</span>
-            <span class="gm-stat-value">8</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">cool</span>
-            <span class="gm-stat-value">5</span>
-          </div>
-        </div>
+<div class="gm-panel">
+<div class="gm-panel-title">_stats</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">int</span>
+<span class="gm-stat-value">6</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">ref</span>
+<span class="gm-stat-value">7</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">tech</span>
+<span class="gm-stat-value">8</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">cool</span>
+<span class="gm-stat-value">5</span>
+</div>
+</div>
 
-        <div class="gm-panel">
-          <div class="gm-panel-title">_deck</div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">model</span>
-            <span class="gm-stat-value">KX1</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">speed</span>
-            <span class="gm-stat-value">8</span>
-          </div>
-          <div class="gm-stat-row">
-            <span class="gm-stat-label">trace</span>
-            <span class="gm-stat-value">15%</span>
-            <div class="gm-meter"><div class="gm-meter-fill orange" style="width:15%"></div></div>
-          </div>
-        </div>
+<div class="gm-panel">
+<div class="gm-panel-title">_deck</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">model</span>
+<span class="gm-stat-value">KX1</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">speed</span>
+<span class="gm-stat-value">8</span>
+</div>
+<div class="gm-stat-row">
+<span class="gm-stat-label">trace</span>
+<span class="gm-stat-value">15%</span>
+<div class="gm-meter"><div class="gm-meter-fill orange" style="width:15%"></div></div>
+</div>
+</div>
 
-        <div class="gm-panel">
-          <div class="gm-panel-title">_inventory</div>
-          <div class="gm-inv-item">1D10 key</div>
-          <div class="gm-inv-item">neural interface</div>
-          <div class="gm-inv-item">datajack</div>
-          <div class="gm-inv-item">credit chip</div>
-          <div class="gm-inv-item">black icer v2.1</div>
-          <div class="gm-inv-item">monowire</div>
-        </div>
-      </div>
+<div class="gm-panel">
+<div class="gm-panel-title">_inventory</div>
+<div class="gm-inv-item">1D10 key</div>
+<div class="gm-inv-item">neural interface</div>
+<div class="gm-inv-item">datajack</div>
+<div class="gm-inv-item">credit chip</div>
+<div class="gm-inv-item">black icer v2.1</div>
+<div class="gm-inv-item">monowire</div>
+</div>
+</div>
 
-      <!-- CENTER CONTENT -->
-      <div id="gmCenter">
-        <div id="gmImageWrap">
-          <img id="gmSceneImage" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=70" alt="Cyberpunk cityscape">
-          <div id="gmImageOverlay"></div>
-          <div id="gmLocationTag">chatterbox bar, chiba city</div>
-          <div id="gmTimeTag">22:47</div>
-        </div>
+<!-- CENTER CONTENT -->
+<div id="gmCenter">
+<div id="gmImageWrap">
+<img id="gmSceneImage" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=70" alt="Cyberpunk cityscape">
+<div id="gmImageOverlay"></div>
+<div id="gmLocationTag">chatterbox bar, chiba city</div>
+<div id="gmTimeTag">22:47</div>
+</div>
 
-        <div id="gmSceneText">
-          <p>The air reeks of ozone, cheap synthwhiskey, and machine oil. Corporate towers grind through the low clouds outside. Inside, the chatter is a wall of sound — punks, runners, data thieves.</p>
-          <p>You're in the back booth, jacked into the local net. The connection is warm and stable. Familiar.</p>
-          <p>A bartender with mirrored lenses slides a glass your way.</p>
-          <p class="dialogue">"You look like you need a ride," he says.</p>
-          <p class="dim">What do you do?</p>
-        </div>
-      </div>
+<div id="gmSceneText">
+<p>The air reeks of ozone, cheap synthwhiskey, and machine oil. Corporate towers grind through the low clouds outside. Inside, the chatter is a wall of sound — punks, runners, data thieves.</p>
+<p>You're in the back booth, jacked into the local net. The connection is warm and stable. Familiar.</p>
+<p>A bartender with mirrored lenses slides a glass your way.</p>
+<p class="dialogue">"You look like you need a ride," he says.</p>
+<p class="dim">What do you do?</p>
+</div>
+</div>
 
-      <!-- RIGHT SIDEBAR -->
-      <div id="gmRight">
-        <div class="gm-panel">
-          <div class="gm-panel-title">_actions</div>
-        </div>
-        <div class="gm-action">
-          <span class="gm-action-icon">▸</span>
-          <span class="gm-action-text">Talk to bartender</span>
-        </div>
-        <div class="gm-action">
-          <span class="gm-action-icon">▸</span>
-          <span class="gm-action-text">Check the net</span>
-        </div>
-        <div class="gm-action">
-          <span class="gm-action-icon">▸</span>
-          <span class="gm-action-text">Scan the room</span>
-        </div>
-        <div class="gm-action">
-          <span class="gm-action-icon">▸</span>
-          <span class="gm-action-text">Access terminal</span>
-        </div>
-        <div class="gm-action disabled">
-          <span class="gm-action-icon">▸</span>
-          <span class="gm-action-text">Leave the bar</span>
-        </div>
+<!-- RIGHT SIDEBAR -->
+<div id="gmRight">
+<div class="gm-panel">
+<div class="gm-panel-title">_actions</div>
+</div>
+<div class="gm-action">
+<span class="gm-action-icon">▸</span>
+<span class="gm-action-text">Talk to bartender</span>
+</div>
+<div class="gm-action">
+<span class="gm-action-icon">▸</span>
+<span class="gm-action-text">Check the net</span>
+</div>
+<div class="gm-action">
+<span class="gm-action-icon">▸</span>
+<span class="gm-action-text">Scan the room</span>
+</div>
+<div class="gm-action">
+<span class="gm-action-icon">▸</span>
+<span class="gm-action-text">Access terminal</span>
+</div>
+<div class="gm-action disabled">
+<span class="gm-action-icon">▸</span>
+<span class="gm-action-text">Leave the bar</span>
+</div>
 
-        <div class="gm-notes">
-          <div class="gm-notes-title">_notes</div>
-          <div>Find work.</div>
-          <div>Pay rent.</div>
-          <div>Stay invisible.</div>
-        </div>
-      </div>
+<div class="gm-notes">
+<div class="gm-notes-title">_notes</div>
+<div>Find work.</div>
+<div>Pay rent.</div>
+<div>Stay invisible.</div>
+</div>
+</div>
 
-    </div>
+</div>
 
-    <!-- CONSOLE LOG -->
-    <div id="gmConsole">
-      <div><span class="log-time">[22:47:10]</span> connected to chatterbox netnode</div>
-      <div><span class="log-time">[22:47:11]</span> <span class="log-sys">motd: "the city is a system. know the system."</span></div>
-      <div><span class="log-time">[22:47:12]</span> newsfeed: santo domingo dock strike enters day 3</div>
-      <div><span class="log-time">[22:47:14]</span> <span class="log-warn">1 new message in your mail.</span></div>
-    </div>
-  </div>
+<!-- CONSOLE LOG -->
+<div id="gmConsole">
+<div><span class="log-time">[22:47:10]</span> connected to chatterbox netnode</div>
+<div><span class="log-time">[22:47:11]</span> <span class="log-sys">motd: "the city is a system. know the system."</span></div>
+<div><span class="log-time">[22:47:12]</span> newsfeed: santo domingo dock strike enters day 3</div>
+<div><span class="log-time">[22:47:14]</span> <span class="log-warn">1 new message in your mail.</span></div>
+</div>
+</div>
 
-  <!-- FOOTER -->
-  <div id="gmFooter">
-    <span>[F1] HELP</span>
-    <span>[F2] SAVE</span>
-    <span>[F3] LOAD</span>
-    <span>TIME: 22:47</span>
-  </div>
+<!-- FOOTER -->
+<div id="gmFooter">
+<span>[F1] HELP</span>
+<span>[F2] SAVE</span>
+<span>[F3] LOAD</span>
+<span>TIME: 22:47</span>
+</div>
 
 </div>

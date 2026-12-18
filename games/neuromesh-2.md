@@ -402,90 +402,90 @@ description: "#gx * { box-sizing: border-box; } /* ── TOOLBAR ── */ #gx 
     }
   </style>
 
-   <div class="gx-toolbar">
-    <span class="gx-title">neuromesh // v0.1</span>
-    <div class="gx-spacer"></div>
-    <span class="gx-time">0:00 / 0:00</span>
-    <div class="gx-controls">
-      <button class="gx-tbtn"><span class="gx-tbar"></span><span class="gx-tri-l"></span></button>
-      <button class="gx-tbtn gx-play"><span class="gx-tri-play"></span></button>
-      <button class="gx-tbtn"><span class="gx-tri"></span><span class="gx-tbar"></span></button>
-    </div>
-    <input type="range" class="gx-vol" min="0" max="100" value="40">
-  </div>
+<div class="gx-toolbar">
+<span class="gx-title">neuromesh // v0.1</span>
+<div class="gx-spacer"></div>
+<span class="gx-time">0:00 / 0:00</span>
+<div class="gx-controls">
+<button class="gx-tbtn"><span class="gx-tbar"></span><span class="gx-tri-l"></span></button>
+<button class="gx-tbtn gx-play"><span class="gx-tri-play"></span></button>
+<button class="gx-tbtn"><span class="gx-tri"></span><span class="gx-tbar"></span></button>
+</div>
+<input type="range" class="gx-vol" min="0" max="100" value="40">
+</div>
 
-   <div class="gx-shell">
-    <div class="gx-grid">
+<div class="gx-shell">
+<div class="gx-grid">
 
-           <div class="gx-col gx-col-left">
-        <div class="gx-section">
-          <div class="gx-label">_user</div>
-          <div class="gx-stat"><span class="gx-stat-k">handle</span><span class="gx-stat-v hi">COWBOY</span></div>
-          <div class="gx-stat"><span class="gx-stat-k">rep</span><span class="gx-stat-v">1</span></div>
-          <div class="gx-stat"><span class="gx-stat-k">cred</span><span class="gx-stat-v">¥ 1,250</span></div>
-          <div class="gx-stat"><span class="gx-stat-k">access</span><span class="gx-stat-v">GUEST</span></div>
-        </div>
-        <div class="gx-section">
-          <div class="gx-label">_stats</div>
-          <div class="gx-stat"><span class="gx-stat-k">tech</span><span class="gx-stat-v">8</span></div>
-          <div class="gx-stat"><span class="gx-stat-k">cool</span><span class="gx-stat-v">5</span></div>
-          <div class="gx-stat">
-            <span class="gx-stat-k">trace</span>
-            <span class="gx-stat-v">15%
-              <div class="gx-meter"><div class="gx-meter-fill orange" style="width:15%"></div></div>
-            </span>
-          </div>
-        </div>
-        <div class="gx-section">
-          <div class="gx-label">_gear</div>
-          <div class="gx-inv"><span class="gx-inv-dot cyan"></span>datajack</div>
-          <div class="gx-inv"><span class="gx-inv-dot violet"></span>icer v2</div>
-          <div class="gx-inv"><span class="gx-inv-dot green"></span>keycard</div>
-          <div class="gx-inv"><span class="gx-inv-dot orange"></span>monowire</div>
-          <div class="gx-inv-empty"><span class="gx-inv-empty-dot"></span>[ empty ]</div>
-        </div>
-      </div>
+<div class="gx-col gx-col-left">
+<div class="gx-section">
+<div class="gx-label">_user</div>
+<div class="gx-stat"><span class="gx-stat-k">handle</span><span class="gx-stat-v hi">COWBOY</span></div>
+<div class="gx-stat"><span class="gx-stat-k">rep</span><span class="gx-stat-v">1</span></div>
+<div class="gx-stat"><span class="gx-stat-k">cred</span><span class="gx-stat-v">¥ 1,250</span></div>
+<div class="gx-stat"><span class="gx-stat-k">access</span><span class="gx-stat-v">GUEST</span></div>
+</div>
+<div class="gx-section">
+<div class="gx-label">_stats</div>
+<div class="gx-stat"><span class="gx-stat-k">tech</span><span class="gx-stat-v">8</span></div>
+<div class="gx-stat"><span class="gx-stat-k">cool</span><span class="gx-stat-v">5</span></div>
+<div class="gx-stat">
+<span class="gx-stat-k">trace</span>
+<span class="gx-stat-v">15%
+<div class="gx-meter"><div class="gx-meter-fill orange" style="width:15%"></div></div>
+</span>
+</div>
+</div>
+<div class="gx-section">
+<div class="gx-label">_gear</div>
+<div class="gx-inv"><span class="gx-inv-dot cyan"></span>datajack</div>
+<div class="gx-inv"><span class="gx-inv-dot violet"></span>icer v2</div>
+<div class="gx-inv"><span class="gx-inv-dot green"></span>keycard</div>
+<div class="gx-inv"><span class="gx-inv-dot orange"></span>monowire</div>
+<div class="gx-inv-empty"><span class="gx-inv-empty-dot"></span>[ empty ]</div>
+</div>
+</div>
 
-           <div class="gx-col">
-        <div class="gx-image">
-          <div class="gx-image-fade"></div>
-          <div class="gx-image-loc">chatterbox bar</div>
-          <div class="gx-image-time">22:47</div>
-        </div>
-        <div class="gx-text">
-          <p>The air reeks of ozone and cheap synthwhiskey. Corporate towers grind through the low clouds outside the window. Inside, the chatter is a wall of sound.</p>
-          <p>You're in the back booth, jacked into the local net. The connection is warm and stable.</p>
-          <p>A bartender with mirrored lenses slides a glass your way.</p>
-          <p class="dialogue">"You look like you need a ride," he says.</p>
-          <p class="dim">What do you do?</p>
-        </div>
-      </div>
+<div class="gx-col">
+<div class="gx-image">
+<div class="gx-image-fade"></div>
+<div class="gx-image-loc">chatterbox bar</div>
+<div class="gx-image-time">22:47</div>
+</div>
+<div class="gx-text">
+<p>The air reeks of ozone and cheap synthwhiskey. Corporate towers grind through the low clouds outside the window. Inside, the chatter is a wall of sound.</p>
+<p>You're in the back booth, jacked into the local net. The connection is warm and stable.</p>
+<p>A bartender with mirrored lenses slides a glass your way.</p>
+<p class="dialogue">"You look like you need a ride," he says.</p>
+<p class="dim">What do you do?</p>
+</div>
+</div>
 
-           <div class="gx-col gx-col-right">
-        <div class="gx-section">
-          <div class="gx-label">_actions</div>
-        </div>
-        <div class="gx-action"><span class="gx-action-icon">▷</span>Talk to bartender</div>
-        <div class="gx-action"><span class="gx-action-icon">▷</span>Check the net</div>
-        <div class="gx-action"><span class="gx-action-icon">▷</span>Scan the room</div>
-        <div class="gx-action"><span class="gx-action-icon">▷</span>Access terminal</div>
-        <div class="gx-action disabled"><span class="gx-action-icon">▷</span>Leave the bar</div>
+<div class="gx-col gx-col-right">
+<div class="gx-section">
+<div class="gx-label">_actions</div>
+</div>
+<div class="gx-action"><span class="gx-action-icon">▷</span>Talk to bartender</div>
+<div class="gx-action"><span class="gx-action-icon">▷</span>Check the net</div>
+<div class="gx-action"><span class="gx-action-icon">▷</span>Scan the room</div>
+<div class="gx-action"><span class="gx-action-icon">▷</span>Access terminal</div>
+<div class="gx-action disabled"><span class="gx-action-icon">▷</span>Leave the bar</div>
 
-        <div class="gx-notes">
-          <div class="gx-label">_notes</div>
-          <p>Find work.</p>
-          <p>Pay rent.</p>
-          <p class="italic">Stay invisible.</p>
-        </div>
-      </div>
+<div class="gx-notes">
+<div class="gx-label">_notes</div>
+<p>Find work.</p>
+<p>Pay rent.</p>
+<p class="italic">Stay invisible.</p>
+</div>
+</div>
 
-    </div>
-  </div>
+</div>
+</div>
 
-   <div class="gx-footer">
-    <span>loc: chatterbox bar</span>
-    <span>22:47</span>
-    <span>cycle: 14</span>
-  </div>
+<div class="gx-footer">
+<span>loc: chatterbox bar</span>
+<span>22:47</span>
+<span>cycle: 14</span>
+</div>
 
 </div>

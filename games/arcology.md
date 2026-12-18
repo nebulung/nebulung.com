@@ -257,29 +257,29 @@ description: "A Solo Data Heist Game"
 
 <div class="game">
 
-  <div class="header"></div>
+<div class="header"></div>
 
-  <div class="map-wrap"></div>
+<div class="map-wrap"></div>
 
-  <div class="stats"></div>
+<div class="stats"></div>
 
-  <div class="log"></div>
+<div class="log"></div>
 
-  <div class="input">
-    <span class="pr">$</span>
-    <input type="text" id="gameInput" autofocus
+<div class="input">
+<span class="pr">$</span>
+<input type="text" id="gameInput" autofocus
       style="flex:1; background:transparent; border:none; color:#507A95;
       font-family:'pixelmix',monospace; font-size:8px; outline:none;
       -webkit-font-smoothing:none;"
       placeholder="type help for commands">
-  </div>
+</div>
 
-  <div class="footer"></div>
+<div class="footer"></div>
 
 </div>
 
 <audio id="arcologyAudio" loop preload="none">
-  <source src="/filez/Black_Ice_Protocol.mp3" type="audio/mpeg">
+<source src="/filez/Black_Ice_Protocol.mp3" type="audio/mpeg">
 </audio>
 
 <script src="/filez/arcology.js"></script>
