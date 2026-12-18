@@ -94,6 +94,7 @@
     document.querySelectorAll('img[src^="/filez/"],img[src^="/content/"],source[src^="/filez/"],a[href^="/filez/"]').forEach(function(el) {
       var attr = el.hasAttribute('src') ? 'src' : 'href';
       el.setAttribute(attr, base + el.getAttribute(attr));
+      if (el.tagName === 'SOURCE' && el.parentElement && el.parentElement.load) el.parentElement.load();
     });
   }
   document.addEventListener('DOMContentLoaded', function() {
