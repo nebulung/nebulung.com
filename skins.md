@@ -41,31 +41,32 @@ description: "linux theme"
 
 .text {
   background-color: transparent;
+}
 </style>
 
 <div class="containerl">
-  <img src="/filez/H8Tv9CM.png" alt="Drone" class="image" style="width:100%">
-  <div class="middle">
-    <div class="text"><a href="/filez/H8Tv9CM.png" target="top"><img style="border: 0;  border-radius: 3px; opacity: 0.6; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none;" src="https://i.imgur.com/Llno334.gif"></a></div>
-  </div>
+<img src="/filez/H8Tv9CM.png" alt="Drone" class="image" style="width:100%">
+<div class="middle">
+<div class="text"><a href="/filez/H8Tv9CM.png" target="top"><img style="border: 0;  border-radius: 3px; opacity: 0.6; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none;" src="https://i.imgur.com/Llno334.gif"></a></div>
+</div>
 </div>
 
 <div style="height: 20px;"></div>
 
 <div class="containerl">
-  <img src="/filez/L2ltPL7.png" alt="Drone" class="image" style="width:100%">
-  <div class="middle">
-    <div class="text"><a href="/filez/L2ltPL7.png" target="top"><img style="border: 0;  border-radius: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none;" src="https://i.imgur.com/vcuDWP3.png"></a></div>
-  </div>
+<img src="/filez/L2ltPL7.png" alt="Drone" class="image" style="width:100%">
+<div class="middle">
+<div class="text"><a href="/filez/L2ltPL7.png" target="top"><img style="border: 0;  border-radius: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none;" src="https://i.imgur.com/vcuDWP3.png"></a></div>
+</div>
 </div>
 
 <div style="height: 20px;"></div>
 
 <div class="containerl">
-  <img src="/filez/mxlEH5c.png" alt="Drone" class="image" style="width:100%">
-  <div class="middle">
-    <div class="text"><a href="/filez/mxlEH5c.png" target="top"><img style="border: 0;  border-radius: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none;" src="https://i.imgur.com/pmEb0xn.png"></a></div>
-  </div>
+<img src="/filez/mxlEH5c.png" alt="Drone" class="image" style="width:100%">
+<div class="middle">
+<div class="text"><a href="/filez/mxlEH5c.png" target="top"><img style="border: 0;  border-radius: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none;" src="https://i.imgur.com/pmEb0xn.png"></a></div>
+</div>
 </div>
 
 <img style="border: 0;  opacity: 0.8; filter: alpha(opacity=80); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none; padding-top: 40px;" src="https://i.imgur.com/k4jA7GC.png" />

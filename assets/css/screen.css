@@ -1040,3 +1040,6 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 /* Projects quote box (About page) */
 .projects-box { border-left: 3px solid #2e4e60; background: #0d1820; padding: 6px 22px 14px; margin: 36px 0; }
 .projects-box h2 { margin-top: 14px; }
+
+/* Quote box = code box without code font/formatting */
+.projects-box { border: 1px solid #13222b; border-radius: 4px; background-color: #0f1b22; box-shadow: 1px 1px 1px 0 rgba(0,0,0,0.1); padding: 6px 22px 14px; margin: 36px 0; }
