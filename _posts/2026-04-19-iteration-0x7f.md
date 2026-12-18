@@ -6,6 +6,7 @@ categories: ["games"]
 tags: ["games"]
 description: "Iteration 0x7F - A Text Adventure"
 htmly_type: post
+published: false
 ---
 
 <div id="gameBox" style="background-color: #0e1920; border: 1px solid #17252d; color: #426446; border-radius: 6px; opacity: 0.8; box-shadow: 1px 1px 1px 0px rgba(0,0,0,0.1);">
