@@ -38,8 +38,8 @@
     for (var i = 1; i <= n; i++) sum += data[i];
     var bass = sum / n / 255;
     level += (bass - level) * 0.35;
-    // Base scroll ~73px/s (2048px / 28s); bass pushes it up to ~6x
-    pos = (pos + dt * 0.073 * (1 + level * 5)) % 2048;
+    // Constant scroll ~73px/s (2048px / 28s); only hue/saturation react
+    pos = (pos + dt * 0.073) % 2048;
     top.style.setProperty('--logo-pos', pos.toFixed(1) + 'px');
     top.style.setProperty('--logo-hue', (level * 70).toFixed(1) + 'deg');
     top.style.setProperty('--logo-sat', (1 + level * 0.9).toFixed(2));
