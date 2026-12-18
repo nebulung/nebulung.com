@@ -8,18 +8,21 @@ description: "RSS script"
 htmly_type: post
 ---
 
-<div id="codelabel">Stream the first mp3 file linked in an RSS feed</div>
+**Stream the first mp3 file linked in an RSS feed**
+{: .codelabel}
 
 ```
 mpv $(curl -s http://www.2600.com/oth-broadband.xml | grep -o 'https*://[^"]*mp3' | head -1)
 ```
-<div id="codelabel">Download it</div>
+**Download it**
+{: .codelabel}
 
 ```
 wget `curl -s http://www.2600.com/oth-broadband.xml | grep -o 'https*://[^"]*mp3' | head -1`
 ```
 
-<div id="codelabel">Add it to current mpd playlist</div>
+**Add it to current mpd playlist**
+{: .codelabel}
 
 ```
 mpc add `curl -s http://www.2600.com/oth-broadband.xml | grep -o 'https*://[^"]*mp3' | head -1`

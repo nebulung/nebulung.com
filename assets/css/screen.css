@@ -1003,3 +1003,24 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     body { padding: 0.75em; }
     #primary { padding: 20px 16px; }
 }
+
+/* codelabel as class (Jekyll conversion; original #codelabel kept above) */
+.codelabel {
+    background: #0f1b22;
+    color: #223d45;
+    padding: 4px 0 7px 8px;
+    border-width: 1px 1px 0 1px;
+    border-color: #13222b;
+    border-style: solid;
+    border-radius: 4px 4px 0 0;
+    font-family: 'pixelmix', monospace;
+    font-size: 8px;
+    margin-bottom: 0;
+    text-shadow: 0 0 8px #0f1b22;
+}
+.codelabel::before {
+    content: "#";
+    display: inline-block;
+    padding-right: 2px;
+    color: #172a2f;
+}

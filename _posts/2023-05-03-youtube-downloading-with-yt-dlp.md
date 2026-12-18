@@ -8,7 +8,8 @@ description: "Get yt-dlp sudo wget https://github.com/yt-dlp/yt-dlp/releases/lat
 htmly_type: post
 ---
 
-<div id="codelabel">Get yt-dlp</div>
+**Get yt-dlp**
+{: .codelabel}
 
 ```
 wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
@@ -16,13 +17,15 @@ wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
 
     chmod a+rx /usr/local/bin/yt-dlp
 
-<div id="codelabel">Best audio and video merged into a single file</div>
+**Best audio and video merged into a single file**
+{: .codelabel}
 
 ```
 yt-dlp -f 'bv*+ba' https://www.youtube.com/watch?v=nK9-feOHdcA -o '%(id)s.%(ext)s'
 ```
 
-<div id="codelabel">To avoid webm, use --list-formats and the -f switch</div>
+**To avoid webm, use --list-formats and the -f switch**
+{: .codelabel}
 
     yt-dlp --list-formats https://www.youtube.com/watch?v=nK9-feOHdcA
 

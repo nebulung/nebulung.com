@@ -8,20 +8,23 @@ description: "GZDoom in Arch"
 htmly_type: post
 ---
 
-<div id="codelabel">Might require debugedit binary</div>
+**Might require debugedit binary**
+{: .codelabel}
 
 ```
  sudo pacman -Syu base-devel
 ```
 
-<div id="codelabel">Dependency</div>
+**Dependency**
+{: .codelabel}
 
 ```
 git clone https://aur.archlinux.org/zmusic.git
 cd zmusic && makepkg -si
 ```
 
-<div id="codelabel">Install GZDoom</div>
+**Install GZDoom**
+{: .codelabel}
 
 ```
 git clone https://aur.archlinux.org/gzdoom.git

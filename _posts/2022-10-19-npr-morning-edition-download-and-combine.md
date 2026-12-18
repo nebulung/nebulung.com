@@ -8,7 +8,8 @@ description: "Downloads the Morning Edition programs, combines, adds cover art a
 htmly_type: post
 ---
 
-<div id="codelabel">Downloads the Morning Edition programs, combines, adds cover art and sends to media player</div>
+**Downloads the Morning Edition programs, combines, adds cover art and sends to media player**
+{: .codelabel}
 
 ```
 #!/bin/bash
@@ -20,7 +21,8 @@ htmly_type: post
 
     exit 0
 
-<div id="codelabel">Uses eyeD3 to write Mp3 tags</div>
+**Uses eyeD3 to write Mp3 tags**
+{: .codelabel}
 
 ```
 sudo pacman -S python-eyed3

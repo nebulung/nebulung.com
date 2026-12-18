@@ -8,27 +8,32 @@ description: "Aliases for Insomniacs"
 htmly_type: post
 ---
 
-<div id="codelabel">Doom Metal Radio</div>
+**Doom Metal Radio**
+{: .codelabel}
 
 ```
 alias doom='mpv http://79.111.14.76:8000/doom?type=.mp3'
 ```
-<div id="codelabel">Obelisk Radio</div>
+**Obelisk Radio**
+{: .codelabel}
 
 ```
 alias doom2='mpv http://radio.theobelisk.net:8000/thepodilisk'
 ```
-<div id="codelabel">Music for Coding</div>
+**Music for Coding**
+{: .codelabel}
 
 ```
 alias codemusic='mpv https://youtu.be/32XsfeIX_rM --no-video'
 ```
-<div id="codelabel">Lofi Girl</div>
+**Lofi Girl**
+{: .codelabel}
 
 ```
 alias lofi='mpv https://youtu.be/jfKfPfyJRdk --no-video'
 ```
-<div id="codelabel">STTNG</div>
+**STTNG**
+{: .codelabel}
 
 ```
 alias trek='xdg-open https://pluto.tv/en/live-tv/star-trek-1'

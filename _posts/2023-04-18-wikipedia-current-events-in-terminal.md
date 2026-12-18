@@ -8,7 +8,8 @@ description: "Simple w3m -dump https://en.wikipedia.org/wiki/Portal:Current_even
 htmly_type: post
 ---
 
-<div id="codelabel">Simple</div>
+**Simple**
+{: .codelabel}
 
 ```
 w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | less +/"$(date '+%B %d')"
