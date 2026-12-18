@@ -1,0 +1,29 @@
+title: Nebulung
+tagline: Personal blog of Gene Grevemberg
+description: Personal blog of Gene Grevemberg
+url: "https://nebulung.com"
+baseurl: ""
+timezone: America/Chicago
+lang: en_US
+author: nebulung
+
+# Preserve HTMLy URL structure: /year/month/slug/
+permalink: /:year/:month/:title/
+
+paginate: 10
+paginate_path: "/page/:num/"
+plugins:
+  - jekyll-paginate
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: true
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

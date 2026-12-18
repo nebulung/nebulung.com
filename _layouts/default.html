@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e1920">
+  {%- assign page_title = page.title | default: site.title %}
+  {%- assign page_desc = page.description | default: site.description | strip_html | strip_newlines | truncate: 200 %}
+  <title>{% if page.url == "/" %}{{ site.title }} — {{ site.tagline }}{% else %}{{ page_title }} · {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+  {%- if page.image %}
+  <meta property="og:image" content="{{ page.image | absolute_url }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/screen.css' | relative_url }}">
+</head>
+<body>
+<button id="myBtn" title="Back to top" aria-label="Back to top"></button>
+<div class="wrap">
+  <div id="top">
+    <a href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/nebuheader2.png' | relative_url }}" alt="nebulung"></a>
+  </div>
+  <header id="site-head">
+    <nav id="menubar" role="navigation" aria-label="Main navigation">
+      <ul id="menul">
+        <li><a href="{{ '/' | relative_url }}">home</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}">projects</a></li>
+        <li><a href="{{ '/skins/' | relative_url }}">themes</a></li>
+        <li><a href="{{ '/archive/' | relative_url }}">archive</a></li>
+        <li><a href="{{ '/about/' | relative_url }}">about</a></li>
+        <li><a id="menu5" href="{{ '/search/' | relative_url }}" role="button" aria-expanded="false" aria-controls="drpdwn">search</a></li>
+      </ul>
+    </nav>
+    <div class="drpdwn" id="drpdwn" aria-hidden="true">
+      <div class="drpdwn-inner">
+        <form action="{{ '/search/' | relative_url }}" method="get" role="search">
+          <input class="search-input" type="text" name="q" placeholder="search posts" aria-label="Search posts">
+          <input class="search-button" type="submit" value="go">
+        </form>
+        <nav class="cat-list" aria-label="Categories">
+          {%- for cat in site.categories %}
+          <a href="{{ '/category/' | append: cat[0] | append: '/' | relative_url }}">{{ cat[0] }}</a>
+          {%- endfor %}
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div id="primary">
+    <main class="content" role="main">
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        copyright &copy; {{ site.time | date: "%Y" }} nebulung
+        &middot; <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+        &middot; <a href="https://github.com/tacojones">github</a>
+        &middot; <a href="https://nebulung.itch.io">itch.io</a>
+      </div>
+    </footer>
+  </div>
+  <div id="btm"></div>
+</div>
+<script src="{{ '/assets/js/player.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
+<script>
+(function() {
+  var btn = document.getElementById('myBtn');
+  window.addEventListener('scroll', function() {
+    btn.style.display = (window.scrollY > 200) ? 'block' : 'none';
+  }, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  var menu5 = document.getElementById('menu5');
+  var drpdwn = document.getElementById('drpdwn');
+  if (menu5 && drpdwn) {
+    menu5.addEventListener('click', function(e) {
+      e.preventDefault();
+      var open = drpdwn.classList.toggle('drpdwn--open');
+      menu5.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drpdwn.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) { var i = drpdwn.querySelector('.search-input'); if (i) i.focus(); }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof NebuPlayer !== 'undefined') {
+      document.querySelectorAll('[class*="ready-player"]').forEach(function(el) {
+        new NebuPlayer(el);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

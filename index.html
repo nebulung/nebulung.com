@@ -1,0 +1,42 @@
+---
+layout: default
+title: Nebulung
+---
+{% for post in paginator.posts %}
+<article class="preview">
+  <header>
+    <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <div class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%A, %B %d, %Y" }}</time>
+      {%- for cat in post.categories %}
+      &middot; <a href="{{ '/category/' | append: cat | append: '/' | relative_url }}">{{ cat }}</a>
+      {%- endfor %}
+    </div>
+  </header>
+  {%- if post.image %}
+  <div class="featured featured-image">
+    <a href="{{ post.url | relative_url }}"><img src="{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy"></a>
+  </div>
+  {%- endif %}
+  <section class="post-excerpt">
+    {%- if post.content contains '<!--more-->' %}
+      {{ post.content | split: '<!--more-->' | first }}
+      <div class="jump-link"><a class="read-more" href="{{ post.url | relative_url }}">Read more</a></div>
+    {%- else %}
+      {{ post.content }}
+    {%- endif %}
+  </section>
+</article>
+{% endfor %}
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" role="navigation" aria-label="Post navigation">
+  {%- if paginator.previous_page %}
+  <a class="newer-posts" href="{{ paginator.previous_page_path | relative_url }}">&lsaquo; Newer</a>
+  {%- endif %}
+  <span>page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {%- if paginator.next_page %}
+  <a class="older-posts" href="{{ paginator.next_page_path | relative_url }}">Older &rsaquo;</a>
+  {%- endif %}
+</nav>
+{% endif %}
