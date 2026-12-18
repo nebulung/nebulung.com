@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }} - The Akralith</title>
+<link rel="stylesheet" href="{{ '/akralith/styles.css' | relative_url }}">
+</head>
+<body>
+<div class="container">
+<header>
+<h1><a href="{{ '/akralith/' | relative_url }}">The Akralith</a></h1>
+<div align="center"><img style="max-width: 100%;" src="{{ '/akralith/sep.png' | relative_url }}" /></div>
+</header>
+<section class="chapter-content">
+{{ content }}
+</section>
+<div align="center"><img style="max-width: 100%;" src="{{ '/akralith/sep.png' | relative_url }}" /></div>
+<div class="back-link">
+<a href="{{ '/akralith/' | relative_url }}">Back to Table of Contents</a>
+</div>
+</div>
+</body>
+</html>
