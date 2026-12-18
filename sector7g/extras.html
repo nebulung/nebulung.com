@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.9">
+    <title>Matrix: Escape from Sector 7G</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript" src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+.audio-player {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 290px;
+  max-height: 95vh;
+  overflow: hidden;
+  border-radius: 5px;
+  margin-bottom: 30px;
+  border: 1px solid #7bbdff23;
+  box-shadow: 0 0 30px #224e7035;
+}
+.audio-player .player-controls {
+  display: flex;
+  flex-direction: column;
+}
+.audio-player .player-controls .ap {
+  position: relative;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  min-width: 250px;
+  font-family: inherit;
+  font-size: 13px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+  background: #7bbdff11;
+  box-shadow: 0 -1px 10px rgba(0, 0, 0, 0.1);
+  z-index: 99999;
+  padding-top: 8px;
+}
+.audio-player .player-controls .ap__inner {
+  display: flex;
+  max-width: 700px;
+  margin: auto;
+  height: auto;
+  flex-wrap: wrap;
+}
+.audio-player .player-controls .ap__item {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+}
+.audio-player .player-controls .ap__item--playback, .audio-player .player-controls .ap__item--settings {
+  flex: 1 1 50%;
+  order: 1;
+}
+.audio-player .player-controls .ap__item--playback > .ap__controls,
+.audio-player .player-controls .ap__item--settings > .ap__controls {
+  flex: 1;
+}
+.audio-player .player-controls .ap__item--settings {
+  display: none;
+}
+@-webkit-keyframes fs {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fs {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.audio-player .player-controls .ap__item--track {
+  flex: 1 1 100%;
+  margin-bottom: 10px;
+  padding: 0 20px;
+  order: 1;
+  color: #e5ebe570;
+}
+.audio-player .player-controls .track {
+  position: relative;
+  width: 100%;
+  align-self: flex-start;
+  padding: 5px 0 0;
+}
+.audio-player .player-controls .track__title {
+  position: absolute;
+  width: 100%;
+  overflow: hidden;
+  padding-right: 80px;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.audio-player .player-controls .track__time {
+  position: absolute;
+  top: 5px;
+  right: 0;
+}
+.audio-player .player-controls .progress-container {
+  position: relative;
+  padding: 7px 0;
+  margin-top: 15px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.audio-player .player-controls .progress-container:hover .progress__bar:after {
+  opacity: 1;
+}
+.audio-player .player-controls .progress {
+  height: 3px;
+  border-radius: 3px;
+  background: #4aaaf530;
+}
+.audio-player .player-controls .progress__bar,
+.audio-player .player-controls .progress__preload {
+  position: absolute;
+  width: 0;
+  height: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.audio-player .player-controls .progress__bar {
+  background: #4aaaf599;
+  z-index: 1;
+}
+.audio-player .player-controls .progress__bar:after {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  width: 10px;
+  height: 10px;
+  margin-top: -3px;
+  content: "";
+  border-radius: 6px;
+  background: #4aaaf5;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.audio-player .player-controls .progress__preload {
+  background: #4aaaf530;
+  z-index: 0;
+}
+.audio-player .player-controls .ap__controls,
+.audio-player .player-controls .ap button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  position: relative;
+  display: block;
+  height: 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.audio-player .player-controls .ap__controls:active,
+.audio-player .player-controls .ap button:active {
+  background: rgba(0, 0, 0, 0.2);
+}
+.audio-player .player-controls .ap__controls:hover,
+.audio-player .player-controls .ap button:hover {
+  opacity: 1;
+}
+.audio-player .player-controls .icon-play > path {
+  transition: all 0.3s ease;
+}
+.audio-player .player-controls .is-playing .icon-play {
+  fill: #4aaaf550;
+}
+.audio-player .player-controls .volume-btn {
+  display: block;
+  text-align: center;
+  width: 100%;
+}
+.audio-player .player-controls .volume {
+  position: absolute;
+  left: 50%;
+  bottom: 23px;
+  width: 40px;
+  margin-left: -20px;
+  height: 120px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.17, 0.72, 0.26, 1.23);
+  background: #7bbdff11;
+  border: 0px solid #ccc;
+  border-radius: 1px;
+  z-index: 88888;
+}
+.audio-player .player-controls .volume::before, .audio-player .player-controls .volume::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  border: 7px solid transparent;
+  border-top: 7px solid #7bbdff11;
+  left: 50%;
+  margin-left: -7px;
+}
+.audio-player .player-controls .volume::after {
+  bottom: -14px;
+  z-index: -1;
+  border-top: 0px solid #ccc;
+}
+.audio-player .player-controls .volume-container:hover .volume {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+.audio-player .player-controls .volume__track {
+  position: relative;
+  display: block;
+  width: 3px;
+  height: 100px;
+  margin: 10px auto;
+  background: #4aaaf530;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.audio-player .player-controls .volume__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #4aaaf530;
+  height: 50%;
+}
+.audio-player .player-controls .icon-volume-off {
+  display: none;
+}
+.audio-player .player-controls .has-muted .icon-volume-on {
+  display: none;
+}
+.audio-player .player-controls .has-muted .icon-volume-off {
+  display: inline;
+  opacity: 0.7;
+}
+.audio-player .player-controls .ap__controls.is-active > svg {
+  filter: drop-shadow(0 0 3px rgba(17, 17, 17, 0.4));
+}
+.audio-player .player-controls .pl-container {
+  display: block;
+  position: relative;
+  top: 0;
+  right: 0;
+  left: 0;
+  overflow: auto;
+  font-family: inherit;
+  font-size: 13px;
+  background: #7bbdff11;
+  z-index: 77777;
+  color: #9af36999;
+}
+.audio-player .player-controls .pl-ul {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0 0 0;
+  padding-bottom: 4px;
+}
+.audio-player .player-controls .pl-list {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  line-height: 30px;
+  overflow: hidden;
+}
+.audio-player .player-controls .pl-list svg {
+  fill: #4aaaf515;
+}
+.audio-player .player-controls .pl-list + .pl-list {
+}
+.audio-player .player-controls .pl-list:not(.pl-list--current):hover {
+  background: #4aaaf510;
+}
+.audio-player .player-controls .pl-list__track,
+.audio-player .player-controls .pl-list__download {
+  flex: 0 50px;
+  text-align: center;
+}
+.audio-player .player-controls .pl-list__track {
+  cursor: pointer;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+}
+.audio-player .player-controls .pl-list__icon {
+  display: inline-block;
+  align-self: center center;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid #4aaaf540;
+}
+.audio-player .player-controls .pl-list__title {
+  overflow: hidden;
+  padding-right: 10px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.audio-player .player-controls .pl-list__download {
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  display: flex;
+  justify-content: center;
+}
+.audio-player .player-controls .pl-list__download > svg {
+  width: 20px;
+  height: 20px;
+  align-self: center;
+}
+.audio-player .player-controls .pl-list__eq {
+  display: none;
+}
+.audio-player .player-controls .pl-list--current {
+  background: #4aaaf515;
+  color: #a17dff;
+}
+.audio-player .player-controls .pl-list--current svg {
+  fill:  #a17dff22;
+}
+.audio-player .player-controls .pl-list--current .pl-list__eq {
+  display: block;
+}
+.audio-player .player-controls .pl-list--current .pl-list__icon {
+  display: none;
+}
+.audio-player .player-controls .pl-list:hover .pl-list__download,
+.audio-player .player-controls .pl-list--current .pl-list__download {
+  opacity: 1;
+}
+.audio-player .player-controls .pl-list--current .pl-list__download:hover {
+  background: #4aaaf550;
+}
+.audio-player .player-controls .pl-list--empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2rem;
+  transform: translate(-50%, -50%);
+  letter-spacing: 2px;
+  color: #4aaaf550;
+}
+@-webkit-keyframes eq {
+  0% {
+    height: 3px;
+  }
+  50% {
+    height: 15px;
+  }
+  100% {
+    height: 3px;
+  }
+}
+@keyframes eq {
+  0% {
+    height: 3px;
+  }
+  50% {
+    height: 15px;
+  }
+  100% {
+    height: 3px;
+  }
+}
+.audio-player .player-controls .eq {
+  display: flex;
+  width: 20px;
+  height: 15px;
+  margin: 0 auto;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.audio-player .player-controls .eq__bar {
+  width: 4px;
+  background: #9af36990;
+  filter: drop-shadow(0 0 5px #e5ebe5);
+}
+.audio-player .player-controls .eq__bar:nth-child(2) {
+  -webkit-animation: eq 1.2s ease-in-out infinite 0s;
+          animation: eq 1.2s ease-in-out infinite 0s;
+}
+.audio-player .player-controls .eq__bar:nth-child(4) {
+  -webkit-animation: eq 1.2s ease-in-out infinite 0.2s;
+          animation: eq 1.2s ease-in-out infinite 0.2s;
+}
+.audio-player .player-controls .eq__bar:nth-child(1) {
+  -webkit-animation: eq 1.2s ease-in-out infinite 0.4s;
+          animation: eq 1.2s ease-in-out infinite 0.4s;
+}
+.audio-player .player-controls .eq__bar:nth-child(3) {
+  -webkit-animation: eq 1.2s ease-in-out infinite 0.6s;
+          animation: eq 1.2s ease-in-out infinite 0.6s;
+}
+.audio-player .player-controls .h-hide {
+  display: none;
+}
+.audio-player .player-controls .h-show {
+  display: block;
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+    <ul class="menu">
+        <li><a href="index.html">Guide</a></li>
+        <li><a href="characters.html">Characters</a></li>
+        <li><a href="hacking.html">Hacking</a></li>
+        <li><a href="weapons.html">Weapons</a></li>
+        <li><a href="enemies.html">Enemies</a></li>
+        <li><a href="sector7g.html">Sector 7G</a></li>
+        <li><a href="extras.html">Extras</a></li>
+    </ul>
+        </header>
+        <main class="content">
+
+<div class="wrap">
+
+<center><h1 id="-matrix-escape-from-sector-7g-" class="anim"><strong>Matrix: Escape from Sector 7G</strong></h1></center><br>
+
+<img style="margin-bottom: 20px;" src="img/characters2.png">
+
+      <!--<a href="#" onclick="switch_style('light');return false;" name="theme" value="light Theme" id="light">Light</a>
+      <a href="#" onclick="switch_style('dark');return false;" name="theme" value="dark Theme" id="dark">Dark</a>-->
+
+<h3>Vex And Shade The Music</h3>
+<img style="float: right; width: 326px; height: 447px; border-radius: 5px; border: 1px solid #4aaaf540; box-shadow: 0 0 30px #224e7035;" src="img/album.png" />
+<div class="audio-player">
+  <div class="player-controls">
+    <div class="ap" id="ap">
+      <div class="ap__inner">
+        <div class="ap__item ap__item--playback">
+          <button class="ap__controls ap__controls--prev">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="24" height="24" viewBox="0 0 24 24">
+              <path d="M9.516 12l8.484-6v12zM6 6h2.016v12h-2.016v-12z"></path>
+            </svg>
+          </button>
+          <button class="ap__controls ap__controls--toggle">
+            <svg class="icon-play" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="36" height="36" viewBox="0 0 36 36" data-play="M 12,26 18.5,22 18.5,14 12,10 z M 18.5,22 25,18 25,18 18.5,14 z" data-pause="M 12,26 16.33,26 16.33,10 12,10 z M 20.66,26 25,26 25,10 20.66,10 z">
+              <path d="M 12,26 18.5,22 18.5,14 12,10 z M 18.5,22 25,18 25,18 18.5,14 z"></path>
+            </svg>
+          </button>
+          <button class="ap__controls ap__controls--next">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="24" height="24" viewBox="0 0 24 24">
+              <path d="M15.984 6h2.016v12h-2.016v-12zM6 18v-12l8.484 6z"></path>
+            </svg>
+          </button>
+          <div class="ap__controls volume-container">
+            <button class="volume-btn">
+                <svg class="icon-volume-on" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M14.016 3.234q3.047 0.656 5.016 3.117t1.969 5.648-1.969 5.648-5.016 3.117v-2.063q2.203-0.656 3.586-2.484t1.383-4.219-1.383-4.219-3.586-2.484v-2.063zM16.5 12q0 2.813-2.484 4.031v-8.063q2.484 1.219 2.484 4.031zM3 9h3.984l5.016-5.016v16.031l-5.016-5.016h-3.984v-6z"></path>
+                </svg>
+                <svg class="icon-volume-off" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M12 3.984v4.219l-2.109-2.109zM4.266 3l16.734 16.734-1.266 1.266-2.063-2.063q-1.734 1.359-3.656 1.828v-2.063q1.172-0.328 2.25-1.172l-4.266-4.266v6.75l-5.016-5.016h-3.984v-6h4.734l-4.734-4.734zM18.984 12q0-2.391-1.383-4.219t-3.586-2.484v-2.063q3.047 0.656 5.016 3.117t1.969 5.648q0 2.25-1.031 4.172l-1.5-1.547q0.516-1.266 0.516-2.625zM16.5 12q0 0.422-0.047 0.609l-2.438-2.438v-2.203q2.484 1.219 2.484 4.031z"></path>
+                </svg>
+              </button>
+            <div class="volume">
+              <div class="volume__track">
+                <div class="volume__bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ap__item ap__item--track">
+          <div class="track">
+            <div class="track__title">Queue is empty</div>
+            <div class="track__time">
+              <span class="track__time--current">--</span>
+              <span> / </span>
+              <span class="track__time--duration">--</span>
+            </div>
+
+            <div class="progress-container">
+              <div class="progress">
+                <div class="progress__bar"></div>
+                <div class="progress__preload"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ap__item ap__item--settings">
+          <button class="ap__controls ap__controls--repeat">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="24" height="24" viewBox="0 0 24 24">
+                <path d="M17.016 17.016v-4.031h1.969v6h-12v3l-3.984-3.984 3.984-3.984v3h10.031zM6.984 6.984v4.031h-1.969v-6h12v-3l3.984 3.984-3.984 3.984v-3h-10.031z"></path>
+              </svg>
+            </button>
+          <button class="ap__controls ap__controls--playlist">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#e5ebe570" width="24" height="24" viewBox="0 0 24 24">
+                <path d="M17.016 12.984l4.969 3-4.969 3v-6zM2.016 15v-2.016h12.984v2.016h-12.984zM18.984 5.016v1.969h-16.969v-1.969h16.969zM18.984 9v2.016h-16.969v-2.016h16.969z"></path>
+              </svg>
+            </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="download"><a href="https://drive.google.com/file/d/1smbSvBC3eC5o_YGHs3tcyLDm0HPR13sS/view?usp=sharing">$ wget album.zip</a></div>
+
+<h3>Wallpapers</h3>
+<a href="img/wallpapers/2.jpeg"><img src="img/wallpapers/2.jpeg"></a>
+<a href="img/wallpapers/1.jpeg"><img src="img/wallpapers/1.jpeg"></a>
+<a href="img/wallpapers/3.jpeg"><img src="img/wallpapers/3.jpeg"></a>
+<a href="img/wallpapers/4.jpeg"><img src="img/wallpapers/4.jpeg"></a>
+<a href="img/wallpapers/5.jpeg"><img src="img/wallpapers/5.jpeg"></a>
+<a href="img/wallpapers/6.jpeg"><img src="img/wallpapers/6.jpeg"></a>
+<br>
+<img style="box-shadow: none; border: none; border-radius: 0; margin-top: 40px; opacity: 0.4" src="img/smiley.png" />
+<br>
+<h3>Random Encounter Table</h3>
+<p>Here’s a table of random encounters for <em>Matrix: Escape from Sector 7G</em>. This table can be used to add unpredictability and excitement to the game as players navigate through the dangerous environment of the Matrix.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Roll</strong></th>
+<th><strong>Encounter</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Outcome</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><strong>Sentinel Patrol</strong></td>
+<td>A group of Sentinels is scanning the area for intruders.</td>
+<td>Players must hide or disable the Sentinels. Failing to do so will trigger an alert, causing reinforcements to arrive.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Glitch in the Matrix</strong></td>
+<td>Reality flickers, and the environment momentarily changes.</td>
+<td>Players must roll a skill check to avoid disorientation. If they fail, they suffer a temporary penalty to their next action.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Encrypted Terminal</strong></td>
+<td>A locked terminal with valuable data is nearby.</td>
+<td>Successfully hacking the terminal grants players valuable information or access to resources. Failing the hack triggers a security protocol.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Disguised Agent</strong></td>
+<td>An Agent disguised as a civilian is nearby, observing the players.</td>
+<td>If players fail to recognize the Agent in time, a surprise attack is initiated. If they succeed, they can avoid or ambush the Agent.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Friendly NPC</strong></td>
+<td>A fellow hacker is hiding in the area, needing help.</td>
+<td>Players can assist the NPC, gaining an ally or useful intel for their mission. However, helping them may attract unwanted attention.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Trap Door</strong></td>
+<td>The ground beneath the players shifts, revealing a hidden trap or escape route.</td>
+<td>Players can choose to investigate, potentially finding hidden resources or avoiding danger. But the trap could also be a dead-end or ambush.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Automated Defense System</strong></td>
+<td>A dormant security system suddenly activates, targeting the players.</td>
+<td>Players must disable or evade the system quickly. Success means they bypass the trap; failure means taking damage or being delayed.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Data Surge</strong></td>
+<td>A surge of data overwhelms the Matrix, creating chaotic effects in the environment.</td>
+<td>Players must roll to resist the effects. Success allows them to use the chaos to their advantage; failure results in confusion or damage.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Rogue Program</strong></td>
+<td>A rogue program, resembling a humanoid figure, offers assistance in exchange for a favor.</td>
+<td>Players can accept the program's help, gaining a temporary boost or resource. However, the favor may come with unforeseen consequences later.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Ambush by Agents</strong></td>
+<td>Multiple Agents appear suddenly, blocking the players' path.</td>
+<td>Players must fight or flee. Successfully defeating the Agents clears the area, but failure may result in capture or retreat.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Red Pill Recruit</strong></td>
+<td>A potential new recruit is attempting to break free from the Matrix and is nearby, confused and vulnerable.</td>
+<td>Players can choose to rescue the recruit, gaining an ally and XP, but they must protect them until they reach a safe point.</td>
+</tr>
+</tbody>
+</table>
+<h4><strong>Using the Table:</strong></h4>
+<ol>
+<li>
+<p><strong>Rolling the Dice:</strong> Players or the Game Master (GM) can roll 2d6 to determine which encounter occurs during the game.</p>
+</li>
+<li>
+<p><strong>Describing the Scene:</strong> The GM narrates the scenario based on the encounter rolled. They can adjust the details to fit the current environment or story.</p>
+</li>
+<li>
+<p><strong>Player Decisions:</strong> Players must then decide how to handle the encounter. The outcome will depend on their actions, skills, and the dice rolls.</p>
+</li>
+<li>
+<p><strong>Random Elements:</strong> The randomness of the encounters ensures that each session is unique, adding tension and unpredictability to the game.</p>
+</li>
+</ol>
+<p>This table can be expanded or customized based on the needs of your game, adding more variety and depth to the encounters in the Matrix.</p>
+
+<br>               
+
+</div>
+
+        </main>
+        <footer class="footer">
+            <div style="position:absolute;bottom:33px; left:328px;">© 2024 Matrix: Escape from Sector 7G. All Rights Reserved</div>
+        </footer>
+    </div>
+</body>
+</html>
+
+<script>
+(function(window, undefined) {
+
+'use strict';
+
+var AudioPlayer = (function() {
+
+  // Player vars!
+  var
+  docTitle = document.title,
+  player   = document.getElementById('ap'),
+  playBtn,
+  playSvg,
+  playSvgPath,
+  prevBtn,
+  nextBtn,
+  plBtn,
+  repeatBtn,
+  volumeBtn,
+  progressBar,
+  preloadBar,
+  curTime,
+  durTime,
+  trackTitle,
+  audio,
+  index = 0,
+  playList,
+  volumeBar,
+  wheelVolumeValue = 0,
+  volumeLength,
+  repeating = false,
+  seeking = false,
+  rightClick = false,
+  apActive = false,
+  // playlist vars
+  pl,
+  plUl,
+  plLi,
+  tplList =
+            '<li class="pl-list" data-track="{count}">'+
+              '<div class="pl-list__track">'+
+                '<div class="pl-list__icon"></div>'+
+                '<div class="pl-list__eq">'+
+                  '<div class="eq">'+
+                    '<div class="eq__bar"></div>'+
+                    '<div class="eq__bar"></div>'+
+                    '<div class="eq__bar"></div>'+
+                    '<div class="eq__bar"></div>'+
+                  '</div>'+
+                '</div>'+
+              '</div>'+
+              '<div class="pl-list__title">{title}</div>'+
+              '<button class="pl-list__download">'+
+                '<svg xmlns="http://www.w3.org/2000/svg"fill="#000000" height="20" viewBox="0 0 448 420" >'+
+                    '<polygon points="216.1,389 161.4,335.2 149.7,346.6 224.2,420 298.7,346.6 286.9,335.2 232.1,389 232.1,282 216.1,282 	"/>'+
+                    '<path d="M367.3,118.4c0-1.2,0.2-2.3,0.2-3.5C367.5,51.4,314.6,0,250.7,0c-46.1,0-85.8,26.8-104.4,65.4c-8.1-4-17.1-6.3-26.8-6.3 c-29.6,0-54.1,23.3-58.9,51.3C25.4,122.4,0,153.8,0,192.8C0,241.9,40.1,282,89.6,282h70.5h21h35V147h16v135h134 c45,0,81.9-37.2,81.9-82.1S412.6,118.5,367.3,118.4z"/>'+
+                '</svg>'+
+              '</button>'+
+            '</li>',
+  // settings
+  settings = {
+    volume        : 0.7,
+    changeDocTitle: true,
+    confirmClose  : true,
+    autoPlay      : false,
+    buffered      : true,
+    notification  : true,
+    playList      : []
+  };
+
+  function init(options) {
+
+    if(!('classList' in document.documentElement)) {
+      return false;
+    }
+
+    if(apActive || player === null) {
+      return 'Player already init';
+    }
+
+    settings = extend(settings, options);
+
+    // get player elements
+    playBtn        = player.querySelector('.ap__controls--toggle');
+    playSvg        = playBtn.querySelector('.icon-play');
+    playSvgPath    = playSvg.querySelector('path');
+    prevBtn        = player.querySelector('.ap__controls--prev');
+    nextBtn        = player.querySelector('.ap__controls--next');
+    repeatBtn      = player.querySelector('.ap__controls--repeat');
+    volumeBtn      = player.querySelector('.volume-btn');
+    plBtn          = player.querySelector('.ap__controls--playlist');
+    curTime        = player.querySelector('.track__time--current');
+    durTime        = player.querySelector('.track__time--duration');
+    trackTitle     = player.querySelector('.track__title');
+    progressBar    = player.querySelector('.progress__bar');
+    preloadBar     = player.querySelector('.progress__preload');
+    volumeBar      = player.querySelector('.volume__bar');
+
+    playList = settings.playList;
+
+    playBtn.addEventListener('click', playToggle, false);
+    volumeBtn.addEventListener('click', volumeToggle, false);
+    repeatBtn.addEventListener('click', repeatToggle, false);
+
+    progressBar.closest('.progress-container').addEventListener('mousedown', handlerBar, false);
+    progressBar.closest('.progress-container').addEventListener('mousemove', seek, false);
+
+    document.documentElement.addEventListener('mouseup', seekingFalse, false);
+
+    volumeBar.closest('.volume').addEventListener('mousedown', handlerVol, false);
+    volumeBar.closest('.volume').addEventListener('mousemove', setVolume);
+    volumeBar.closest('.volume').addEventListener(wheel(), setVolume, false);
+
+    document.documentElement.addEventListener('mouseup', seekingFalse, false);
+
+    prevBtn.addEventListener('click', prev, false);
+    nextBtn.addEventListener('click', next, false);
+
+    apActive = true;
+
+    // Create playlist
+    renderPL();
+    plBtn.addEventListener('click', plToggle, false);
+
+    // Create audio object
+    audio = new Audio();
+    audio.volume = settings.volume;
+    audio.preload = 'auto';
+
+    audio.addEventListener('error', errorHandler, false);
+    audio.addEventListener('timeupdate', timeUpdate, false);
+    audio.addEventListener('ended', doEnd, false);
+
+    volumeBar.style.height = audio.volume * 100 + '%';
+    volumeLength = volumeBar.css('height');
+
+    if(settings.confirmClose) {
+      window.addEventListener("beforeunload", beforeUnload, false);
+    }
+
+    if(isEmptyList()) {
+      return false;
+    }
+    audio.src = playList[index].file;
+    trackTitle.innerHTML = playList[index].title;
+
+    if(settings.autoPlay) {
+      audio.play();
+      playBtn.classList.add('is-playing');
+      playSvgPath.setAttribute('d', playSvg.getAttribute('data-pause'));
+      plLi[index].classList.add('pl-list--current');
+      notify(playList[index].title, {
+        icon: playList[index].icon,
+        body: 'Now playing'
+      });
+    }
+  }
+
+  function changeDocumentTitle(title) {
+    if(settings.changeDocTitle) {
+      if(title) {
+        document.title = title;
+      }
+      else {
+        document.title = docTitle;
+      }
+    }
+  }
+
+  function beforeUnload(evt) {
+    if(!audio.paused) {
+      var message = 'Music still playing';
+      evt.returnValue = message;
+      return message;
+    }
+  }
+
+  function errorHandler(evt) {
+    if(isEmptyList()) {
+      return;
+    }
+    var mediaError = {
+      '1': 'MEDIA_ERR_ABORTED',
+      '2': 'MEDIA_ERR_NETWORK',
+      '3': 'MEDIA_ERR_DECODE',
+      '4': 'MEDIA_ERR_SRC_NOT_SUPPORTED'
+    };
+    audio.pause();
+    curTime.innerHTML = '--';
+    durTime.innerHTML = '--';
+    progressBar.style.width = 0;
+    preloadBar.style.width = 0;
+    playBtn.classList.remove('is-playing');
+    playSvgPath.setAttribute('d', playSvg.getAttribute('data-play'));
+    plLi[index] && plLi[index].classList.remove('pl-list--current');
+    changeDocumentTitle();
+    throw new Error('Houston we have a problem: ' + mediaError[evt.target.error.code]);
+  }
+
+/**
+ * UPDATE PL
+ */
+  function updatePL(addList) {
+    if(!apActive) {
+      return 'Player is not yet initialized';
+    }
+    if(!Array.isArray(addList)) {
+      return;
+    }
+    if(addList.length === 0) {
+      return;
+    }
+
+    var count = playList.length;
+    var html  = [];
+    playList.push.apply(playList, addList);
+    addList.forEach(function(item) {
+      html.push(
+        tplList.replace('{count}', count++).replace('{title}', item.title)
+      );
+    });
+    // If exist empty message
+    if(plUl.querySelector('.pl-list--empty')) {
+      plUl.removeChild( pl.querySelector('.pl-list--empty') );
+      audio.src = playList[index].file;
+      trackTitle.innerHTML = playList[index].title;
+    }
+    // Add song into playlist
+    plUl.insertAdjacentHTML('beforeEnd', html.join(''));
+    plLi = pl.querySelectorAll('li');
+  }
+
+/**
+ *  PlayList methods
+ */
+    function renderPL() {
+      var html = [];
+
+      playList.forEach(function(item, i) {
+        html.push(
+          tplList.replace('{count}', i).replace('{title}', item.title)
+        );
+      });
+
+      pl = create('div', {
+        'className': 'pl-container',
+        'id': 'pl',
+        'innerHTML': '<ul class="pl-ul">' + (!isEmptyList() ? html.join('') : '<li class="pl-list--empty">PlayList is empty</li>') + '</ul>'
+      });
+
+      player.parentNode.insertBefore(pl, player.nextSibling);
+
+      plUl = pl.querySelector('.pl-ul');
+      plLi = plUl.querySelectorAll('li');
+
+      pl.addEventListener('click', listHandler, false);
+    }
+
+    function listHandler(evt) {
+      evt.preventDefault();
+
+      if(evt.target.matches('.pl-list__title') || evt.target.matches('.pl-list__track') || evt.target.matches('.pl-list__icon') || evt.target.matches('.pl-list__eq') || evt.target.matches('.eq')) {
+        var current = parseInt(evt.target.closest('.pl-list').getAttribute('data-track'), 10);
+        if(index !== current) {
+          index = current;
+          play(current);
+        }
+        else {
+          playToggle();
+        }
+      } else {
+        if(!!evt.target.closest('.pl-list__remove')) {
+          var parentEl = evt.target.closest('.pl-list');
+          var isDel = parseInt(parentEl.getAttribute('data-track'), 10);
+
+          playList.splice(isDel, 1);
+          parentEl.closest('.pl-ul').removeChild(parentEl);
+
+          plLi = pl.querySelectorAll('li');
+
+          [].forEach.call(plLi, function(el, i) {
+            el.setAttribute('data-track', i);
+          });
+
+          if(!audio.paused) {
+
+            if(isDel === index) {
+              play(index);
+            }
+
+          }
+          else {
+            if(isEmptyList()) {
+              clearAll();
+            }
+            else {
+              if(isDel === index) {
+                if(isDel > playList.length - 1) {
+                  index -= 1;
+                }
+                audio.src = playList[index].file;
+                trackTitle.innerHTML = playList[index].title;
+                progressBar.style.width = 0;
+              }
+            }
+          }
+          if(isDel < index) {
+            index--;
+          }
+        }
+      }
+    }
+
+    function plActive() {
+      if(audio.paused) {
+        plLi[index].classList.remove('pl-list--current');
+        return;
+      }
+      var current = index;
+      for(var i = 0, len = plLi.length; len > i; i++) {
+        plLi[i].classList.remove('pl-list--current');
+      }
+      plLi[current].classList.add('pl-list--current');
+    }
+
+
+/**
+ * Player methods
+ */
+  function play(currentIndex) {
+
+    if(isEmptyList()) {
+      return clearAll();
+    }
+
+    index = (currentIndex + playList.length) % playList.length;
+
+    audio.src = playList[index].file;
+    trackTitle.innerHTML = playList[index].title;
+
+    // Change document title
+    changeDocumentTitle(playList[index].title);
+
+    // Audio play
+    audio.play();
+
+    // Show notification
+    notify(playList[index].title, {
+      icon: playList[index].icon,
+      body: 'Now playing',
+      tag: 'music-player'
+    });
+
+    // Toggle play button
+    playBtn.classList.add('is-playing');
+    playSvgPath.setAttribute('d', playSvg.getAttribute('data-pause'));
+
+    // Set active song playlist
+    plActive();
+  }
+
+  function prev() {
+    play(index - 1);
+  }
+
+  function next() {
+    play(index + 1);
+  }
+
+  function isEmptyList() {
+    return playList.length === 0;
+  }
+
+  function clearAll() {
+    audio.pause();
+    audio.src = '';
+    trackTitle.innerHTML = 'queue is empty';
+    curTime.innerHTML = '--';
+    durTime.innerHTML = '--';
+    progressBar.style.width = 0;
+    preloadBar.style.width = 0;
+    playBtn.classList.remove('is-playing');
+    playSvgPath.setAttribute('d', playSvg.getAttribute('data-play'));
+    if(!plUl.querySelector('.pl-list--empty')) {
+      plUl.innerHTML = '<li class="pl-list--empty">PlayList is empty</li>';
+    }
+    changeDocumentTitle();
+  }
+
+  function playToggle() {
+    if(isEmptyList()) {
+      return;
+    }
+    if(audio.paused) {
+
+      if(audio.currentTime === 0) {
+        notify(playList[index].title, {
+          icon: playList[index].icon,
+          body: 'Now playing'
+        });
+      }
+      changeDocumentTitle(playList[index].title);
+
+      audio.play();
+
+      playBtn.classList.add('is-playing');
+      playSvgPath.setAttribute('d', playSvg.getAttribute('data-pause'));
+    }
+    else {
+      changeDocumentTitle();
+      audio.pause();
+      playBtn.classList.remove('is-playing');
+      playSvgPath.setAttribute('d', playSvg.getAttribute('data-play'));
+    }
+    plActive();
+  }
+
+  function volumeToggle() {
+    if(audio.muted) {
+      if(parseInt(volumeLength, 10) === 0) {
+        volumeBar.style.height = settings.volume * 100 + '%';
+        audio.volume = settings.volume;
+      }
+      else {
+        volumeBar.style.height = volumeLength;
+      }
+      audio.muted = false;
+      volumeBtn.classList.remove('has-muted');
+    }
+    else {
+      audio.muted = true;
+      volumeBar.style.height = 0;
+      volumeBtn.classList.add('has-muted');
+    }
+  }
+
+  function repeatToggle() {
+    if(repeatBtn.classList.contains('is-active')) {
+      repeating = false;
+      repeatBtn.classList.remove('is-active');
+    }
+    else {
+      repeating = true;
+      repeatBtn.classList.add('is-active');
+    }
+  }
+
+  function plToggle() {
+    plBtn.classList.toggle('is-active');
+    pl.classList.toggle('h-show');
+  }
+
+  function timeUpdate() {
+    if(audio.readyState === 0) return;
+
+    var barlength = Math.round(audio.currentTime * (100 / audio.duration));
+    progressBar.style.width = barlength + '%';
+
+    var
+    curMins = Math.floor(audio.currentTime / 60),
+    curSecs = Math.floor(audio.currentTime - curMins * 60),
+    mins = Math.floor(audio.duration / 60),
+    secs = Math.floor(audio.duration - mins * 60);
+    (curSecs < 10) && (curSecs = '0' + curSecs);
+    (secs < 10) && (secs = '0' + secs);
+
+    curTime.innerHTML = curMins + ':' + curSecs;
+    durTime.innerHTML = mins + ':' + secs;
+
+    if(settings.buffered) {
+      var buffered = audio.buffered;
+      if(buffered.length) {
+        var loaded = Math.round(100 * buffered.end(0) / audio.duration);
+        preloadBar.style.width = loaded + '%';
+      }
+    }
+  }
+
+  /**
+   * TODO shuffle
+   */
+  function shuffle() {
+    if(shuffle) {
+      index = Math.round(Math.random() * playList.length);
+    }
+  }
+
+  function doEnd() {
+    if(index === playList.length - 1) {
+      if(!repeating) {
+        audio.pause();
+        plActive();
+        playBtn.classList.remove('is-playing');
+        playSvgPath.setAttribute('d', playSvg.getAttribute('data-play'));
+        return;
+      }
+      else {
+        play(0);
+      }
+    }
+    else {
+      play(index + 1);
+    }
+  }
+
+  function moveBar(evt, el, dir) {
+    var value;
+    if(dir === 'horizontal') {
+      value = Math.round( ((evt.clientX - el.offset().left) + window.pageXOffset)  * 100 / el.parentNode.offsetWidth);
+      el.style.width = value + '%';
+      return value;
+    }
+    else {
+      if(evt.type === wheel()) {
+        value = parseInt(volumeLength, 10);
+        var delta = evt.deltaY || evt.detail || -evt.wheelDelta;
+        value = (delta > 0) ? value - 10 : value + 10;
+      }
+      else {
+        var offset = (el.offset().top + el.offsetHeight) - window.pageYOffset;
+        value = Math.round((offset - evt.clientY));
+      }
+      if(value > 100) value = wheelVolumeValue = 100;
+      if(value < 0) value = wheelVolumeValue = 0;
+      volumeBar.style.height = value + '%';
+      return value;
+    }
+  }
+
+  function handlerBar(evt) {
+    rightClick = (evt.which === 3) ? true : false;
+    seeking = true;
+    seek(evt);
+  }
+
+  function handlerVol(evt) {
+    rightClick = (evt.which === 3) ? true : false;
+    seeking = true;
+    setVolume(evt);
+  }
+
+  function seek(evt) {
+    if(seeking && rightClick === false && audio.readyState !== 0) {
+      var value = moveBar(evt, progressBar, 'horizontal');
+      audio.currentTime = audio.duration * (value / 100);
+    }
+  }
+
+  function seekingFalse() {
+    seeking = false;
+  }
+
+  function setVolume(evt) {
+    evt.preventDefault();
+    volumeLength = volumeBar.css('height');
+    if(seeking && rightClick === false || evt.type === wheel()) {
+      var value = moveBar(evt, volumeBar.parentNode, 'vertical') / 100;
+      if(value <= 0) {
+        audio.volume = 0;
+        audio.muted = true;
+        volumeBtn.classList.add('has-muted');
+      }
+      else {
+        if(audio.muted) audio.muted = false;
+        audio.volume = value;
+        volumeBtn.classList.remove('has-muted');
+      }
+    }
+  }
+
+  function notify(title, attr) {
+    if(!settings.notification) {
+      return;
+    }
+    if(window.Notification === undefined) {
+      return;
+    }
+    attr.tag = 'AP music player';
+    window.Notification.requestPermission(function(access) {
+      if(access === 'granted') {
+        var notice = new Notification(title.substr(0, 110), attr);
+        setTimeout(notice.close.bind(notice), 5000);
+      }
+    });
+  }
+
+/* Destroy method. Clear All */
+  function destroy() {
+    if(!apActive) return;
+
+    if(settings.confirmClose) {
+      window.removeEventListener('beforeunload', beforeUnload, false);
+    }
+
+    playBtn.removeEventListener('click', playToggle, false);
+    volumeBtn.removeEventListener('click', volumeToggle, false);
+    repeatBtn.removeEventListener('click', repeatToggle, false);
+    plBtn.removeEventListener('click', plToggle, false);
+
+    progressBar.closest('.progress-container').removeEventListener('mousedown', handlerBar, false);
+    progressBar.closest('.progress-container').removeEventListener('mousemove', seek, false);
+    document.documentElement.removeEventListener('mouseup', seekingFalse, false);
+
+    volumeBar.closest('.volume').removeEventListener('mousedown', handlerVol, false);
+    volumeBar.closest('.volume').removeEventListener('mousemove', setVolume);
+    volumeBar.closest('.volume').removeEventListener(wheel(), setVolume);
+    document.documentElement.removeEventListener('mouseup', seekingFalse, false);
+
+    prevBtn.removeEventListener('click', prev, false);
+    nextBtn.removeEventListener('click', next, false);
+
+    audio.removeEventListener('error', errorHandler, false);
+    audio.removeEventListener('timeupdate', timeUpdate, false);
+    audio.removeEventListener('ended', doEnd, false);
+
+    // Playlist
+    pl.removeEventListener('click', listHandler, false);
+    pl.parentNode.removeChild(pl);
+
+    audio.pause();
+    apActive = false;
+    index = 0;
+
+    playBtn.classList.remove('is-playing');
+    playSvgPath.setAttribute('d', playSvg.getAttribute('data-play'));
+    volumeBtn.classList.remove('has-muted');
+    plBtn.classList.remove('is-active');
+    repeatBtn.classList.remove('is-active');
+
+    // Remove player from the DOM if necessary
+    // player.parentNode.removeChild(player);
+  }
+
+
+/**
+ *  Helpers
+ */
+  function wheel() {
+    var wheel;
+    if ('onwheel' in document) {
+      wheel = 'wheel';
+    } else if ('onmousewheel' in document) {
+      wheel = 'mousewheel';
+    } else {
+      wheel = 'MozMousePixelScroll';
+    }
+    return wheel;
+  }
+
+  function extend(defaults, options) {
+    for(var name in options) {
+      if(defaults.hasOwnProperty(name)) {
+        defaults[name] = options[name];
+      }
+    }
+    return defaults;
+  }
+  
+  function create(el, attr) {
+    var element = document.createElement(el);
+    if(attr) {
+      for(var name in attr) {
+        if(element[name] !== undefined) {
+          element[name] = attr[name];
+        }
+      }
+    }
+    return element;
+  }
+
+  function getTrack(index) {
+    return playList[index];
+  }
+
+  Element.prototype.offset = function() {
+    var el = this.getBoundingClientRect(),
+    scrollLeft = window.pageXOffset || document.documentElement.scrollLeft,
+    scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+    return {
+      top: el.top + scrollTop,
+      left: el.left + scrollLeft
+    };
+  };
+
+  Element.prototype.css = function(attr) {
+    if(typeof attr === 'string') {
+      return getComputedStyle(this, '')[attr];
+    }
+    else if(typeof attr === 'object') {
+      for(var name in attr) {
+        if(this.style[name] !== undefined) {
+          this.style[name] = attr[name];
+        }
+      }
+    }
+  };
+
+  // matches polyfill
+  window.Element && function(ElementPrototype) {
+      ElementPrototype.matches = ElementPrototype.matches ||
+      ElementPrototype.matchesSelector ||
+      ElementPrototype.webkitMatchesSelector ||
+      ElementPrototype.msMatchesSelector ||
+      function(selector) {
+          var node = this, nodes = (node.parentNode || node.document).querySelectorAll(selector), i = -1;
+          while (nodes[++i] && nodes[i] != node);
+          return !!nodes[i];
+      };
+  }(Element.prototype);
+
+  // closest polyfill
+  window.Element && function(ElementPrototype) {
+      ElementPrototype.closest = ElementPrototype.closest ||
+      function(selector) {
+          var el = this;
+          while (el.matches && !el.matches(selector)) el = el.parentNode;
+          return el.matches ? el : null;
+      };
+  }(Element.prototype);
+
+/**
+ *  Public methods
+ */
+  return {
+    init: init,
+    update: updatePL,
+    destroy: destroy,
+    getTrack: getTrack
+  };
+
+})();
+
+window.AP = AudioPlayer;
+
+})(window);
+
+// TEST: image for web notifications
+var iconImage = 'http://funkyimg.com/i/21pX5.png';
+
+AP.init({
+  playList: [
+    {'icon': iconImage, 'title': 'Sector 7G', 'file': 'music/Sector 7G.mp3'},
+    {'icon': iconImage, 'title': 'Hack the Night', 'file': 'music/Hack the Night.mp3'},
+    {'icon': iconImage, 'title': 'Escape From Sector 7G', 'file': 'music/Escape From Sector 7G.mp3'},
+    {'icon': iconImage, 'title': 'Shadow Run', 'file': 'music/Shadow Run.mp3'},
+    {'icon': iconImage, 'title': 'Invisible Chains', 'file': 'music/Invisible Chains.mp3'},
+    {'icon': iconImage, 'title': 'Maze Run', 'file': 'music/Maze Run.mp3'},
+    {'icon': iconImage, 'title': 'Ghosted Code', 'file': 'music/Ghosted Code.mp3'},
+    {'icon': iconImage, 'title': 'Ghosted Code Reprise', 'file': 'music/Ghosted Code Reprise.mp3'},
+    {'icon': iconImage, 'title': 'Agents Raining', 'file': 'music/Agents Raining.mp3'},
+    {'icon': iconImage, 'title': 'Break In Break Out', 'file': 'music/Break In Break Out.mp3'},
+    {'icon': iconImage, 'title': 'Vex and Shade', 'file': 'music/Vex and Shade.mp3'},
+    {'icon': iconImage, 'title': 'Vex and Shade Reprise', 'file': 'music/Vex and Shade Reprise.mp3'}
+  ]
+});
+
+// TEST: update playlist
+// document.getElementById('addSongs').addEventListener('click', function(e) {
+//   e.preventDefault();
+//   AP.update([
+//     {'icon': iconImage, 'title': 'Drifting', 'file': 'https://a.clyp.it/bthbgqcs.mp3'},
+//     {'icon': iconImage, 'title': 'Clap Along (Lorem ipsum dolor sit amet, consectetur adipisicing.)', 'file': 'https://a.clyp.it/lygki3hx.mp3'},
+//     {'icon': iconImage, 'title': 'Pop Tune', 'file': 'https://a.clyp.it/enddsv44.mp3'}
+//   ]);
+// })
+
+$(document).ready(function(){
+  $(".pl-list__download").on("click", function(){
+    var trackPlaying = $(this).closest(".pl-list");
+    console.log(AP.getTrack(trackPlaying.attr("data-track")));
+  });
+});
+</script>
+

@@ -1,0 +1,217 @@
+ body {
+    background: #010302 url('img/bck.png');
+    font-family: 'Share Tech Mono', monospace;
+    color: #e5ebe5;
+    text-shadow: 0 0 5px #4c909c80;
+    padding: 30px 0 30px 0;
+ }
+
+.container {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.container img {
+	max-width: 100%;
+	opacity: 0.7;
+	border-radius: 50px;
+    box-shadow: 0 0 30px #224e70;
+    border: 2px solid #4aaaf565;
+}
+
+.header {
+    background: url('img/bckn.png') no-repeat center top;
+    text-align: center;
+    color: #fff;
+    min-height: 191px;
+}
+
+.wrap {margin-top: -155px; margin-bottom: -130px;}
+
+.content {
+    background: url('img/bckn3.png') repeat-y top center;
+    text-align:left;
+    padding: 70px;
+}
+
+.footer {
+    background: url('img/bckn2.png') no-repeat center bottom;
+    font-size: 12px;
+    text-align: center;
+    color: #80bfff44;
+    min-height: 141px;
+    position:relative;
+    z-index: -1;
+}
+.footer p {
+    padding: 0;
+    margin: 0;
+}
+
+ h1 {
+    font-size: 22px;
+ }
+ h2 {
+    font-size: 20px;
+ }
+ a {
+    color: #a286ff; 
+    text-decoration: none;
+ }
+ a:hover {
+    color: #00FFFF; 
+ }
+ .menu {
+    display: flex;
+    justify-content: center;
+   /* background-color: #00ffea03;
+    border: 1px solid #00ffea06;*/
+    padding: 15px;
+    list-style-type: none;
+    border-radius: 0 0 6px 6px;
+    margin: 0 auto;
+    text-transform: uppercase;
+    width: 580px;
+    text-align: center;
+    padding-top: 30px;
+    padding-left: 40px;
+    font-size: 13px;
+    /*justify-content: space-between;*/
+ }
+
+ .menu li {
+     margin: 0;
+ }
+
+ .menu a {
+     color: #00ffea50;
+     text-decoration: none;
+     padding: 10px 10px;
+     transition: background-color 0.2s, color 0.2s;
+     border-radius: 4px;
+ }
+
+ .menu a:hover {
+     background-color: #00ffea22;
+     color: #00ffea95;
+     box-shadow: 0 0 10px rgba(0, 255, 234, 0.1);
+ }
+ h1, h2, h3, h4 {
+     color: #9af369;
+     text-transform: uppercase;
+     margin-top: 2rem;
+ }
+ h4 {
+    color: #a17dff;
+    font-size: 16px;
+    font-weight: 600;
+ }
+ hr {
+     background: transparent;
+     border: 0;
+     border-bottom: 1px solid #00ffea40;
+     box-shadow: 0 0 4px #224e7099;
+     margin: 0 auto;
+     margin: 50px 0 50px 0;
+ }
+
+
+/* Table Container */
+.table-container {
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background-color: #7bbdff09;
+    color: #62dddc;
+    font-size: 11px;
+    box-shadow: 0 0 20px #0a2f4a60;
+}
+
+/* Table Header */
+table th {
+    padding: 0.3rem 1rem;
+    background-color: #00ffea05;
+    color: #9af369;
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #62dddc10;
+}
+
+/* Table Body */
+table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #62dddc10;
+    color: #99cceb90;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Row Hover Effect */
+table tr:hover {
+
+}
+
+/* Table Alternating Row Background */
+table tr:nth-child(even) {
+    background-color: transparent;
+}
+
+/* Table Borders */
+table, th, td {
+    border: 1px solid #62dddc10;
+}
+
+/* Table Caption */
+caption {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #0aff95;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    table th, table td {
+        padding: 0.5rem;
+    }
+
+    .table-container {
+        width: 100%;
+        padding: 0.5rem;
+    }
+}
+
+      .anim {
+            position: relative;
+            color: #9af369;
+            overflow: hidden;
+            background: linear-gradient(45deg, #000, #9af369, #000);
+            background-repeat: no-repeat;
+            background-size: 80%;
+            animation: animate 4s linear infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: #9af36966;
+        }
+
+        @keyframes animate {
+            0% {
+                background-position: -370%;
+            }
+
+            100% {
+                background-position: 370%;
+            }
+        }
+
+.download {
+  background: #7bbdff09;
+  padding: 30px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px #224e7040;
+  border: 1px solid #4aaaf514;
+}
