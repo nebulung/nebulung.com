@@ -1,0 +1,66 @@
+// Audio-reactive logo: while any <audio> on the page plays, the scrolling
+// texture behind the logo cutout speeds up with the bass and shifts hue.
+// Falls back silently if WebAudio is unavailable or the file is cross-origin.
+(function () {
+  var top = document.getElementById('top');
+  if (!top || !window.AudioContext) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var ctx = null, analyser = null, data = null, raf = null;
+  var pos = 0, last = 0, level = 0;
+  var hooked = new WeakSet();
+
+  function ensureGraph(audio) {
+    if (!ctx) {
+      ctx = new AudioContext();
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.75;
+      data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.connect(ctx.destination);
+    }
+    if (!hooked.has(audio)) {
+      try {
+        var src = ctx.createMediaElementSource(audio);
+        src.connect(analyser);
+        hooked.add(audio);
+      } catch (e) { /* already hooked elsewhere; leave audio alone */ }
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(50, t - last); last = t;
+    analyser.getByteFrequencyData(data);
+    // Bass bins only (roughly 20-200 Hz at 44.1kHz, fftSize 256)
+    var sum = 0, n = 6;
+    for (var i = 1; i <= n; i++) sum += data[i];
+    var bass = sum / n / 255;
+    level += (bass - level) * 0.35;
+    // Base scroll ~73px/s (2048px / 28s); bass pushes it up to ~6x
+    pos = (pos + dt * 0.073 * (1 + level * 5)) % 2048;
+    top.style.backgroundPosition = pos.toFixed(1) + 'px 0';
+    top.style.filter = 'hue-rotate(' + (level * 70).toFixed(1) + 'deg) saturate(' + (1 + level * 0.9).toFixed(2) + ')';
+  }
+
+  function start(audio) {
+    ensureGraph(audio);
+    top.style.animation = 'none';
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function stop() {
+    if (document.querySelector('audio:not([paused])')) return;
+    if (raf) cancelAnimationFrame(raf);
+    raf = null; level = 0;
+    top.style.filter = '';
+    top.style.animation = '';
+    top.style.backgroundPosition = '';
+  }
+
+  document.addEventListener('play', function (e) {
+    if (e.target.tagName === 'AUDIO') start(e.target);
+  }, true);
+  document.addEventListener('pause', stop, true);
+  document.addEventListener('ended', stop, true);
+})();
