@@ -1051,3 +1051,12 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .containerl:hover .image { opacity: 0.6; }
 .containerl:hover .middle { opacity: 1; visibility: visible; }
 .containerl .text { background-color: transparent; }
+
+/* Beautified post lists (category + archive) */
+.post-list { margin: 20px auto 36px; border-top: 1px solid #13222b; }
+.post-list a { display: flex; align-items: baseline; gap: 18px; padding: 8px 10px; border-bottom: 1px solid #13222b; text-decoration: none; transition: background 0.15s ease; }
+.post-list a:hover { background: #0f1b22; }
+.pl-date { font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.06em; color: #33556a; white-space: nowrap; }
+.pl-title { color: #4a724e; }
+.post-list a:hover .pl-title { color: #6da873; }
+.pl-cat { margin-left: auto; font-size: 11px; color: #33556a; white-space: nowrap; }

@@ -9,9 +9,11 @@ description: Every post on nebulung.com, by category and year.
 
 ## Categories
 
+<nav class="post-list">
 {% for cat in site.categories %}
-- [{{ cat[0] }}]({{ '/category/' | append: cat[0] | append: '/' | relative_url }}) ({{ cat[1].size }})
+<a href="{{ '/category/' | append: cat[0] | append: '/' | relative_url }}"><span class="pl-date">{{ cat[1].size }} posts</span><span class="pl-title">{{ cat[0] }}</span></a>
 {% endfor %}
+</nav>
 
 ## All posts
 
@@ -19,16 +21,9 @@ description: Every post on nebulung.com, by category and year.
 {% for year in by_year %}
 ### {{ year.name }}
 
+<nav class="post-list">
 {% for post in year.items %}
-- {{ post.date | date: "%Y-%m-%d" }} — [{{ post.title }}]({{ post.url | relative_url }}) <span class="archive-cat">{{ post.categories | join: ", " }}</span>
+<a href="{{ post.url | relative_url }}"><span class="pl-date">{{ post.date | date: "%Y-%m-%d" }}</span><span class="pl-title">{{ post.title }}</span><span class="pl-cat">{{ post.categories | join: ", " }}</span></a>
 {% endfor %}
-{% endfor %}
-
-## Tags
-
-{% assign tags = site.tags | sort %}
-{% for tag in tags %}
-<span id="tag-{{ tag[0] }}">**{{ tag[0] }}**</span> ({{ tag[1].size }}):
-{% for post in tag[1] %}[{{ post.title }}]({{ post.url | relative_url }}){% unless forloop.last %} · {% endunless %}{% endfor %}
-
+</nav>
 {% endfor %}
