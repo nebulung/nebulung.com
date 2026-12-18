@@ -1043,3 +1043,11 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 
 /* Quote box = code box without code font/formatting */
 .projects-box { border: 1px solid #13222b; border-radius: 4px; background-color: #0f1b22; box-shadow: 1px 1px 1px 0 rgba(0,0,0,0.1); padding: 6px 22px 14px; margin: 36px 0; }
+
+/* Themes hover popups */
+.containerl { position: relative; width: 100%; }
+.containerl .image { opacity: 1; display: block; width: 100%; height: auto; transition: .5s ease; backface-visibility: hidden; }
+.containerl .middle { transition: .5s ease; opacity: 0; visibility: hidden; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 5; }
+.containerl:hover .image { opacity: 0.6; }
+.containerl:hover .middle { opacity: 1; visibility: visible; }
+.containerl .text { background-color: transparent; }
