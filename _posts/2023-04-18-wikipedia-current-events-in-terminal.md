@@ -9,7 +9,10 @@ htmly_type: post
 ---
 
 <div id="codelabel">Simple</div>
-    w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | less +/"$(date '+%B %d')"
+
+```
+w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | less +/"$(date '+%B %d')"
+```
 
 <div id="codelabel">Filtered <a href="#img1">-output</a>
 <a href="#" class="lightbox" id="img1">

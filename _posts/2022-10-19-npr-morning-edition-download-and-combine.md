@@ -9,7 +9,10 @@ htmly_type: post
 ---
 
 <div id="codelabel">Downloads the Morning Edition programs, combines, adds cover art and sends to media player</div>
-    #!/bin/bash
+
+```
+#!/bin/bash
+```
 
     wget -q "http://www.npr.org/programs/morning-edition/" -O-|grep "audio-module-listen"|grep ".mp3"|cut -d" -f4|grep -v "me_0"|while read mp3;do wget -P tmp "$mp3";done;cat tmp/* >npr.mp3
 
@@ -18,4 +21,7 @@ htmly_type: post
     exit 0
 
 <div id="codelabel">Uses eyeD3 to write Mp3 tags</div>
-    sudo pacman -S python-eyed3
+
+```
+sudo pacman -S python-eyed3
+```

@@ -9,12 +9,18 @@ htmly_type: post
 ---
 
 <div id="codelabel">Get yt-dlp</div>
-    wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
+
+```
+wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
+```
 
     chmod a+rx /usr/local/bin/yt-dlp
 
 <div id="codelabel">Best audio and video merged into a single file</div>
-    yt-dlp -f 'bv*+ba' https://www.youtube.com/watch?v=nK9-feOHdcA -o '%(id)s.%(ext)s'
+
+```
+yt-dlp -f 'bv*+ba' https://www.youtube.com/watch?v=nK9-feOHdcA -o '%(id)s.%(ext)s'
+```
 
 <div id="codelabel">To avoid webm, use --list-formats and the -f switch</div>
 

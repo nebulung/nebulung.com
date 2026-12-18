@@ -9,15 +9,24 @@ htmly_type: post
 ---
 
 <div id="codelabel">Might require debugedit binary</div>
-     sudo pacman -Syu base-devel
+
+```
+ sudo pacman -Syu base-devel
+```
 
 <div id="codelabel">Dependency</div>
-    git clone https://aur.archlinux.org/zmusic.git
-    cd zmusic && makepkg -si
+
+```
+git clone https://aur.archlinux.org/zmusic.git
+cd zmusic && makepkg -si
+```
 
 <div id="codelabel">Install GZDoom</div>
-    git clone https://aur.archlinux.org/gzdoom.git
-    cd gzdoom && makepkg -si
+
+```
+git clone https://aur.archlinux.org/gzdoom.git
+cd gzdoom && makepkg -si
+```
 
 <!--more-->
 <div style="width: 570px; padding: 12px 0 0 7px; background: url(https://i.imgur.com/7OdEz98.png); background-position: right; background-repeat: no-repeat; opacity:1.0;">
