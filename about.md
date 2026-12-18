@@ -66,7 +66,6 @@ audio:hover {opacity:0.65}
 <a href="mailto:unsound@gmail.com"><span class="ll-name">Email</span><span class="ll-note">unsound@gmail.com</span></a>
 <a href="https://github.com/tacojones"><span class="ll-name">GitHub</span><span class="ll-note">themes, desklets, code</span></a>
 <a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">tracks and experiments</span></a>
-<a href="https://open.spotify.com/show/4ljNvW7owCfxiCgqdyYRDJ"><span class="ll-name">Podcast</span><span class="ll-note">on Spotify</span></a>
 <a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
 <a href="https://www.instagram.com/n3bulung"><span class="ll-name">Instagram</span><span class="ll-note">@n3bulung</span></a>
 </nav>
