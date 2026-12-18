@@ -89,6 +89,14 @@
       if (open) { var i = drpdwn.querySelector('.search-input'); if (i) i.focus(); }
     });
   }
+  // Preview subpath fix: legacy posts use root-absolute /filez and /content
+  var base = '{{ site.baseurl }}';
+  if (base) {
+    document.querySelectorAll('img[src^="/filez/"],img[src^="/content/"],source[src^="/filez/"],a[href^="/filez/"]').forEach(function(el) {
+      var attr = el.hasAttribute('src') ? 'src' : 'href';
+      el.setAttribute(attr, base + el.getAttribute(attr));
+    });
+  }
   document.addEventListener('DOMContentLoaded', function() {
     if (typeof NebuPlayer !== 'undefined') {
       document.querySelectorAll('[class*="ready-player"]').forEach(function(el) {
