@@ -65,34 +65,43 @@ audio:hover {opacity:0.65}
     display: none;
 }
 </style>
-<div class="social-links">
-<a href="mailto:unsound@gmail.com" class="social-link">
-<svg viewBox="0 0 16 16"><path d="M1 4l7 5 7-5"/><rect x="1" y="3" width="14" height="10"/></svg>
-<span>Email</span>
-</a>
-<span class="social-sep">•</span>
-<a href="https://github.com/tacojones" class="social-link">
-<svg viewBox="0 0 16 16"><path d="M8 1v10M5 8l3 3 3-3M4 15c0-2 1.5-3 4-3s4 1 4 3"/></svg>
-<span>GitHub</span>
-</a>
-<span class="social-sep">•</span>
-<a href="https://soundcloud.com/unsound-1" class="social-link">
-<svg viewBox="0 0 16 16"><path d="M1 9v-2M4 11V5M7 13V3M10 11V5M13 9v-2"/></svg>
-<span>SoundCloud</span>
-</a>
-<span class="social-sep">•</span>
-<a href="https://open.spotify.com/show/4ljNvW7owCfxiCgqdyYRDJ?si=00a2e4ae27b149b0" class="social-link">
-<svg viewBox="0 0 16 16"><circle cx="8" cy="10" r="2"/><path d="M8 8V2M4 5c2-1.5 6-1.5 8 0M5.5 7c1.2-.8 3.8-.8 5 0"/></svg>
-<span>Podcast</span>
-</a>
-<span class="social-sep">•</span>
-<a href="https://nebulung.itch.io" class="social-link">
-<svg viewBox="0 0 16 16"><path d="M8 2l5 6-5 6-5-6z"/></svg>
-<span>Itch.io</span>
-</a>
-</div>
+<nav class="link-list" aria-label="Elsewhere">
+<a href="mailto:unsound@gmail.com"><span class="ll-name">Email</span><span class="ll-note">unsound@gmail.com</span></a>
+<a href="https://github.com/tacojones"><span class="ll-name">GitHub</span><span class="ll-note">themes, desklets, code</span></a>
+<a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">tracks and experiments</span></a>
+<a href="https://open.spotify.com/show/4ljNvW7owCfxiCgqdyYRDJ"><span class="ll-name">Podcast</span><span class="ll-note">on Spotify</span></a>
+<a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
+<a href="https://www.instagram.com/n3bulung"><span class="ll-name">Instagram</span><span class="ll-note">@n3bulung</span></a>
+</nav>
+
 <div class="ready-player-1"  style="margin-bottom: 24px;">
 <audio crossorigin preload="none" loop>
 <source src="{{ '/filez/nebula.mp3' | relative_url }}" type="audio/mpeg">
 </audio>
 </div>
+
+## Projects
+
+### [The Akralith]({{ '/akralith/' | relative_url }})
+
+A parchment-styled grimoire in 29 chapters — Ether, Xal'tharoth the Devourer, rituals and wards, artifacts, prophecies, and the Etherbound Order.
+
+### [Sector 7G]({{ '/sector7g/' | relative_url }})
+
+A Matrix fan-game guide and character site.
+
+### [Games]({{ '/games/' | relative_url }})
+
+Browser games in progress, playable inline — Arcology, Crash Override 1995, Neuromesh, and more. Finished games live on [itch.io](https://nebulung.itch.io), including [Y'all](https://nebulung.itch.io/yall), a Backrooms found-footage horror game.
+
+### [Themes]({{ '/skins/' | relative_url }})
+
+Desktop and music-player skins, including Diehard4 — dark navy and burnt orange, colors sampled from the film. The current Cinnamon version is on [GitHub](https://github.com/tacojones/DieHard4-Cinnamon).
+
+### Code
+
+Linux desklets, dotfiles, startpages, and other small tools on [GitHub](https://github.com/tacojones) — including [Music Now Playing](https://github.com/tacojones/MusicNowPlaying-Cinnamon) and [Podcasts](https://github.com/tacojones/Podcasts-Cinnamon) for Cinnamon, and blogg, a flat-file PHP blog engine.
+
+### Music
+
+Tracks and experiments on [SoundCloud](https://soundcloud.com/unsound-1).

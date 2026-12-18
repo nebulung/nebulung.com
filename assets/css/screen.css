@@ -1028,3 +1028,11 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 /* Transparent top menu (Stitch, Dec 18 2026) */
 #menubar { background: transparent; }
 @media (min-width: 600px) { #menubar { background: transparent; } }
+
+/* Beautified link list (About page) */
+.link-list { margin: 36px auto; max-width: 420px; border-top: 1px solid #13222b; }
+.link-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 10px; border-bottom: 1px solid #13222b; text-decoration: none; transition: background 0.15s ease; }
+.link-list a:hover { background: #0f1b22; }
+.ll-name { font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #4a724e; }
+.link-list a:hover .ll-name { color: #6da873; }
+.ll-note { font-size: 11px; color: #33556a; text-align: right; }
