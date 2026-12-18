@@ -1024,3 +1024,7 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     padding-right: 2px;
     color: #172a2f;
 }
+
+/* Transparent top menu (Stitch, Dec 18 2026) */
+#menubar { background: transparent; }
+@media (min-width: 600px) { #menubar { background: transparent; } }
