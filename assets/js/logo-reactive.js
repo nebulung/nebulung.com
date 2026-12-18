@@ -40,22 +40,24 @@
     level += (bass - level) * 0.35;
     // Base scroll ~73px/s (2048px / 28s); bass pushes it up to ~6x
     pos = (pos + dt * 0.073 * (1 + level * 5)) % 2048;
-    top.style.backgroundPosition = pos.toFixed(1) + 'px 0';
-    top.style.filter = 'hue-rotate(' + (level * 70).toFixed(1) + 'deg) saturate(' + (1 + level * 0.9).toFixed(2) + ')';
+    top.style.setProperty('--logo-pos', pos.toFixed(1) + 'px');
+    top.style.setProperty('--logo-hue', (level * 70).toFixed(1) + 'deg');
+    top.style.setProperty('--logo-sat', (1 + level * 0.9).toFixed(2));
   }
 
   function start(audio) {
     ensureGraph(audio);
-    top.style.animation = 'none';
+    top.classList.add('logo-reactive');
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
   }
   function stop() {
     if (document.querySelector('audio:not([paused])')) return;
     if (raf) cancelAnimationFrame(raf);
     raf = null; level = 0;
-    top.style.filter = '';
-    top.style.animation = '';
-    top.style.backgroundPosition = '';
+    top.classList.remove('logo-reactive');
+    top.style.removeProperty('--logo-pos');
+    top.style.removeProperty('--logo-hue');
+    top.style.removeProperty('--logo-sat');
   }
 
   document.addEventListener('play', function (e) {

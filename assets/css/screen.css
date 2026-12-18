@@ -148,17 +148,25 @@ a:hover, a:focus { color: #4a724e; outline: 0; }
     max-width: 650px;
     height: auto;
     background-color: #101c23;
-    background-image: url('../images/nebulogo_top_background2.png');
-    background-position: 0 0;
-    background-repeat: repeat-x;
-    animation: animatedBackground 28s linear infinite;
     /* No overflow:hidden — logo image bleeds below the strip naturally */
     position: relative;
     z-index: 1;
 }
+/* Scrolling texture on its own layer so audio-reactive hue shifts
+   never tint the banner background color. */
+#top::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../images/nebulogo_top_background2.png');
+    background-position: 0 0;
+    background-repeat: repeat-x;
+    animation: animatedBackground 28s linear infinite;
+    z-index: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
-    #top { animation: none; }
+    #top::before { animation: none; }
 }
 
 #top img {
@@ -1060,3 +1068,10 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .pl-title { color: #4a724e; }
 .post-list a:hover .pl-title { color: #6da873; }
 .pl-cat { margin-left: auto; font-size: 11px; color: #33556a; white-space: nowrap; }
+
+/* Audio-reactive logo state (logo-reactive.js) */
+#top.logo-reactive::before {
+    animation: none;
+    background-position: var(--logo-pos, 0) 0;
+    filter: hue-rotate(var(--logo-hue, 0deg)) saturate(var(--logo-sat, 1));
+}
