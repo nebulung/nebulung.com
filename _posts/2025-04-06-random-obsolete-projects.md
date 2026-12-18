@@ -6,6 +6,7 @@ categories: ["art"]
 tags: ["art", "fiction"]
 description: "Random obsolete projects"
 htmly_type: post
+published: false
 ---
 
 <style>
