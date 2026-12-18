@@ -2,7 +2,7 @@ title: Nebulung
 tagline: Personal blog of Gene Grevemberg
 description: Personal blog of Gene Grevemberg
 url: "https://nebulung.com"
-baseurl: "/nebulung.com"
+baseurl: ""
 timezone: America/Chicago
 lang: en_US
 author: nebulung
