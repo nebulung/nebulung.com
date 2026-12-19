@@ -5,8 +5,6 @@
   var top = document.getElementById('top');
   if (!top || !window.AudioContext) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // iOS/WebKit: routing media through WebAudio can silence playback; skip touch devices.
-  if (window.matchMedia('(pointer: coarse)').matches) return;
 
   var ctx = null, analyser = null, data = null, raf = null;
   var pos = 0, last = 0, level = 0;
@@ -21,14 +19,18 @@
       data = new Uint8Array(analyser.frequencyBinCount);
       analyser.connect(ctx.destination);
     }
-    if (!hooked.has(audio)) {
+    // iOS: only route through WebAudio once the context is actually
+    // running; hooking into a suspended context silences playback.
+    var hook = function () {
+      if (ctx.state !== 'running' || hooked.has(audio)) return;
       try {
         var src = ctx.createMediaElementSource(audio);
         src.connect(analyser);
         hooked.add(audio);
       } catch (e) { /* already hooked elsewhere; leave audio alone */ }
-    }
-    if (ctx.state === 'suspended') ctx.resume();
+    };
+    if (ctx.state === 'suspended') ctx.resume().then(hook).catch(function () {});
+    else hook();
   }
 
   function frame(t) {
