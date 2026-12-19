@@ -5,6 +5,8 @@
   var top = document.getElementById('top');
   if (!top || !window.AudioContext) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // iOS/WebKit: routing media through WebAudio can silence playback; skip touch devices.
+  if (window.matchMedia('(pointer: coarse)').matches) return;
 
   var ctx = null, analyser = null, data = null, raf = null;
   var pos = 0, last = 0, level = 0;
