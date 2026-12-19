@@ -1079,8 +1079,8 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 
 /* Mobile menu closer to logo; post images fill container (Dec 18 2026) */
 @media (max-width: 599px) {
-    #site-head { margin-top: -2%; background: #111e26 url("../images/mnbck.png") repeat; }
-    #menubar { background: transparent; }
+    #site-head { margin-top: -4%; }
+    #menubar { background: #111e26 url("../images/mnbck.png") repeat; background-size: 100% auto; }
 }
 .post-content img, .featured-image img, .content img {
     width: 100%;
