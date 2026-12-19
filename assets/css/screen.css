@@ -1111,6 +1111,6 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .drpdwn-inner .search-button {
     background: transparent; border: 0; box-shadow: none; margin-left: 6px;
     font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.08em;
-    color: #273b47; padding: 8px 10px; cursor: pointer;
+    color: #13222b; padding: 8px 10px; cursor: pointer;
 }
 .drpdwn-inner .search-button:hover { color: #4a724e; }
