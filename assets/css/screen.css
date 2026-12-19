@@ -1094,3 +1094,23 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .project-list .ll-note { text-align: left; font-size: 12px; line-height: 1.6; color: #33556a; }
 .project-list a:hover .ll-note { color: #33556a; }
 .projects-header { font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #4a724e; margin: 36px 0 0; padding: 0 10px 9px; }
+
+/* Search styled like the media player (Dec 19 2026) */
+.drpdwn-inner form, .drpdwn-inner #search-form {
+    width: 100%; max-width: 570px; height: 38px; box-sizing: border-box;
+    background: #0f1b22; border: 1px solid #13222b; border-radius: 4px;
+    padding: 0 6px 0 14px; align-items: center; opacity: 0.9;
+}
+.drpdwn-inner .search-input {
+    background: transparent; border: 0; box-shadow: none; outline: none;
+    font-family: 'Anonymous Pro', monospace; font-size: 12px;
+    color: #7fa0b5; padding: 0; text-transform: none;
+}
+.drpdwn-inner .search-input::placeholder { color: #273b47; }
+.drpdwn-inner .search-input:focus { color: #a8cbe8; }
+.drpdwn-inner .search-button {
+    background: transparent; border: 0; box-shadow: none; margin-left: 6px;
+    font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.08em;
+    color: #273b47; padding: 8px 10px; cursor: pointer;
+}
+.drpdwn-inner .search-button:hover { color: #4a724e; }
