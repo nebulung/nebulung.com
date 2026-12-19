@@ -71,15 +71,15 @@ audio:hover {opacity:0.65}
 <nav class="link-list" aria-label="Elsewhere">
 <a href="mailto:unsound@gmail.com"><span class="ll-name">Email</span><span class="ll-note">unsound@gmail.com</span></a>
 <a href="https://github.com/tacojones"><span class="ll-name">GitHub</span><span class="ll-note">themes, desklets, code</span></a>
-<a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">tracks and experiments</span></a>
+<a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">Tracks and experiments on SoundCloud.</span></a>
 <a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
 </nav>
 
-<nav class="link-list" aria-label="Projects">
-<a href="{{ '/akralith/' | relative_url }}"><span class="ll-name">The Akralith</span><span class="ll-note">parchment grimoire, 29 chapters</span></a>
-<a href="{{ '/sector7g/' | relative_url }}"><span class="ll-name">Sector 7G</span><span class="ll-note">Matrix fan-game guide</span></a>
-<a href="https://nebulung.itch.io"><span class="ll-name">Games</span><span class="ll-note">finished games, including Y'all</span></a>
-<a href="{{ '/skins/' | relative_url }}"><span class="ll-name">Themes</span><span class="ll-note">Diehard4 and other skins</span></a>
-<a href="https://github.com/tacojones"><span class="ll-name">Code</span><span class="ll-note">desklets, dotfiles, blogg</span></a>
-<a href="https://soundcloud.com/unsound-1"><span class="ll-name">Music</span><span class="ll-note">tracks and experiments</span></a>
+<nav class="link-list project-list" aria-label="Projects">
+<a href="{{ '/akralith/' | relative_url }}"><span class="ll-name">The Akralith</span><span class="ll-note">A parchment-styled grimoire in 29 chapters — Ether, Xal'tharoth the Devourer, rituals and wards, artifacts, prophecies, and the Etherbound Order.</span></a>
+<a href="{{ '/sector7g/' | relative_url }}"><span class="ll-name">Sector 7G</span><span class="ll-note">A Matrix fan-game guide and character site.</span></a>
+<a href="https://nebulung.itch.io"><span class="ll-name">Games</span><span class="ll-note">Finished games live on itch.io, including Y'all, a Backrooms found-footage horror game.</span></a>
+<a href="{{ '/skins/' | relative_url }}"><span class="ll-name">Themes</span><span class="ll-note">Desktop and music-player skins, including Diehard4 — dark navy and burnt orange, colors sampled from the film. The current Cinnamon version is on GitHub.</span></a>
+<a href="https://github.com/tacojones"><span class="ll-name">Code</span><span class="ll-note">Linux desklets, dotfiles, startpages, and other small tools on GitHub — including Music Now Playing and Podcasts for Cinnamon, and blogg, a flat-file PHP blog engine.</span></a>
+<a href="https://soundcloud.com/unsound-1"><span class="ll-name">Music</span><span class="ll-note">Tracks and experiments on SoundCloud.</span></a>
 </nav>
