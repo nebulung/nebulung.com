@@ -1033,8 +1033,8 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     color: #172a2f;
 }
 
-/* Transparent top menu (Stitch, Dec 18 2026) */
-#menubar { background: transparent; }
+/* Transparent top menu on wide screens (Stitch, Dec 18 2026);
+   narrow screens keep the tiled background image. */
 @media (min-width: 600px) { #menubar { background: transparent; } }
 
 /* Beautified link list (About page) */
