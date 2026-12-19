@@ -17,7 +17,7 @@ You are under no obligation to know.
 
 That’s all you get for now.
 
-<div class="video-cover" style="position: relative; cursor: pointer;">
+<div class="video-cover" markdown="0" style="position: relative; cursor: pointer;">
 <img src="{{ '/filez/opening_doom_wizard_poster.svg' | relative_url }}" alt="Opening cinematic still" style="width: 100%; display: block; border: 1px solid #13222b; border-radius: 4px;">
 <span class="video-cover__overlay" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, rgba(13,24,32,0.15) 0%, rgba(13,24,32,0.55) 100%); border-radius: 4px; pointer-events: none;">
 <span style="font-family: 'pixelmix', monospace; font-size: 20px; letter-spacing: 0.35em; text-transform: uppercase; color: #d7e6ee; text-shadow: 0 2px 18px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9); padding-left: 0.35em;">No Gods Below</span>
