@@ -1109,8 +1109,8 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .drpdwn-inner .search-input::placeholder { color: #273b47; }
 .drpdwn-inner .search-input:focus { color: #a8cbe8; }
 .drpdwn-inner .search-button {
-    background: transparent; border: 0; box-shadow: none; margin-left: 6px;
+    background: #13222b; border: 0; border-radius: 3px; box-shadow: none; margin-left: 6px;
     font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.08em;
-    color: #13222b; padding: 8px 10px; cursor: pointer;
+    color: #33556a; padding: 8px 10px; cursor: pointer;
 }
 .drpdwn-inner .search-button:hover { color: #4a724e; }
