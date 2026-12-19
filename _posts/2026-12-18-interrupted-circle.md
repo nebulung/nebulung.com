@@ -18,7 +18,7 @@ You are under no obligation to know.
 That’s all you get for now.
 
 <div class="video-cover" style="position: relative; cursor: pointer;">
-<img src="{{ '/filez/opening_doom_wizard_poster.jpg' | relative_url }}" alt="Opening cinematic still" style="width: 100%; display: block; border: 1px solid #13222b; border-radius: 4px;">
+<img src="{{ '/filez/opening_doom_wizard_poster.jpg?v=2' | relative_url }}" alt="Opening cinematic still" style="width: 100%; display: block; border: 1px solid #13222b; border-radius: 4px;">
 <video preload="none" playsinline style="width: 100%; display: none; border: 1px solid #13222b; border-radius: 4px; background: #0d1820;">
 <source src="{{ '/filez/opening_doom_wizard_720p.mp4' | relative_url }}" type="video/mp4">
 </video>
