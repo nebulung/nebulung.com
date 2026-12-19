@@ -1086,3 +1086,11 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     width: 100%;
     height: auto;
 }
+
+/* Projects box beautify (Dec 19 2026) */
+.projects-box h2 { font-family: 'pixelmix', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #4a724e; border-bottom: 1px solid #13222b; padding-bottom: 10px; margin-bottom: 4px; }
+.projects-box h3 { font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: #6da873; margin: 22px 0 6px; }
+.projects-box h3::before { content: "# "; color: #33556a; }
+.projects-box p { margin: 0 0 4px; line-height: 1.65; }
+.projects-box a { color: #7fa8c9; text-decoration: none; border-bottom: 1px dotted #33556a; }
+.projects-box a:hover { color: #a8cbe8; border-bottom-color: #7fa8c9; }
