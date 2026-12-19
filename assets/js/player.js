@@ -59,7 +59,9 @@
         var volBtn      = playerEl.querySelector('.nebu-player__vol-btn');
 
         var dragging = false;
-        audio.volume = 0.81; // ignored on iOS, where volume is read-only
+        audio.volume = 0.81;
+        audio.preload = 'metadata';
+        if (audio.readyState === 0) audio.load(); // ignored on iOS, where volume is read-only
 
         // --- Play / pause ---
         function setPlaying(playing) {
