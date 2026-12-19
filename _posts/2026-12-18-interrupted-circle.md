@@ -17,6 +17,6 @@ You are under no obligation to know.
 
 That’s all you get for now.
 
-<video controls preload="metadata" playsinline style="width: 100%; border: 1px solid #13222b; border-radius: 4px; background: #0d1820; opacity: 0.7">
+<video preload="metadata" playsinline style="width: 100%; border: 1px solid #13222b; border-radius: 4px; background: #0d1820; opacity: 0.7">
 <source src="{{ '/filez/opening_doom_wizard_720p.mp4' | relative_url }}" type="video/mp4">
 </video>
