@@ -9,7 +9,7 @@ htmly_type: post
 ---
 
 <a href="/2023/12/fictional-band-02#more">
-<img style="border: 0; opacity:0.7; box-shadow: none;" src="https://i.imgur.com/9KEtWit.png"
+<img loading="lazy" decoding="async" style="border: 0; opacity:0.7; box-shadow: none;" src="https://i.imgur.com/9KEtWit.png"
   onmouseover="this.src='https://i.imgur.com/GdKg2tz.png'"
   onmouseout="this.src='https://i.imgur.com/9KEtWit.png'"/>
 </a>
@@ -21,36 +21,36 @@ htmly_type: post
 </audio>
 </div>
 
-<img src="https://i.imgur.com/GhlWKIt.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/GhlWKIt.jpg" />
 
-<img src="https://i.imgur.com/B1b0wjs.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/B1b0wjs.jpg" />
 
-<img src="https://i.imgur.com/6vvEy7b.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/6vvEy7b.jpg" />
 
-<img src="https://i.imgur.com/D5HL4Dd.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/D5HL4Dd.jpg" />
 
-<img src="https://i.imgur.com/PTV1Hx3.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/PTV1Hx3.jpg" />
 
-<img src="https://i.imgur.com/KKiPqxV.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/KKiPqxV.jpg" />
 
-<img src="https://i.imgur.com/tENRyhz.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/tENRyhz.jpg" />
 
-<img src="https://i.imgur.com/VOTdhc0.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/VOTdhc0.jpg" />
 
-<img src="https://i.imgur.com/OzwagHj.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/OzwagHj.jpg" />
 
-<img src="https://i.imgur.com/aTWJK0y.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/aTWJK0y.jpg" />
 
-<img src="https://i.imgur.com/VN0BJ4A.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/VN0BJ4A.jpg" />
 
-<img src="https://i.imgur.com/578Rj6G.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/578Rj6G.jpg" />
 
-<img src="https://i.imgur.com/px3Mc2w.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/px3Mc2w.jpg" />
 
-<img src="https://i.imgur.com/3kCVEjc.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/3kCVEjc.jpg" />
 
-<img src="https://i.imgur.com/8BxPoZB.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/8BxPoZB.jpg" />
 
-<img src="https://i.imgur.com/sPO5AvN.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/sPO5AvN.jpg" />
 
-<img src="https://i.imgur.com/cfqpn8K.jpg" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/cfqpn8K.jpg" />

@@ -8,7 +8,7 @@ description: "Sci-Fi Or Die by Droids Attack"
 htmly_type: post
 ---
 
-<iframe style="border: 0; width: 100%; height: 42px; opacity: 0.2; border-radius: 2px;" src="https://bandcamp.com/EmbeddedPlayer/album=3278577621/size=small/bgcol=333333/linkcol=9ef5a6/artwork=none/track=3139136912/transparent=true/" seamless><a href="https://droidsattack.bandcamp.com/album/sci-fi-or-die">Sci-Fi Or Die by Droids Attack</a></iframe>
+<iframe loading="lazy" style="border: 0; width: 100%; height: 42px; opacity: 0.2; border-radius: 2px;" src="https://bandcamp.com/EmbeddedPlayer/album=3278577621/size=small/bgcol=333333/linkcol=9ef5a6/artwork=none/track=3139136912/transparent=true/" seamless><a href="https://droidsattack.bandcamp.com/album/sci-fi-or-die">Sci-Fi Or Die by Droids Attack</a></iframe>
 
 > Droids Attack are a heavy groove infused riff & rhythm based three
 > piece stoner thrash band from Madison, WI, founded by guitarist &

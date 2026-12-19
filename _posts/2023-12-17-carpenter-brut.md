@@ -8,4 +8,4 @@ description: "LEATHER TEETH by Carpenter Brut"
 htmly_type: post
 ---
 
-<iframe style="border: 0; width: 100%; height: 42px; opacity: 0.2; border-radius: 3px;" src="https://bandcamp.com/EmbeddedPlayer/album=1689789950/size=small/bgcol=333333/linkcol=9ef5a6/artwork=none/track=3801269409/transparent=true/" seamless><a href="http://carpenterbrut.bandcamp.com/album/leather-teeth">LEATHER TEETH by Carpenter Brut</a></iframe>
+<iframe loading="lazy" style="border: 0; width: 100%; height: 42px; opacity: 0.2; border-radius: 3px;" src="https://bandcamp.com/EmbeddedPlayer/album=1689789950/size=small/bgcol=333333/linkcol=9ef5a6/artwork=none/track=3801269409/transparent=true/" seamless><a href="http://carpenterbrut.bandcamp.com/album/leather-teeth">LEATHER TEETH by Carpenter Brut</a></iframe>

@@ -28,6 +28,6 @@ wget `curl -s http://www.2600.com/oth-broadband.xml | grep -o 'https*://[^"]*mp3
 mpc add `curl -s http://www.2600.com/oth-broadband.xml | grep -o 'https*://[^"]*mp3' | head -1`
 ```
 
-<img style=" border: 0; opacity: 1.0; box-shadow: none; margin: -5px 0 -30px 0" src="/filez/nebulogo4.png"
+<img loading="lazy" decoding="async" style=" border: 0; opacity: 1.0; box-shadow: none; margin: -5px 0 -30px 0" src="/filez/nebulogo4.png"
   onmouseover="this.src='/filez/nebulogo3.png'"
   onmouseout="this.src='/filez/nebulogo4.png'"/>
