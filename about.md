@@ -62,18 +62,18 @@ audio:hover {opacity:0.65}
     display: none;
 }
 </style>
+<div class="ready-player-1"  style="margin-bottom: 24px;">
+<audio preload="none" loop>
+<source src="{{ '/filez/nebula.mp3' | relative_url }}" type="audio/mpeg">
+</audio>
+</div>
+
 <nav class="link-list" aria-label="Elsewhere">
 <a href="mailto:unsound@gmail.com"><span class="ll-name">Email</span><span class="ll-note">unsound@gmail.com</span></a>
 <a href="https://github.com/tacojones"><span class="ll-name">GitHub</span><span class="ll-note">themes, desklets, code</span></a>
 <a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">tracks and experiments</span></a>
 <a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
 </nav>
-
-<div class="ready-player-1"  style="margin-bottom: 24px;">
-<audio preload="none" loop>
-<source src="{{ '/filez/nebula.mp3' | relative_url }}" type="audio/mpeg">
-</audio>
-</div>
 
 <div class="projects-box" markdown="1">
 
