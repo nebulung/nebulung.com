@@ -366,7 +366,7 @@ a:hover, a:focus { color: #4a724e; outline: 0; }
 }
 
 @media (max-width: 480px) {
-    #primary { padding: 24px 28px; }
+    #primary { padding: 24px 33px; }
 }
 
 /* --- Bottom bar --------------------------------------------- */
