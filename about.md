@@ -71,11 +71,12 @@ audio:hover {opacity:0.65}
 <nav class="link-list" aria-label="Elsewhere">
 <a href="mailto:unsound@gmail.com"><span class="ll-name">Email</span><span class="ll-note">unsound@gmail.com</span></a>
 <a href="https://github.com/tacojones"><span class="ll-name">GitHub</span><span class="ll-note">themes, desklets, code</span></a>
-<a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">Tracks and experiments on SoundCloud.</span></a>
+<a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">tracks and experiments</span></a>
 <a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
 </nav>
 
-<nav class="link-list project-list" aria-label="Projects">
+<h2 class="projects-header">Projects</h2>
+<nav class="link-list project-list" aria-label="Projects" style="margin-top: 0;">
 <a href="{{ '/akralith/' | relative_url }}"><span class="ll-name">The Akralith</span><span class="ll-note">A parchment-styled grimoire in 29 chapters — Ether, Xal'tharoth the Devourer, rituals and wards, artifacts, prophecies, and the Etherbound Order.</span></a>
 <a href="{{ '/sector7g/' | relative_url }}"><span class="ll-name">Sector 7G</span><span class="ll-note">A Matrix fan-game guide and character site.</span></a>
 <a href="https://nebulung.itch.io"><span class="ll-name">Games</span><span class="ll-note">Finished games live on itch.io, including Y'all, a Backrooms found-footage horror game.</span></a>

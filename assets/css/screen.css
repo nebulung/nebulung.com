@@ -1091,5 +1091,6 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 
 /* Project rows: name + longer description (Dec 19 2026) */
 .project-list a { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 10px; }
-.project-list .ll-note { text-align: left; font-size: 12px; line-height: 1.6; color: #5b7a8c; }
-.project-list a:hover .ll-note { color: #7fa0b5; }
+.project-list .ll-note { text-align: left; font-size: 12px; line-height: 1.6; color: #33556a; }
+.project-list a:hover .ll-note { color: #33556a; }
+.projects-header { font-family: 'pixelmix', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #4a724e; margin: 36px 0 0; padding: 0 10px 9px; }
