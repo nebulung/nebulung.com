@@ -17,6 +17,22 @@ You are under no obligation to know.
 
 That’s all you get for now.
 
-<video preload="metadata" playsinline style="width: 100%; border: 1px solid #13222b; border-radius: 4px; background: #0d1820; opacity: 0.7">
+<div class="video-cover" style="position: relative; cursor: pointer;">
+<img src="{{ '/filez/opening_doom_wizard_poster.jpg' | relative_url }}" alt="Opening cinematic still" style="width: 100%; display: block; border: 1px solid #13222b; border-radius: 4px;">
+<video preload="none" playsinline style="width: 100%; display: none; border: 1px solid #13222b; border-radius: 4px; background: #0d1820;">
 <source src="{{ '/filez/opening_doom_wizard_720p.mp4' | relative_url }}" type="video/mp4">
 </video>
+</div>
+<script>
+document.querySelectorAll('.video-cover').forEach(function (wrap) {
+  var img = wrap.querySelector('img'), vid = wrap.querySelector('video');
+  wrap.addEventListener('click', function () {
+    if (vid.style.display === 'none') {
+      img.style.display = 'none'; vid.style.display = 'block'; vid.play();
+    } else if (vid.paused) { vid.play(); } else { vid.pause(); }
+  });
+  vid.addEventListener('ended', function () {
+    vid.style.display = 'none'; img.style.display = 'block';
+  });
+});
+</script>
