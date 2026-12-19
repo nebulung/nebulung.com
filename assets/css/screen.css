@@ -1094,3 +1094,4 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .projects-box p { margin: 0 0 4px; line-height: 1.65; }
 .projects-box a { color: #7fa8c9; text-decoration: none; border-bottom: 1px dotted #33556a; }
 .projects-box a:hover { color: #a8cbe8; border-bottom-color: #7fa8c9; }
+.projects-box h2, .projects-box h3, .projects-box a, .projects-box strong, .projects-box b { font-weight: normal; }
