@@ -5,7 +5,6 @@ permalink: /about/
 description: "about"
 ---
 
-<div class="about-hero">
 <div class="profile-wrap" align="center">
 <img style="border: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none; display: block; width: auto; max-width: 392px;" src="{{ '/filez/selfie.gif' | relative_url }}" />
 </div>
@@ -75,7 +74,6 @@ audio:hover {opacity:0.65}
 <a href="https://soundcloud.com/unsound-1"><span class="ll-name">SoundCloud</span><span class="ll-note">tracks and experiments</span></a>
 <a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
 </nav>
-</div>
 
 <div class="projects-box" markdown="1">
 
