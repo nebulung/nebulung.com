@@ -1087,3 +1087,11 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     height: auto;
 }
 
+
+/* About: selfie layered behind player + links (Dec 19 2026) */
+.about-hero { position: relative; overflow: hidden; border: 1px solid #13222b; border-radius: 4px; margin-bottom: 36px; }
+.about-hero .profile-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.about-hero .profile-wrap img { width: auto !important; max-width: 392px; opacity: 0.55; }
+.about-hero .ready-player-1, .about-hero .link-list { position: relative; z-index: 1; }
+.about-hero .ready-player-1 { margin: 24px 18px 0; }
+.about-hero .link-list { margin: 18px 18px 24px; background: rgba(13,24,32,0.72); }
