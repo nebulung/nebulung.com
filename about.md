@@ -75,32 +75,11 @@ audio:hover {opacity:0.65}
 <a href="https://nebulung.itch.io"><span class="ll-name">itch.io</span><span class="ll-note">finished games</span></a>
 </nav>
 
-<div class="projects-box" markdown="1">
-
-## Projects
-
-### [The Akralith]({{ '/akralith/' | relative_url }})
-
-A parchment-styled grimoire in 29 chapters — Ether, Xal'tharoth the Devourer, rituals and wards, artifacts, prophecies, and the Etherbound Order.
-
-### [Sector 7G]({{ '/sector7g/' | relative_url }})
-
-A Matrix fan-game guide and character site.
-
-### Games
-
-Finished games live on [itch.io](https://nebulung.itch.io), including [Y'all](https://nebulung.itch.io/yall), a Backrooms found-footage horror game.
-
-### [Themes]({{ '/skins/' | relative_url }})
-
-Desktop and music-player skins, including Diehard4 — dark navy and burnt orange, colors sampled from the film. The current Cinnamon version is on [GitHub](https://github.com/tacojones/DieHard4-Cinnamon).
-
-### Code
-
-Linux desklets, dotfiles, startpages, and other small tools on [GitHub](https://github.com/tacojones) — including [Music Now Playing](https://github.com/tacojones/MusicNowPlaying-Cinnamon) and [Podcasts](https://github.com/tacojones/Podcasts-Cinnamon) for Cinnamon, and blogg, a flat-file PHP blog engine.
-
-### Music
-
-Tracks and experiments on [SoundCloud](https://soundcloud.com/unsound-1).
-
-</div>
+<nav class="link-list" aria-label="Projects">
+<a href="{{ '/akralith/' | relative_url }}"><span class="ll-name">The Akralith</span><span class="ll-note">parchment grimoire, 29 chapters</span></a>
+<a href="{{ '/sector7g/' | relative_url }}"><span class="ll-name">Sector 7G</span><span class="ll-note">Matrix fan-game guide</span></a>
+<a href="https://nebulung.itch.io"><span class="ll-name">Games</span><span class="ll-note">finished games, including Y'all</span></a>
+<a href="{{ '/skins/' | relative_url }}"><span class="ll-name">Themes</span><span class="ll-note">Diehard4 and other skins</span></a>
+<a href="https://github.com/tacojones"><span class="ll-name">Code</span><span class="ll-note">desklets, dotfiles, blogg</span></a>
+<a href="https://soundcloud.com/unsound-1"><span class="ll-name">Music</span><span class="ll-note">tracks and experiments</span></a>
+</nav>
