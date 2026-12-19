@@ -5,6 +5,25 @@ permalink: /404.html
 description: Page not found.
 ---
 
-# 404
+<div markdown="0" style="text-align: center; padding: 24px 0 8px;">
+<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+<circle cx="60" cy="60" r="44" fill="none" stroke="#33556a" stroke-width="3" stroke-dasharray="248 28" transform="rotate(38 60 60)"/>
+<line x1="60" y1="2" x2="60" y2="60" stroke="#4a724e" stroke-width="3"/>
+<circle cx="60" cy="60" r="3.5" fill="#4a724e"/>
+</svg>
+<p style="font-family: 'pixelmix', monospace; font-size: 20px; letter-spacing: 0.35em; color: #d7e6ee; margin: 18px 0 6px; padding-left: 0.35em;">404</p>
+<p style="color: #5b7a8c; margin: 0 0 4px;">There is a mark. This is not it.</p>
+<p style="font-family: 'Anonymous Pro', monospace; font-size: 12px; color: #33556a; margin: 0 0 28px;">nebulung@cryptonomicon:~$ cat <span id="missing-path">that page</span><br><span style="color: #4a724e;">no such file or directory</span></p>
+</div>
 
-That page isn't here. Try the [archive](/archive/) or [search](/search/).
+<nav class="link-list" aria-label="Elsewhere">
+<a href="{{ '/' | relative_url }}"><span class="ll-name">Home</span><span class="ll-note">back to the surface</span></a>
+<a href="{{ '/archive/' | relative_url }}"><span class="ll-name">Archive</span><span class="ll-note">everything, in order</span></a>
+<a href="{{ '/search/' | relative_url }}"><span class="ll-name">Search</span><span class="ll-note">find it by name</span></a>
+<a href="{{ '/about/' | relative_url }}"><span class="ll-name">About</span><span class="ll-note">who made this place</span></a>
+</nav>
+
+<script>
+var el = document.getElementById('missing-path');
+if (el) el.textContent = window.location.pathname;
+</script>
