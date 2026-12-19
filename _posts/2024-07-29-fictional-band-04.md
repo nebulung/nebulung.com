@@ -14,7 +14,7 @@ htmly_type: post
 <!--more-->
 
 <div class="ready-player-1"  style="margin-bottom: 50px; margin-top: 50px;">
-<audio crossorigin preload="none" loop>
+<audio preload="none" loop>
 <source src="/filez/lordblud.mp3" type="audio/mpeg">
 </audio>
 </div>

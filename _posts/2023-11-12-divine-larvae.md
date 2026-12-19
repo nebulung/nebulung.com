@@ -10,7 +10,7 @@ htmly_type: post
 <center><a href="/2023/11/divine-larvae#more"><img style="border: 0; opacity:0.9; box-shadow: none;" src="/filez/bug.webp" /></a></center>
 <!--more-->
 <div class="ready-player-1"  style="margin-bottom: 24px;">
-<audio crossorigin preload="none" loop>
+<audio preload="none" loop>
 <source src="/filez/untitled20.mp3" type="audio/mpeg">
 </audio>
 </div>

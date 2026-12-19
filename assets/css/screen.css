@@ -1075,3 +1075,12 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     background-position: var(--logo-pos, 0) 0;
     filter: hue-rotate(var(--logo-hue, 0deg)) saturate(var(--logo-sat, 1));
 }
+
+/* Mobile menu closer to logo; post images fill container (Dec 18 2026) */
+@media (max-width: 599px) {
+    #site-head { margin-top: -8%; }
+}
+.post-content img, .featured-image img, .content img {
+    width: 100%;
+    height: auto;
+}

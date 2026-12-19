@@ -71,7 +71,7 @@ audio:hover {opacity:0.65}
 </nav>
 
 <div class="ready-player-1"  style="margin-bottom: 24px;">
-<audio crossorigin preload="none" loop>
+<audio preload="none" loop>
 <source src="{{ '/filez/nebula.mp3' | relative_url }}" type="audio/mpeg">
 </audio>
 </div>

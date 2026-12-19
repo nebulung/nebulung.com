@@ -16,7 +16,7 @@ htmly_type: post
 
 <!--more-->
 
-<div class="ready-player-1" style="margin-top: 20px; margin-bottom: 40px;"><audio crossorigin preload="none" loop>
+<div class="ready-player-1" style="margin-top: 20px; margin-bottom: 40px;"><audio preload="none" loop>
 <source src="/filez/neone.mp3" type="audio/mpeg">
 </audio>
 </div>

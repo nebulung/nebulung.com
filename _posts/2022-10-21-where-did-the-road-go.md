@@ -11,7 +11,7 @@ htmly_type: image
 
 [Where Did the Road Go?][1] podcast episode #41 Sept 3, 2022
 <div class="ready-player-1">
-<audio crossorigin preload="none">
+<audio preload="none">
 <source src="https://www.wheredidtheroadgo.com/2022/09-03-22Lovecraft.mp3" type="audio/mpeg">
 </audio>
 </div>
