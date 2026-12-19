@@ -1009,7 +1009,8 @@ iframe, video, audio { max-width: 100%; }
 table { max-width: 100%; display: block; overflow-x: auto; }
 @media (max-width: 480px) {
     body { padding: 0.75em; }
-    #primary { padding: 24px 26px; }
+    #primary { padding: 24px 26px; background-size: 100% auto; }
+    #site-head { background-size: 100% auto; }
 }
 
 /* codelabel as class (Jekyll conversion; original #codelabel kept above) */
