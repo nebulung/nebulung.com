@@ -117,7 +117,7 @@ new rssdisplayer("scidailydiv", "https://www.sciencedaily.com/rss/top/science.xm
 </script>
 <h1>Reddit Gamedev</h1>
 <script type="text/javascript">
-new rssdisplayer("gamedevdiv", "https://www.reddit.com/r/gamedev/new/.rss", 10);
+new rssdisplayer("gamedevdiv", "https://www.reddit.com/r/gamedev/new/.rss?limit=25", 10);
 </script>
 
 <h1>Reddit Godot</h1>
