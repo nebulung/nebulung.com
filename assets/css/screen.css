@@ -1120,3 +1120,6 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .drpdwn--open { max-height: 120px; overflow: hidden; }
 .drpdwn-inner { opacity: 0; transform: translateY(-8px); transition: opacity 0.35s ease 0.05s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .drpdwn--open .drpdwn-inner { opacity: 1; transform: translateY(0); }
+
+/* More space under the menu; content sits lower (Dec 19 2026) */
+#site-head { margin-bottom: 28px; }
