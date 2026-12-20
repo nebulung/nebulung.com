@@ -38,12 +38,12 @@ ul.custom-dots li::before {
 
 <h1>Reddit News</h1>
 <script type="text/javascript">
-new rssdisplayer("redditdiv", "https://www.reddit.com/r/news/new/.rss", 10);
+new rssdisplayer("redditdiv", "https://www.reddit.com/r/news/.rss", 10);
 </script>
 
 <h1>Reddit Politics</h1>
 <script type="text/javascript">
-new rssdisplayer("polidiv", "https://www.reddit.com/r/politics/new/.rss", 10);
+new rssdisplayer("polidiv", "https://www.reddit.com/r/politics/.rss", 10);
 </script>
 
 <h1>Reddit AI</h1>
@@ -53,12 +53,12 @@ new rssdisplayer("aidiv", "https://www.reddit.com/r/artificial/new/.rss", 10);
 
 <h1>Reddit Technology</h1>
 <script type="text/javascript">
-new rssdisplayer("techdiv", "https://www.reddit.com/r/technology/new/.rss", 10);
+new rssdisplayer("techdiv", "https://www.reddit.com/r/technology/.rss", 10);
 </script>
 
 <h1>Reddit Science</h1>
 <script type="text/javascript">
-new rssdisplayer("redditsciencediv", "https://www.reddit.com/r/science/new/.rss", 10);
+new rssdisplayer("redditsciencediv", "https://www.reddit.com/r/science/.rss", 10);
 </script>
 
 <h1>Reddit Singularity</h1>
