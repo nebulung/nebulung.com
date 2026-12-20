@@ -18,7 +18,7 @@ You are under no obligation to know.
 That’s all you get for now.
 
 <div class="video-cover" markdown="0" style="position: relative; cursor: pointer; aspect-ratio: 16 / 9; border: 1px solid #13222b; border-radius: 4px; overflow: hidden; background: #0d1820;">
-<img src="{{ '/filez/opening_doom_wizard_poster.jpg' | relative_url }}" alt="Opening cinematic still" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+<img src="{{ '/filez/opening_doom_wizard_poster.svg' | relative_url }}" alt="Opening cinematic still" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
 <span class="video-cover__overlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, rgba(13,24,32,0.15) 0%, rgba(13,24,32,0.55) 100%); pointer-events: none;">
 <span style="width: 64px; height: 64px; border: 1px solid rgba(215,230,238,0.55); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(13,24,32,0.45); box-shadow: 0 4px 24px rgba(0,0,0,0.6);">
 <svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#d7e6ee"/></svg>
