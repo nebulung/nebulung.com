@@ -6,7 +6,7 @@ description: "about"
 ---
 
 <div class="profile-wrap" align="center">
-<img style="border: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none; display: block; width: auto; max-width: 392px;" src="{{ '/filez/selfie.gif' | relative_url }}" />
+<img style="border: 0; opacity: 1.0; filter: alpha(opacity=100); -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none; display: block; width: auto; max-width: min(392px, 100%);" src="{{ '/filez/selfie.gif' | relative_url }}" />
 </div>
 <style>
 audio {opacity:0.25;transition: opacity 0.5s ease-in-out; }
