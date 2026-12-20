@@ -24,7 +24,7 @@ That’s all you get for now.
 <svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#d7e6ee"/></svg>
 </span>
 </span>
-<video preload="none" playsinline style="width: 100%; display: none; border: 1px solid #13222b; border-radius: 4px; background: #0d1820;">
+<video preload="metadata" playsinline webkit-playsinline style="width: 100%; display: none; border: 1px solid #13222b; border-radius: 4px; background: #0d1820;">
 <source src="{{ '/filez/opening_doom_wizard_720p.mp4' | relative_url }}" type="video/mp4">
 </video>
 </div>
@@ -33,7 +33,7 @@ document.querySelectorAll('.video-cover').forEach(function (wrap) {
   var img = wrap.querySelector('img'), vid = wrap.querySelector('video');
   wrap.addEventListener('click', function () {
     if (vid.style.display === 'none') {
-      img.style.display = 'none'; wrap.querySelector('.video-cover__overlay').style.display = 'none'; vid.style.display = 'block'; vid.play();
+      img.style.display = 'none'; wrap.querySelector('.video-cover__overlay').style.display = 'none'; vid.style.display = 'block'; vid.load(); var pr = vid.play(); if (pr) pr.catch(function(){ vid.controls = true; });
     } else if (vid.paused) { vid.play(); } else { vid.pause(); }
   });
   vid.addEventListener('ended', function () {
