@@ -1128,3 +1128,5 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 
 /* Search dropdown: no tiled panel (seam under menu, Dec 19 2026) */
 .drpdwn { background: transparent; }
+.drpdwn--open { max-height: 170px; }
+.drpdwn-inner { padding-bottom: 18px; }
