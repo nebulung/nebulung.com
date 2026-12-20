@@ -9,9 +9,9 @@ htmly_type: post
 published: false
 ---
 
-<div style="display: flex; align-items: flex-start; gap: 0px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0px;">
 
-<div style="flex: 1;">
+<div style="flex: 1 1 260px; min-width: 0;">
 <p>Freeware standalone games</p>
 <ul>
 <li><a href="https://www.moddb.com/mods/blood-2-fixed-edition">Blood II: Fixed Edition</a></li>
@@ -29,7 +29,7 @@ published: false
 </div>
 
 <div style="flex-shrink: 0;">
-<img loading="lazy" decoding="async" src="https://i.imgur.com/HioBkIN.png" width="188" height="188" alt="Nebulung logo" style="opacity: 0.9; border: none; box-shadow: none; margin-top: 50px; margin-right: 40px" />
+<img loading="lazy" decoding="async" src="https://i.imgur.com/HioBkIN.png" width="188" height="188" alt="Nebulung logo" style="opacity: 0.9; border: none; box-shadow: none; margin-top: 50px; margin-right: 40px; max-width: 100%; height: auto;" />
 </div>
 
 </div>
