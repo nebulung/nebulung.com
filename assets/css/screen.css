@@ -1133,3 +1133,5 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 @media (max-width: 480px) { #primary { margin-top: 0; } }
 @media (max-width: 480px) { #primary { margin-top: -18px; } }
 .drpdwn-inner { padding-bottom: 38px; }
+.drpdwn { background: #111e26 url('../images/mnbck.png') repeat; }
+@media (max-width: 480px) { .drpdwn { background-size: 100% auto; } }
