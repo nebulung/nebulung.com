@@ -1121,5 +1121,7 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .drpdwn-inner { opacity: 0; transform: translateY(-8px); transition: opacity 0.35s ease 0.05s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .drpdwn--open .drpdwn-inner { opacity: 1; transform: translateY(0); }
 
-/* More space under the menu; content sits lower (Dec 19 2026) */
-#site-head { margin-bottom: 28px; }
+/* More space under the menu; content sits lower (Dec 19 2026).
+   Padding inside #primary, not margin: margin exposed a background seam. */
+#primary { padding-top: 58px; }
+@media (max-width: 480px) { #primary { padding-top: 52px; } }
