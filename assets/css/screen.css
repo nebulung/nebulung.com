@@ -1125,3 +1125,6 @@ table { max-width: 100%; display: block; overflow-x: auto; }
    Padding inside #primary, not margin: margin exposed a background seam. */
 #primary { padding-top: 58px; }
 @media (max-width: 480px) { #primary { padding-top: 52px; } }
+
+/* Search dropdown: no tiled panel (seam under menu, Dec 19 2026) */
+.drpdwn { background: transparent; }
