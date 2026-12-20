@@ -9,7 +9,7 @@ description: ""
 
 There is a mark. An interrupted circle, with a single line entering it and ending inside. It is not a code. It does not want to be solved.
 
-I have been building something in the dark for a while now. A canyon. A book you are allowed to refuse. A man who destroys entire worlds and is very polite about it.
+I have been building something in the dark for a while now. A canyon. A book that will not be refused. A man who destroys entire worlds and is very polite about it.
 
 He knows he is playing.
 
