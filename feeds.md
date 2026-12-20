@@ -115,3 +115,22 @@ new rssdisplayer("futdiv", "https://futurism.com/feed", 10);
 <script type="text/javascript">
 new rssdisplayer("scidailydiv", "https://www.sciencedaily.com/rss/top/science.xml", 10);
 </script>
+<h1>Reddit Gamedev</h1>
+<script type="text/javascript">
+new rssdisplayer("gamedevdiv", "https://www.reddit.com/r/gamedev/new/.rss", 10);
+</script>
+
+<h1>Reddit Godot</h1>
+<script type="text/javascript">
+new rssdisplayer("godotdiv", "https://www.reddit.com/r/godot/new/.rss", 10);
+</script>
+
+<h1>Reddit LocalLLaMA</h1>
+<script type="text/javascript">
+new rssdisplayer("localllamadiv", "https://www.reddit.com/r/LocalLLaMA/new/.rss", 10);
+</script>
+
+<h1>Reddit Machine Learning</h1>
+<script type="text/javascript">
+new rssdisplayer("mldiv", "https://www.reddit.com/r/MachineLearning/new/.rss", 10);
+</script>
