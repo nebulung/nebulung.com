@@ -48,22 +48,22 @@ new rssdisplayer("polidiv", "https://www.reddit.com/r/politics/new/.rss", 10);
 
 <h1>Reddit AI</h1>
 <script type="text/javascript">
-new rssdisplayer("aidiv", "https://www.reddit.com/r/artificial/.rss", 10);
+new rssdisplayer("aidiv", "https://www.reddit.com/r/artificial/new/.rss", 10);
 </script>
 
 <h1>Reddit Technology</h1>
 <script type="text/javascript">
-new rssdisplayer("techdiv", "https://www.reddit.com/r/technology/.rss", 10);
+new rssdisplayer("techdiv", "https://www.reddit.com/r/technology/new/.rss", 10);
 </script>
 
 <h1>Reddit Science</h1>
 <script type="text/javascript">
-new rssdisplayer("redditsciencediv", "https://www.reddit.com/r/science/.rss", 10);
+new rssdisplayer("redditsciencediv", "https://www.reddit.com/r/science/new/.rss", 10);
 </script>
 
 <h1>Reddit Singularity</h1>
 <script type="text/javascript">
-new rssdisplayer("singdiv", "https://www.reddit.com/r/singularity/.rss", 10);
+new rssdisplayer("singdiv", "https://www.reddit.com/r/singularity/new/.rss", 10);
 </script>
 
 <h1>Scientific American</h1>
