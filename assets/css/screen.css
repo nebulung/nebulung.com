@@ -1135,3 +1135,51 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .drpdwn-inner { padding-bottom: 38px; }
 .drpdwn { background: #111e26 url('../images/mnbck.png') repeat; }
 @media (max-width: 480px) { .drpdwn { background-size: 100% auto; } }
+
+/* Pan/zoom lightbox (Dec 21 2026) — theme screenshots at 100% */
+.zoom-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #0e1920;
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-in;
+}
+.zoom-lightbox.open { display: block; }
+.zoom-lightbox img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.zoom-lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 2;
+    background: transparent;
+    border: 0;
+    color: #4a724e;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px 10px;
+}
+.zoom-lightbox-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: 'pixelmix', monospace;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #2e4e60;
+    pointer-events: none;
+}
+[data-zoom-src] { cursor: zoom-in; }
