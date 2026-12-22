@@ -171,6 +171,26 @@
                 timeRemaining.textContent = `-${formatTime(audioPlayer.duration)}`;
             }
         });
+
+        // --- Resume where you left off (this device only) ---
+        let currentKey = null;
+        let lastSave = 0;
+        function savePosition() {
+            if (!currentKey || !audioPlayer.duration) return;
+            const t = audioPlayer.currentTime;
+            if (t > 5 && t < audioPlayer.duration - 10) {
+                localStorage.setItem('podcast-pos:' + currentKey, String(Math.floor(t)));
+            } else if (t >= audioPlayer.duration - 10) {
+                localStorage.removeItem('podcast-pos:' + currentKey);
+            }
+        }
+        audioPlayer.addEventListener('timeupdate', () => {
+            const now = Date.now();
+            if (now - lastSave > 5000) { lastSave = now; savePosition(); }
+        });
+        audioPlayer.addEventListener('pause', savePosition);
+        audioPlayer.addEventListener('seeked', savePosition);
+        window.addEventListener('beforeunload', savePosition);
         async function loadPodcasts() {
             list.innerHTML = '';
             const batchSize = 4;
@@ -200,8 +220,20 @@
                                 <p class="time-ago">${timeAgo(latestEpisode.pubDate)}</p>
                             </div>
                         `;
+                        const savedPos = parseInt(localStorage.getItem('podcast-pos:' + latestEpisode.enclosure.link) || '0', 10);
+                        if (savedPos > 5) {
+                            item.querySelector('.time-ago').textContent += ' · resume at ' + formatTime(savedPos);
+                        }
                         item.addEventListener('click', () => {
+                            currentKey = latestEpisode.enclosure.link;
                             audioPlayer.src = latestEpisode.enclosure.link;
+                            const resumeAt = parseInt(localStorage.getItem('podcast-pos:' + currentKey) || '0', 10);
+                            if (resumeAt > 5) {
+                                audioPlayer.addEventListener('loadedmetadata', function seekOnce() {
+                                    audioPlayer.removeEventListener('loadedmetadata', seekOnce);
+                                    if (resumeAt < audioPlayer.duration - 10) audioPlayer.currentTime = resumeAt;
+                                });
+                            }
                             playerImg.src = podcastInfo.image;
                             playerTitle.textContent = latestEpisode.title;
                             playerPodcast.textContent = feedConfig.name;
