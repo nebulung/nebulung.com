@@ -35,4 +35,4 @@ htmly_type: post
 
 <img loading="lazy" decoding="async" style=" border: 0; opacity: 0.7; box-shadow: none;" src="/filez/images/BsAFpZg.png" />
 
-<img loading="lazy" decoding="async" style=" border: 0; opacity: 0.6; box-shadow: none;" src="/filez/images/WwevxGi.gif" />
+<img loading="lazy" decoding="async" style=" border: 0; opacity: 0.6; box-shadow: none;" src="/filez/images/WwevxGi.webp" />

@@ -1136,6 +1136,11 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 .drpdwn { background: #111e26 url('../images/mnbck.png') repeat; }
 @media (max-width: 480px) { .drpdwn { background-size: 100% auto; } }
 
+/* Closed search panel: out of the Tab order (Dec 23 2026). Hidden only once
+   the slide shut has finished; shown at once on opening so it can take focus. */
+.drpdwn { visibility: hidden; transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s; }
+.drpdwn--open { visibility: visible; transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+
 /* Pan/zoom lightbox (Dec 21 2026) — theme screenshots at 100% */
 .zoom-lightbox {
     display: none;
