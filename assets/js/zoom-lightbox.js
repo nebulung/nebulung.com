@@ -134,6 +134,9 @@
       Object.keys(pointers).length === 1;
     delete pointers[e.pointerId];
     lastDist = 0;
+    // After a pinch, pan on from where the remaining finger is now.
+    var rest = Object.keys(pointers);
+    if (rest.length === 1) { lastX = pointers[rest[0]].x; lastY = pointers[rest[0]].y; }
     if (wasTap && e.target !== closeBtn) {
       // Toggle between fit and 100% (natural size).
       if (scale <= fitScale + 0.001) setScale(1, e.clientX, e.clientY);

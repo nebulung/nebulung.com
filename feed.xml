@@ -10,10 +10,15 @@ layout: null
     <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    {%- comment %} Feed readers can't resolve root-relative links, so make them absolute. {% endcomment %}
+    {%- assign root = '/' | absolute_url %}
+    {%- assign src_d = 'src="' | append: root %}{% assign href_d = 'href="' | append: root %}{% assign poster_d = 'poster="' | append: root %}
+    {%- assign src_s = "src='" | append: root %}{% assign href_s = "href='" | append: root %}{% assign url_u = 'url(' | append: root %}{% assign url_s = "url('" | append: root %}
     {% for post in site.posts limit:20 %}
+    {%- assign body = post.content | replace: '="//', '="https://' | replace: "='//", "='https://" | replace: 'src="/', src_d | replace: 'href="/', href_d | replace: 'poster="/', poster_d | replace: "src='/", src_s | replace: "href='/", href_s | replace: 'url(/', url_u | replace: "url('/", url_s %}
     <item>
       <title>{{ post.title | xml_escape }}</title>
-      <description>{{ post.content | xml_escape }}</description>
+      <description>{{ body | xml_escape }}</description>
       <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
       <link>{{ post.url | absolute_url }}</link>
       <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>

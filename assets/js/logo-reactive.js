@@ -55,7 +55,10 @@
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
   }
   function stop() {
-    if (document.querySelector('audio:not([paused])')) return;
+    // paused is a property, not an attribute, so a CSS selector can't see it.
+    var playing = Array.prototype.some.call(document.querySelectorAll('audio'),
+      function (a) { return !a.paused && !a.ended; });
+    if (playing) return;
     if (raf) cancelAnimationFrame(raf);
     raf = null; level = 0;
     top.classList.remove('logo-reactive');

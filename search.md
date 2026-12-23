@@ -19,6 +19,7 @@ description: Search posts on nebulung.com.
   var box = document.getElementById('search-box');
   var out = document.getElementById('search-results');
   var index = null;
+  box.value = new URLSearchParams(location.search).get('q') || '';
   function render(q) {
     if (!index) { out.textContent = 'loading index…'; return; }
     q = q.trim().toLowerCase();
@@ -40,9 +41,7 @@ description: Search posts on nebulung.com.
     .then(function(r) { return r.json(); })
     .then(function(data) {
       index = data;
-      var q = new URLSearchParams(location.search).get('q') || '';
-      box.value = q;
-      render(q);
+      render(box.value);
     })
     .catch(function() { out.textContent = 'search index failed to load.'; });
   document.getElementById('search-form').addEventListener('submit', function(e) {
