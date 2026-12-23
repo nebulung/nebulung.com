@@ -139,3 +139,8 @@ new rssdisplayer("claudecodediv", "https://www.reddit.com/r/ClaudeCode/new/.rss"
 <script type="text/javascript">
 new rssdisplayer("aigamedevdiv", "https://www.reddit.com/r/aigamedev/new/.rss", 10);
 </script>
+
+<h1>Reddit ClaudeGameDev</h1>
+<script type="text/javascript">
+new rssdisplayer("claudegamedevdiv", "https://www.reddit.com/r/claudegamedev/new/.rss", 10);
+</script>
