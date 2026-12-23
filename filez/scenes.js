@@ -4,7 +4,7 @@ var scenes = {
   // ============================================================
   bedroom: {
     label: 'your bedroom — 3:57 am',
-    image: 'https://i.imgur.com/nj5imAz.png',
+    image: '/filez/images/nj5imAz.png',
     text: [
       'Your room. Blue light from the monitor. A Jolt Cola can on the desk, half empty, still cold. Your 14.4 modem is in the closet, phone cord snaked under the door so your mom won\'t hear the handshake screech.',
       'On the desk: a stack of printouts from Phrack issue 48, a red notebook full of phone numbers, and a Cap\'n Crunch whistle you keep as a trophy even though it\'s useless on digital switches.',
@@ -20,7 +20,7 @@ var scenes = {
   },
   notebook: {
     label: 'red notebook',
-    image: 'https://i.imgur.com/nj5imAz.png',
+    image: '/filez/images/nj5imAz.png',
     text: [
       'The red notebook. Three years of work. Every number you\'ve war-dialed. PBX systems for two hotels and a law firm. A backdoor login for the city library\'s catalog system — not useful, but yours.',
       'A printed copy of The Hacker Manifesto folded in the back. <span class="dim">"My crime is that of curiosity."</span>',
@@ -34,7 +34,7 @@ var scenes = {
   },
   stall: {
     label: 'ceiling — 11:52 pm',
-    image: 'https://i.imgur.com/nj5imAz.png',
+    image: '/filez/images/nj5imAz.png',
     text: [
       'You drink the Jolt. It\'s warm now. Flat. You look at the ceiling.',
       'Two years of probation. No computer. No modem. Not even a touch-tone phone — they gave your mom a rotary. You spent those years in the library. Back issues of 2600. <span class="dim">The Cuckoo\'s Egg</span>. Clifford Stoll\'s voice in your head: <span class="dim">"Hackers aren\'t criminals. They\'re explorers."</span>',
@@ -63,7 +63,7 @@ var scenes = {
   // ACT 2: THE CONNECTION (Rising Action)
   // ============================================================
   dialup: {
-    image: 'https://i.imgur.com/nj5imAz.png',
+    image: '/filez/images/nj5imAz.png',
     label: 'dialing...',
     text: [
       'You ease the closet door open. The modem sits on a towel to muffle vibration. You plug the phone cord, hold your breath, and type:',
@@ -88,7 +88,7 @@ var scenes = {
     onLoad: function() { addMomSuspicion(1); }
   },
   play_it_cool: {
-    image: 'https://i.imgur.com/jUwiUCt.png',
+    image: '/filez/images/jUwiUCt.png',
     label: '#vault',
     text: [
       '<span class="accent"><you></span> I got your message. I\'m here.',
@@ -101,7 +101,7 @@ var scenes = {
     choices: [{ letter: '\u2192', text: 'Choose a handle.', next: 'choose_handle' }]
   },
   drop_name: {
-    image: 'https://i.imgur.com/jUwiUCt.png',
+    image: '/filez/images/jUwiUCt.png',
     label: '#vault',
     text: [
       '<span class="accent"><you></span> I used to be kr0n1c. Some of you might know the name.',
@@ -121,7 +121,7 @@ var scenes = {
   },
   say_nothing: {
     label: '#vault',
-    image: 'https://i.imgur.com/jUwiUCt.png',
+    image: '/filez/images/jUwiUCt.png',
     text: [
       'You sit there. Fingers on the keys. Not typing.',
       '<span class="dim"><GL1TCH></span> hello?',

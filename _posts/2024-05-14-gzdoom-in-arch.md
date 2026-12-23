@@ -32,7 +32,7 @@ cd gzdoom && makepkg -si
 ```
 
 <!--more-->
-<div style="width: 570px; padding: 12px 0 0 7px; background: url(https://i.imgur.com/7OdEz98.png); background-position: right; background-repeat: no-repeat; opacity:1.0;">
+<div style="width: 570px; padding: 12px 0 0 7px; background: url(/filez/images/7OdEz98.png); background-position: right; background-repeat: no-repeat; opacity:1.0;">
 <a href="https://www.moddb.com/mods/freedoom-1-and-2-pack/downloads/freedoom-1-and-2-pack">FreeDoom WAD file</a>
 <br />
 <a href="https://www.moddb.com/mods/ashes-2063">Ashes 2063</a>

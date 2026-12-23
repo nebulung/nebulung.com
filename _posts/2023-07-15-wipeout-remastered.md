@@ -16,9 +16,9 @@ WipeOut gets unofficial remaster on PC with uncapped framerates, increased draw 
  - [WipEout Portable Collection](https://github.com/NR74W/WipEout-Mods "Compilation of both WipEout Pure and WipEout Pulse mods in a single game")
  - [WO3-Beta-Texturepack](https://github.com/Matsilagi/WO3-Beta-Texturepack "TA texture pack for the PAL version of Wipeout 3")
 
-<img loading="lazy" decoding="async" style="border: 0; opacity: 1.0; box-shadow: none; margin: -5px 0 -30px 0" src="https://i.imgur.com/R2bMHSX.png"/>
+<img loading="lazy" decoding="async" style="border: 0; opacity: 1.0; box-shadow: none; margin: -5px 0 -30px 0" src="/filez/images/R2bMHSX.png"/>
 
   [1]: https://github.com/wipeout-phantom-edition/wipeout-phantom-edition
   [2]: https://cdromance.com/psx-iso/wipeout-usa/
   [3]: https://archive.org/details/wipeout2097_soundtrack/06-The+Chemical+Brothers-Loops+of+Fury.flac
-  [4]: https://i.imgur.com/R2bMHSX.png
+  [4]: /filez/images/R2bMHSX.png

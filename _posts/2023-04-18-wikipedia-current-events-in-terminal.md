@@ -32,7 +32,7 @@ w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | less +/"$(date '
   bottom: 0;
   padding: 0;
   padding-top: 40px;
-  background: #0e1920 url(https://i.imgur.com/mZLfWl7.png);
+  background: #0e1920 url(/filez/images/mZLfWl7.png);
   background-size: 166px 166px;
   transition: all 0.3s ease;
   animation: animated-bg 100s linear infinite;

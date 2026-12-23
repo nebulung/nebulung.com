@@ -8,7 +8,7 @@ description: "Link to the SecKC MHN dashboard."
 htmly_type: post
 ---
 
-[<img loading="lazy" decoding="async" style="border: 0;  border-radius: 0; opacity: 1.0; box-shadow: none" src="https://i.imgur.com/PZh2P8b.png" />][1]
+[<img loading="lazy" decoding="async" style="border: 0;  border-radius: 0; opacity: 1.0; box-shadow: none" src="/filez/images/PZh2P8b.png" />][1]
 
 [https://mhn.h-i-r.net/dash][2]
 

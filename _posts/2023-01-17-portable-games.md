@@ -29,7 +29,7 @@ published: false
 </div>
 
 <div style="flex-shrink: 0;">
-<img loading="lazy" decoding="async" src="https://i.imgur.com/HioBkIN.png" width="188" height="188" alt="Nebulung logo" style="opacity: 0.9; border: none; box-shadow: none; margin-top: 50px; margin-right: 40px; max-width: 100%; height: auto;" />
+<img loading="lazy" decoding="async" src="/filez/images/HioBkIN.png" width="188" height="188" alt="Nebulung logo" style="opacity: 0.9; border: none; box-shadow: none; margin-top: 50px; margin-right: 40px; max-width: 100%; height: auto;" />
 </div>
 
 </div>

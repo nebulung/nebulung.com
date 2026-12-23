@@ -17,7 +17,7 @@ htmly_type: post
 
     wget -q "http://www.npr.org/programs/morning-edition/" -O-|grep "audio-module-listen"|grep ".mp3"|cut -d" -f4|grep -v "me_0"|while read mp3;do wget -P tmp "$mp3";done;cat tmp/* >npr.mp3
 
-    wget https://i.imgur.com/w4yXFyO.png && eyeD3 -a NPR -t "Morning Edition" -A "Morning Edition" --add-image "w4yXFyO.png:FRONT_COVER" npr.mp3 && rm w4yXFyO.png && mpv --no-resume-playback npr.mp3 &
+    wget https://nebulung.com/filez/images/w4yXFyO.png && eyeD3 -a NPR -t "Morning Edition" -A "Morning Edition" --add-image "w4yXFyO.png:FRONT_COVER" npr.mp3 && rm w4yXFyO.png && mpv --no-resume-playback npr.mp3 &
 
     exit 0
 

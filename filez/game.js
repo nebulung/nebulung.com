@@ -251,7 +251,7 @@ function validateHandle(raw) {
     labelEl.textContent = scene.label || '';
 
   var imgEl = document.getElementById('coSceneImage');
-  var sceneImg = scene.image || 'https://i.imgur.com/jUwiUCt.png';
+  var sceneImg = scene.image || '/filez/images/jUwiUCt.png';
     if (sceneImg) {
       if (!imgEl) {
         imgEl = document.createElement('img');

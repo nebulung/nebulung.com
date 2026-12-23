@@ -59,7 +59,7 @@ body {
 			transparent,
 			rgba(50, 0, 0, 0.25) 100%
 		),
-		url('https://i.imgur.com/xh8PFnW.jpg'); /* Add the paper texture */
+		url('/filez/images/xh8PFnW.jpg'); /* Add the paper texture */
 
 	background-blend-mode:overlay; /* Blend the texture with the background */
 	text-shadow: 1px 1px rgba(255, 255, 255, 0.6);

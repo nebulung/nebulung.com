@@ -12,9 +12,9 @@ htmly_type: post
   - [Github][2]
   - [Online demo][3]
 
-<img loading="lazy" decoding="async" style="border: 0; opacity:0.7; box-shadow: none;" src="https://i.imgur.com/Hhyiv99.png"
-  onmouseover="this.src='https://i.imgur.com/etQbyMO.png'"
-  onmouseout="this.src='https://i.imgur.com/Hhyiv99.png'"/>
+<img loading="lazy" decoding="async" style="border: 0; opacity:0.7; box-shadow: none;" src="/filez/images/Hhyiv99.png"
+  onmouseover="this.src='/filez/images/etQbyMO.png'"
+  onmouseout="this.src='/filez/images/Hhyiv99.png'"/>
 
 
   [1]: https://huggingface.co/papers/2306.05284

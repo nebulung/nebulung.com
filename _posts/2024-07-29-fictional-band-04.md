@@ -7,9 +7,9 @@ tags: ["art"]
 htmly_type: post
 ---
 
-<a href="/2024/07/fictional-band-04#more"><img loading="lazy" decoding="async" style="border: 0; opacity:1.0; box-shadow: none;" src="https://i.imgur.com/jtZ8o5X.png"
-  onmouseover="this.src='https://i.imgur.com/cHopaoU.png'"
-  onmouseout="this.src='https://i.imgur.com/jtZ8o5X.png'"/></a>
+<a href="/2024/07/fictional-band-04#more"><img loading="lazy" decoding="async" style="border: 0; opacity:1.0; box-shadow: none;" src="/filez/images/jtZ8o5X.png"
+  onmouseover="this.src='/filez/images/cHopaoU.png'"
+  onmouseout="this.src='/filez/images/jtZ8o5X.png'"/></a>
 
 <!--more-->
 
@@ -19,24 +19,24 @@ htmly_type: post
 </audio>
 </div>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/UbxTFfc.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/UbxTFfc.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/fm45Ie4.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/fm45Ie4.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.9; box-shadow: none;" src="https://i.imgur.com/mSzQprT.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.9; box-shadow: none;" src="/filez/images/mSzQprT.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/CKb2p6E.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/CKb2p6E.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/PrDh6Rs.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/PrDh6Rs.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/EwH6Ljc.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/EwH6Ljc.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/ii1NztO.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/ii1NztO.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/hCJhIT9.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/hCJhIT9.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/ymy1R3c.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/ymy1R3c.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/sSdXAOT.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/sSdXAOT.png" /></center>
 
-<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="https://i.imgur.com/i3U41gS.png" /></center>
+<center><img loading="lazy" decoding="async" style=" border: 0; opacity: 0.8; box-shadow: none;" src="/filez/images/i3U41gS.png" /></center>
