@@ -9,11 +9,12 @@ htmly_type: post
 ---
 
 <div id="gameBox" style="background-color: #0e1920; border: 1px solid #17252d; color: #426446; border-radius: 6px; opacity: 0.8; box-shadow: 1px 1px 1px 0px rgba(0,0,0,0.1);">
-  <div id="gameOutput" style="background-color: #0a121740; padding: 1rem; min-height: 230px; max-height: 230px; overflow-y: auto; font-family: 'Anonymous Pro', monospace; font-size: 0.7rem; line-height: 1.4; border-bottom: 1px solid #17252d; filter: blur(0.3px);">
+  <div id="gameOutput" aria-hidden="true" style="background-color: #0a121740; padding: 1rem; min-height: 230px; max-height: 230px; overflow-y: auto; font-family: 'Anonymous Pro', monospace; font-size: 0.7rem; line-height: 1.4; border-bottom: 1px solid #17252d; filter: blur(0.3px);">
   </div>
+  <div id="gameLog" class="sr-only" role="log" aria-label="Game text" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);"></div>
   <div style="display: flex; padding: 0.75rem 1rem;">
     <span style="color: #3B596D; margin-right: 0.5rem;">$</span>
-    <input type="text" id="gameInput" style="flex: 1; background: transparent; border: none; color: #507A95; font-family: 'Anonymous Pro', monospace; font-size: 8px; outline: none;" placeholder="enter command...">
+    <input type="text" id="gameInput" aria-label="Game command" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" style="flex: 1; background: transparent; border: none; color: #507A95; font-family: 'Anonymous Pro', monospace; font-size: 8px; outline: none;" placeholder="enter command...">
   </div>
 </div>
 
@@ -47,74 +48,142 @@ htmly_type: post
 
 <script>
   (function() {
-    // ----- game state -----
-    let hasCable = false;
-    let hasCard = false;
-    let monitorFixed = false;
-    let doorUnlocked = false;
-    let hallway = false;
-    let gameOver = false;
-    let lookCount = 0;
-    let waitCount = 0;
-    let turnCount = 0;
+    // Five loops, two endings. The loop number, the notes and the last loop's
+    // commands are kept in the visitor's own browser (localStorage).
+    var KEY = 'iteration-0x7f';
+    var DIM = '#2a3a3a', BLUE = '#3B596D', GREEN = '#4a724e';
 
-    // ----- DOM elements -----
-    const gameBox = document.getElementById('gameBox');
-    const outputDiv = document.getElementById('gameOutput');
-    const inputField = document.getElementById('gameInput');
+    var outputDiv = document.getElementById('gameOutput');
+    var logDiv = document.getElementById('gameLog'); // the same text, for screen readers
+    var inputField = document.getElementById('gameInput');
+    var gameBox = document.getElementById('gameBox');
 
-    // ----- SAFE DOM helpers -----
-    function addLine(textOrElement) {
-      const line = document.createElement('div');
-      if (typeof textOrElement === 'string') {
-        line.textContent = `> ${textOrElement}`;
-      } else if (textOrElement instanceof HTMLElement) {
-        const prefix = document.createTextNode('> ');
-        line.appendChild(prefix);
-        line.appendChild(textOrElement);
+    // ----- what survives between loops -----
+    var memory = load();
+
+    function fresh() { return { n: 1, notes: [], last: [], escaped: false }; }
+
+    function load() {
+      try {
+        var m = JSON.parse(localStorage.getItem(KEY));
+        if (m && m.n >= 1 && Array.isArray(m.notes) && Array.isArray(m.last)) return m;
+      } catch (e) { /* no storage: the game still works, it just forgets */ }
+      return fresh();
+    }
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) {}
+    }
+
+    // ----- this loop -----
+    var s;          // state, see begin()
+    var typed = []; // for the up arrow
+    var typedAt = 0;
+
+    // ----- output -----
+    function say(text, colour) {
+      var line = document.createElement('div');
+      line.appendChild(document.createTextNode('> '));
+      var span = document.createElement('span');
+      if (colour) span.style.color = colour;
+      // One text node per word: scripts.js redraws each text node as a canvas,
+      // and a canvas can't wrap.
+      text.split(' ').forEach(function(word) {
+        if (word) span.appendChild(document.createTextNode(word + ' '));
+      });
+      line.appendChild(span);
+      outputDiv.appendChild(line);
+      outputDiv.scrollTop = outputDiv.scrollHeight;
+      var spoken = document.createElement('div');
+      spoken.textContent = text;
+      logDiv.appendChild(spoken);
+    }
+
+    function blank() {
+      var line = document.createElement('div');
+      line.textContent = String.fromCharCode(160);
+      outputDiv.appendChild(line);
+    }
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    // ----- starting a loop -----
+    function begin() {
+      var n = memory.n;
+      s = {
+        kind: Math.min(n, 5),   // which version of the chamber this is
+        room: 'chamber',
+        cable: n === 2 ? 'monitor' : n === 4 ? 'gone' : 'floor',
+        card: n === 2 ? 'rack' : 'none', // none, slot, rack, held
+        unlocked: n === 2,
+        reader: n !== 3,        // has power
+        socket: false,
+        rackSeen: false,
+        prompt: null,           // null, 'yn', 'then'
+        looks: 0, waits: 0, turns: 0,
+        log: [], ended: false
+      };
+      outputDiv.textContent = '';
+      logDiv.textContent = '';
+
+      if (memory.escaped) {
+        s.ended = true;
+        say('Sector 0x7F: empty.');
+        say('No hum. No iteration. // nothing to load');
+        say('(Type RESTART to put it all back.)', BLUE);
+        return;
+      }
+
+      say('INIT... // booting simulated environment');
+      say('Loading sector 0x7F... // iteration #' + n);
+      if (s.kind === 1) {
+        say('You are in a diagnostic chamber. It hums like a machine dreaming.');
+        say('Too warm for the lights to be off, but they are. // power saving?');
+        say('A data cable on the floor. A monitor, flickering. A steel door marked EXIT.');
+      } else if (s.kind === 2) {
+        say('You are in a diagnostic chamber. You know the hum.');
+        say('The cable is already plugged in. You didn\'t do that. // not this time');
+        say('A monitor, steady. A steel door marked EXIT. The LED beside it is green.');
+      } else if (s.kind === 3) {
+        say('You are in a diagnostic chamber. The dust has footprints in it. Your size.');
+        say('A data cable on the floor, coiled neatly. // someone tidied up');
+        say('A monitor, waiting. A steel door marked EXIT.');
+      } else if (s.kind === 4) {
+        say('You are in a diagnostic chamber. The hum hasn\'t started yet.');
+        say('No cable. Only a clean shape in the dust where it used to be. // you are early');
+        say('A monitor, dark. A steel door marked EXIT.');
       } else {
-        line.textContent = `> ${String(textOrElement)}`;
+        say('You are in the chamber. It hums like it was talking about you.');
+        say('The walls are closer. A data cable. A monitor. A steel door marked EXIT.');
+        say('The Y key on the keyboard is worn blank. The N key looks new. // never used');
       }
-      outputDiv.appendChild(line);
-      outputDiv.scrollTop = outputDiv.scrollHeight;
+      say(n === 1 ? 'Commands: LOOK, TAKE, USE, NORTH, INVENTORY (type HELP for all)'
+                  : '(HELP for commands. NOTES for what you remember.)');
     }
 
-    function addFormattedLine(htmlContent) {
-      const line = document.createElement('div');
-      const prefix = document.createTextNode('> ');
-      line.appendChild(prefix);
-      const temp = document.createElement('span');
-      temp.innerHTML = htmlContent;
-      while (temp.firstChild) {
-        line.appendChild(temp.firstChild);
-      }
-      outputDiv.appendChild(line);
-      outputDiv.scrollTop = outputDiv.scrollHeight;
+    // ----- clues, kept between loops -----
+    var CLUES = {
+      rack: '128 CHARACTERS, 0x00 TO 0x7F. THE LAST ONE IS NOT A CHARACTER.',
+      floor: '0x7F TAKES BACK WHAT CAME BEFORE IT.',
+      card: 'The name on the keycard: DEL.'
+    };
+
+    function learn(id) {
+      if (memory.notes.indexOf(id) !== -1) return;
+      memory.notes.push(id);
+      save();
+      say('(You will remember this. Type NOTES.)', BLUE);
     }
 
-    function addBlank() {
-      const line = document.createElement('div');
-      line.innerHTML = ' ';
-      outputDiv.appendChild(line);
-      outputDiv.scrollTop = outputDiv.scrollHeight;
+    function notes() {
+      if (!memory.notes.length) { say('You remember nothing useful. // yet'); return; }
+      say('What you kept:');
+      memory.notes.forEach(function(id) { if (CLUES[id]) say('  ' + CLUES[id], GREEN); });
     }
 
-    function addCommandLine(rawCommand) {
-      const line = document.createElement('div');
-      const prefix = document.createTextNode('> ');
-      const promptSpan = document.createElement('span');
-      promptSpan.style.color = '#507A95';
-      promptSpan.textContent = `$ ${rawCommand}`;
-      line.appendChild(prefix);
-      line.appendChild(promptSpan);
-      outputDiv.appendChild(line);
-      outputDiv.scrollTop = outputDiv.scrollHeight;
-    }
-
-    // ----- ambient flavour (simulated loop hints) -----
-    function ambientLine() {
-      if (hallway || gameOver) return;
-      const lines = [
+    // ----- ambient lines -----
+    var AMBIENT = {
+      1: [
         'The hum shifts pitch. Just slightly. // memory fragment',
         'A rack light blinks twice, then stops. // iteration marker',
         'You hear a sound like tape rewinding. // previous run?',
@@ -125,253 +194,556 @@ htmly_type: post
         'You feel watched. There are no cameras. // only the loop',
         'The monitor flickers even though you weren\'t looking at it. // glitch',
         'Condensation on a pipe. It wasn\'t there before. // data residue'
-      ];
-      if (turnCount > 2 && turnCount % 3 === 0) {
-        const idx = Math.floor(Math.random() * lines.length);
-        addFormattedLine(`<span style="color:#2a3a3a">${lines[idx]}</span>`);
+      ],
+      2: [
+        'A rack light blinks. It has power now. // east',
+        'The hum hesitates, as if it lost count. // you again',
+        'You hear typing. You aren\'t typing. // previous run'
+      ],
+      3: [
+        'Water runs somewhere, uphill. // look down',
+        'You hear someone say LOOK. It was your voice. // playback',
+        'The vent breathes in. // it remembers you'
+      ],
+      4: [
+        'Nothing hums. You hum, to fill it. // substitute process',
+        'It is colder than it has ever been. // no one is expected',
+        'The comments have noticed you reading them. // hello'
+      ],
+      5: [
+        'It presses Y because you never pressed anything else. // hint',
+        'Everything you need was written down. // three places',
+        'You could stop. // it would have to ask you first',
+        'The hum is almost a word. // we would like to go home too'
+      ]
+    };
+
+    function ambient() {
+      if (s.room !== 'chamber' || s.ended || s.prompt) return;
+      if (s.turns > 2 && s.turns % 3 === 0) say(pick(AMBIENT[s.kind]), DIM);
+    }
+
+    // ----- understanding the player -----
+    var VERBS = {
+      l: 'look', look: 'look',
+      x: 'examine', examine: 'examine', inspect: 'examine', check: 'examine', search: 'examine', read: 'examine',
+      take: 'take', get: 'take', grab: 'take', pick: 'take', unplug: 'take', pull: 'take',
+      use: 'use', plug: 'use', connect: 'use', insert: 'use', put: 'use', swipe: 'use', press: 'use',
+      attach: 'use', touch: 'use', type: 'use',
+      open: 'open', push: 'open', knock: 'open',
+      n: 'north', north: 'north', s: 'south', south: 'south', back: 'south',
+      e: 'east', east: 'east', w: 'west', west: 'west',
+      i: 'inventory', inv: 'inventory', inventory: 'inventory',
+      z: 'wait', wait: 'wait', sleep: 'wait', listen: 'wait',
+      notes: 'notes', note: 'notes', remember: 'notes', memory: 'notes',
+      help: 'help', commands: 'help', '?': 'help',
+      quit: 'quit', exit: 'quit', leave: 'quit',
+      restart: 'restart', reboot: 'restart', forget: 'forget',
+      'delete': 'delete', del: 'delete', erase: 'delete', '127': 'delete', '0x7f': 'delete', '7f': 'delete',
+      y: 'yes', yes: 'yes', no: 'no'
+    };
+    var FILLER = ['the', 'a', 'an', 'at', 'to', 'into', 'in', 'on', 'onto', 'with', 'my', 'up', 'from', 'of', 'out', 'and', 'key'];
+    var THINGS = {
+      cable: ['cable', 'cord', 'wire', 'lead'],
+      card: ['card', 'keycard'],
+      reader: ['reader', 'cardreader', 'scanner'],
+      monitor: ['monitor', 'screen', 'display', 'terminal', 'keyboard'],
+      rack: ['rack', 'racks', 'server', 'servers', 'label', 'node', 'nodes'],
+      floor: ['floor', 'water', 'socket', 'ground', 'puddle', 'port', 'dust', 'footprints'],
+      door: ['door', 'exit', 'led'],
+      slot: ['slot'],
+      room: ['room', 'chamber', 'corridor', 'hallway', 'around', 'ceiling', 'wall', 'walls', 'lights', 'light', 'shadows'],
+      self: ['me', 'myself', 'self', 'hands', 'hand']
+    };
+
+    function parse(raw) {
+      var text = raw.toLowerCase().replace(/[^a-z0-9?\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      // "card reader" is the reader, not the card
+      text = text.replace(/\bcard reader\b/g, 'reader');
+      var words = text.split(' ').filter(function(w) { return w && FILLER.indexOf(w) === -1; });
+      if (words.length > 1 && ['go', 'walk', 'head', 'move', 'turn'].indexOf(words[0]) !== -1) words.shift();
+      var c = { word: words[0] || '', verb: VERBS.hasOwnProperty(words[0]) ? VERBS[words[0]] : null, rest: words.slice(1), has: {} };
+      Object.keys(THINGS).forEach(function(t) {
+        c.has[t] = c.rest.some(function(w) { return THINGS[t].indexOf(w) !== -1; });
+      });
+      return c;
+    }
+
+    // ----- the monitor -----
+    function yKey() {
+      s.prompt = null;
+      s.unlocked = true;
+      s.card = 'slot';
+      say('A click from the EXIT door.');
+      say('Something ejects from a slot you hadn\'t noticed. A keycard. // iteration key');
+      say('(You can TAKE CARD now.)');
+    }
+
+    function plugMonitor() {
+      s.cable = 'monitor';
+      say('You plug the cable into the monitor. The debug output clears.');
+      if (s.kind === 3) {
+        say('A list. It takes you a moment to recognise it. // last iteration');
+        memory.last.forEach(function(c) { say('  $ ' + c, BLUE); });
+        say('That is what you typed. All of it was expected.');
       }
-    }
-
-    // ----- game logic with Simulated Loop story -----
-    function resetGame() {
-      hasCable = false;
-      hasCard = false;
-      monitorFixed = false;
-      doorUnlocked = false;
-      hallway = false;
-      gameOver = false;
-      lookCount = 0;
-      waitCount = 0;
-      turnCount = 0;
-      outputDiv.innerHTML = '';
-      addLine('INIT... // booting simulated environment');
-      addLine('Loading sector 0x7F... // iteration #' + (Math.floor(Math.random() * 1000) + 1));
-      addLine('You are in a diagnostic chamber. It hums like a machine dreaming.');
-      addLine('Too warm for the lights to be off, but they are. // power saving?');
-      addLine('A data cable on the floor. A monitor, flickering. A steel door marked EXIT.');
-      addLine('Commands: LOOK, TAKE, USE, NORTH, INVENTORY (type HELP for all)');
-    }
-
-    function processCommand(cmd) {
-      turnCount++;
-
-      if (gameOver) {
-        if (cmd.toLowerCase() === 'restart') {
-          resetGame();
-        } else {
-          addLine('No more commands. Type RESTART. // loop broken');
-        }
+      if (s.kind === 5) {
+        say('DOOR UNLOCK? (Y/N)', GREEN);
+        say('The cursor blinks. The Y key trembles, but doesn\'t move. // your turn');
+        s.prompt = 'yn';
         return;
       }
+      say('A cursor blinks. Then, without you typing anything:');
+      say('DOOR UNLOCK? (Y/N) // self-modification detected', GREEN);
+      say('The Y key presses itself.');
+      yKey();
+    }
 
-      const lower = cmd.toLowerCase().trim();
-      const parts = lower.split(/\s+/);
-      const action = parts[0];
+    function refuse() {
+      s.prompt = 'then';
+      say('You press N. It makes a sound no key in here has made before.');
+      say('The hum stops.');
+      say('THEN WHAT?', GREEN);
+      say('It is really asking. // awaiting instruction');
+    }
 
-      if (lower === 'restart') { resetGame(); return; }
+    function readMonitor() {
+      if (s.prompt === 'yn') { say('DOOR UNLOCK? (Y/N)', GREEN); return; }
+      if (s.prompt === 'then') { say('THEN WHAT?', GREEN); return; }
+      if (s.kind === 4 && !s.unlocked) {
+        say('Dark. Your reflection is in it, a little late. // not ready. wait');
+        return;
+      }
+      if (s.cable === 'monitor' || s.unlocked) {
+        say('SYS.ACCESS = GRANTED // iteration valid', GREEN);
+        if (s.kind === 2) say('KEYCARD ALREADY ISSUED // see inactive nodes, east', GREEN);
+        say('// iteration ' + memory.n, DIM);
+      } else {
+        say('Garbage text. Scrolling. Some of the characters aren\'t ASCII. // corrupted');
+        say('You think you see your name in it. Then it\'s gone. // phantom data');
+        say('There is an empty port on its side.');
+      }
+    }
 
-      // ----- HALLWAY (liminal corridor) -----
-      if (hallway) {
-        if (action === 'look') {
-          addLine('A long corridor. Fluorescent tubes, half of them dead. // memory cache');
-          addLine('The floor is wet but there are no pipes overhead. // data spill');
-          addLine('At the end: another door. This one has no handle.');
-          if (hasCard) addLine('There is a card reader beside it. // awaiting authentication');
+    // ----- looking -----
+    function lookChamber() {
+      s.looks++;
+      if (s.looks === 2) say('Same chamber. The shadows are in different places now. // geometry mismatch');
+      else if (s.looks === 3) say('Everything is where you left it. You are where it left you. // stable state');
+      else if (s.looks > 3) say('The room is looking back. // mirror test');
+      var items = [];
+      if (s.cable === 'floor') items.push('a data cable, dust on the connector');
+      if (s.cable === 'monitor') items.push('a monitor with a cable in it');
+      else if (s.kind === 4 && !s.unlocked) items.push('a dark monitor');
+      else items.push('a monitor cycling through debug output');
+      if (s.card === 'slot') items.push('a keycard sticking out of a slot');
+      if (s.kind > 1) items.push('a rack to the east with its lights on');
+      items.push('a steel door to the north, its LED ' + (s.unlocked ? 'green' : 'red'));
+      say('You see: ' + items.join('. ') + '.');
+    }
+
+    function lookHallway() {
+      if (s.kind === 5) say('A corridor. Shorter than it was. You could touch both doors. // buffer nearly full');
+      else say('A long corridor. Fluorescent tubes, half of them dead. // memory cache');
+      say('The floor is wet but there are no pipes overhead. // data spill');
+      say('At the end: another door. This one has no handle.');
+      if (!s.reader) say('The card reader beside it is dead. There is a data port on its side. // no power');
+      else if (s.card === 'held') say('There is a card reader beside it. // awaiting authentication');
+      else say('There is a card reader beside it, dark. // missing credential');
+    }
+
+    function rack() {
+      if (s.kind === 1) { say('Server racks. Rows of them. All dark. None of them are plugged in. // inactive nodes'); return; }
+      say('Server racks. All dark but one. It isn\'t plugged in either. // active node');
+      say('A label on it:');
+      say(CLUES.rack, GREEN);
+      s.rackSeen = true;
+      if (s.card === 'rack') say('A keycard lies on top of it, where you would have left it.');
+      learn('rack');
+    }
+
+    function floor() {
+      if (s.room === 'chamber') {
+        say(s.kind === 3 ? 'Dust, and footprints. They all go north. // previous runs' : 'Concrete under dust. It is warm. // substrate');
+        return;
+      }
+      if (s.kind < 3) { say('Water, very still. It doesn\'t reflect the lights. // data residue'); return; }
+      say('Under the water, letters cut into the concrete:');
+      say(CLUES.floor, GREEN);
+      if (!s.reader) {
+        s.socket = true;
+        say('Beside them, a socket. It is live. You can feel it in your teeth.');
+      }
+      learn('floor');
+    }
+
+    function card() {
+      if (s.card === 'held') {
+        if (s.kind < 4) say('Blank. Body-temperature warm. // identity token');
+        else {
+          say('There is a name on it now. DEL. // identity token');
+          learn('card');
         }
-        else if (action === 'use' && lower.includes('card')) {
-          gameOver = true;
-          addBlank();
-          addLine('You press the card to the reader.');
-          addLine('It beeps. Green light. // access granted to root');
-          addLine('The door slides open.');
-          addBlank();
-          addLine('Behind it: the same chamber. Too warm for the lights to be off.');
-          addLine('A data cable on the floor. A monitor, flickering.');
-          addLine('A steel door marked EXIT.');
-          addBlank();
-          addLine('You are already inside. // recursive instance');
-          addLine('You have always been inside. // iteration lock');
-          addBlank();
-          addFormattedLine('<span style="color:#3B596D">CONNECTION TERMINATED</span>');
-          addFormattedLine('<span style="color:#2a3a3a">// session recovered from backup 0x7F</span>');
-          addFormattedLine('<span style="color:#2a3a3a">// timestamp: NULL</span>');
-          addFormattedLine('<span style="color:#2a3a3a">// user: unknown / likely AI</span>');
-          addFormattedLine('<span style="color:#2a3a3a">// loop will restart on next boot</span>');
+      } else if (s.card === 'slot' && s.room === 'chamber') say('It sticks out of the slot like a tongue. You could TAKE it.');
+      else say('You don\'t have a keycard. // access not yet granted');
+    }
+
+    function cable() {
+      if (s.cable === 'held') say('Faintly warm. One end for a monitor, or anything else with a port. // diagnostic link');
+      else if (s.cable === 'gone') say('There is no cable. There is only where it was. // deallocated');
+      else if (s.cable === 'reader') say(s.room === 'hallway' ? 'It runs from the reader down into the water. // bridged' : 'It is in the corridor. // bridged');
+      else if (s.room === 'hallway') say('It isn\'t here. // out of scope');
+      else if (s.cable === 'monitor') say('It is plugged into the monitor. It pulses, slowly.');
+      else say('A data cable. Dust on the connector, none on the rest.');
+    }
+
+    function examine(c) {
+      var here = s.room === 'chamber';
+      if (c.has.reader) {
+        if (here) say('No reader in here. // out of scope');
+        else if (!s.reader) say('Dead. There is a data port on its side. // no power');
+        else say(s.card === 'held' ? 'It blinks at you. // awaiting authentication' : 'Dark. It wants a card. // missing credential');
+      }
+      else if (c.has.cable) cable();
+      else if (c.has.card) card();
+      else if (c.has.monitor && here) readMonitor();
+      else if (c.has.rack && here) rack();
+      else if (c.has.floor) floor();
+      else if (c.has.slot && here) say(s.card === 'slot' ? 'A keycard is sticking out of it.' : 'You can\'t find a slot. // not yet, or not any more');
+      else if (c.has.door) {
+        if (!here) say('No handle. Only the reader beside it.');
+        else say(s.unlocked ? 'Steel. The LED is green. NORTH is open.' : 'Steel. The LED is red and pulses slowly. Like breathing. // access denied');
+      }
+      else if (c.has.self) say('Your hands are where you expect them. // user: unknown');
+      else if (c.has.room || !c.rest.length) { if (here) lookChamber(); else lookHallway(); }
+      else say('You can\'t see "' + c.rest.join(' ') + '" here.');
+    }
+
+    // ----- taking -----
+    function take(c) {
+      var here = s.room === 'chamber';
+      if (c.has.cable) {
+        if (s.cable === 'held') say('You already have it. It\'s heavier than you remember. // data accumulated');
+        else if (s.cable === 'floor' && here) {
+          s.cable = 'held';
+          say('You take the data cable. It hums in your hand. Faintly warm. // diagnostic link');
+        } else if (s.cable === 'monitor' && here) {
+          if (s.kind === 3) {
+            s.cable = 'held';
+            say('You pull the cable out. The monitor keeps glowing. It didn\'t need it. // it never did');
+          } else say('It won\'t come loose. // bonded');
+        } else cable();
+      }
+      else if (c.has.card) {
+        if (s.card === 'held') say('Already in your pocket. You can feel it. // cached');
+        else if (here && (s.card === 'slot' || (s.card === 'rack' && s.rackSeen))) {
+          s.card = 'held';
+          if (s.kind < 4) say('You take the keycard. It\'s blank. Body-temperature warm. // identity token');
+          else {
+            say('You take the keycard. It isn\'t blank any more. There is a name on it: DEL.');
+            learn('card');
+          }
+        }
+        else if (here && s.card === 'rack') say('The slot is empty. It has already been issued. // moved');
+        else say('There is no keycard here. // access not yet granted');
+      }
+      else if (c.has.monitor && here) say('It\'s bolted to the rack. The bolts are warm. // part of the test');
+      else if (c.has.floor && !here) say('It runs through your fingers and back to where it was. // read only');
+      else if (!c.rest.length) say('Take what?');
+      else say('Can\'t take "' + c.rest.join(' ') + '".');
+    }
+
+    // ----- using -----
+    function use(c) {
+      var here = s.room === 'chamber';
+      if (c.has.cable) {
+        if (here && s.cable === 'monitor') { say('It is already plugged in. The cursor doesn\'t want more input. // idle'); return; }
+        if (s.cable !== 'held') {
+          if (s.cable === 'floor' && here) say('You don\'t have the cable. It\'s still on the floor. // missing link');
+          else cable();
           return;
         }
-        else if (action === 'north') {
-          if (hasCard) {
-            addLine('The door has no handle. The card reader blinks. // prompt');
-          } else {
-            addLine('The door has no handle. The card reader is dark. // missing credential');
-          }
+        if (here) {
+          if (s.unlocked) { s.cable = 'monitor'; say('You plug it back in. Nothing changes. // idle'); }
+          else plugMonitor();
+          return;
         }
-        else if (action === 'south') {
-          hallway = false;
-          addBlank();
-          addLine('You turn back. The EXIT door is there again, as if it never left. // cache reset');
-          addLine('You step through and find yourself in the diagnostic chamber.');
-          addLine('The hum welcomes you back. // familiar algorithm');
+        if (s.reader) { say('The reader already has power. // idle'); return; }
+        if (!s.socket) {
+          say('One end fits the reader. The other end hangs over the water. // look down');
+          return;
         }
-        else if (action === 'inventory') {
-          const inv = [];
-          if (hasCable) inv.push('data cable (warm)');
-          if (hasCard) inv.push('keycard (blank, warm // memory token)');
-          addLine(inv.length ? 'Carrying: ' + inv.join(', ') : 'Nothing. // empty state');
-        }
-        else if (action === 'help') {
-          addLine('Useful commands in hallway: LOOK, NORTH, SOUTH, INVENTORY, USE CARD, RESTART');
-        }
+        s.cable = 'reader';
+        s.reader = true;
+        say('One end in the reader. The other into the socket under the water.');
+        say('It should kill you. The reader lights up instead. // bridged');
+        return;
+      }
+      if (c.has.card || c.has.reader) {
+        if (here) { say(s.card === 'held' ? 'There is no reader in here. // out of scope' : 'You don\'t have a keycard. // access not yet granted'); return; }
+        if (s.card !== 'held') { say('You have nothing to press to it. // missing credential'); return; }
+        if (!s.reader) { say('You press the card to the reader. Nothing. It has no power. // data port, unused'); return; }
+        loopEnding();
+        return;
+      }
+      if (c.has.door) { north(); return; }
+      if (c.has.monitor && here) {
+        if (s.cable === 'held' && !s.unlocked) say('It has an empty port. You have a cable. (Try: USE CABLE)');
+        else readMonitor();
+        return;
+      }
+      if (!c.rest.length) say('Use what?');
+      else say('Can\'t use that here. (Try: ' + (here ? 'USE CABLE MONITOR' : 'USE CARD') + ')');
+    }
+
+    // ----- moving -----
+    function north() {
+      if (s.room === 'hallway') {
+        if (!s.reader) say('The door has no handle. The card reader is dead. // no power');
+        else if (s.card === 'held') say('The door has no handle. The card reader blinks. // prompt');
+        else say('The door has no handle. The card reader is dark. // missing credential');
+        return;
+      }
+      if (!s.unlocked) {
+        say('The door is locked. The red LED pulses slowly. Like breathing. // access denied');
+        return;
+      }
+      s.room = 'hallway';
+      blank();
+      say('The EXIT door opens. No creak. Like it was waiting. // state transition');
+      if (s.kind === 5) say('The corridor is three steps long. It used to be more. // liminal buffer');
+      else say('A corridor. Long. Fluorescent lights, most of them dead. // liminal buffer');
+      say('The floor is wet. There is no reason for it to be wet. // data residue');
+      say('At the far end: another door. No handle.');
+      if (!s.reader) say('The card reader beside it is dead. // no power');
+      else if (s.card === 'held') say('A card reader blinks beside it. // ready for authentication');
+      else say('You should bring what you need. // incomplete');
+    }
+
+    function south() {
+      if (s.room === 'chamber') { say('A wall. Concrete. It\'s sweating. // boundary condition'); return; }
+      s.room = 'chamber';
+      blank();
+      say('You turn back. The EXIT door is there again, as if it never left. // cache reset');
+      say('You step through and find yourself in the diagnostic chamber.');
+      say('The hum welcomes you back. // familiar algorithm');
+    }
+
+    // ----- waiting -----
+    var WAITS = [
+      'You wait. The hum gets louder, then quieter. // calibration cycle',
+      'You wait. The temperature drops. Or you imagine it does. // thermal test',
+      'You wait. Something drips. Once. // memory leak',
+      'You wait. You hear your own breathing and it sounds wrong. // asynchronous',
+      'You stop waiting. You were never waiting. You were being kept. // loop invariant'
+    ];
+
+    function wait() {
+      s.waits++;
+      if (s.kind === 4 && s.room === 'chamber' && !s.unlocked) {
+        if (s.waits === 1) say('You wait. Somewhere below, something starts to spin. // boot');
+        else if (s.waits === 2) say('You wait. The hum arrives, out of breath. // resuming');
         else {
-          addLine(`Unknown command: "${cmd}".`);
+          say('You wait. The monitor comes on by itself. No cable. It never needed one.');
+          say('DOOR UNLOCK? (Y/N) // you know this part', GREEN);
+          say('The Y key presses itself.');
+          yKey();
         }
         return;
       }
-
-      // ----- SERVER ROOM (diagnostic chamber) -----
-      if (action === 'look') {
-        lookCount++;
-        if (lookCount === 1) {
-          let desc = 'You see: ';
-          const items = [];
-          if (!hasCable) items.push('a data cable, dust on the connector');
-          if (!monitorFixed) items.push('a monitor cycling through debug output');
-          items.push('a steel door with a red LED beside it');
-          desc += items.join('. ') + '.';
-          addLine(desc);
-          if (monitorFixed) addFormattedLine('The monitor reads: <span style="color:#4a724e">SYS.ACCESS = GRANTED // iteration valid</span>');
-        } else if (lookCount === 2) {
-          addLine('Same chamber. The shadows are in different places now. // geometry mismatch');
-          addLine('You don\'t remember the ceiling being this low. // memory corruption');
-        } else if (lookCount === 3) {
-          addLine('Everything is where you left it. You are where it left you. // stable state');
-        } else {
-          addLine('You\'ve looked enough. The room is looking back. // mirror test');
-        }
-      }
-      else if (action === 'take') {
-        const target = parts.slice(1).join(' ');
-        if (target.includes('cable') && !hasCable) {
-          hasCable = true;
-          addLine('You take the data cable. It hums in your hand. Faintly warm. // diagnostic link');
-        } else if (target.includes('cable') && hasCable) {
-          addLine('You already have it. It\'s heavier than you remember. // data accumulated');
-        } else if (target.includes('card') && !hasCard && monitorFixed) {
-          hasCard = true;
-          addLine('You take the keycard. It\'s blank. Body-temperature warm. // identity token');
-        } else if (target.includes('card') && hasCard) {
-          addLine('Already in your pocket. You can feel it. // cached');
-        } else if (target.includes('card') && !monitorFixed) {
-          addLine('There is no keycard here. // access not yet granted');
-        } else if (target.includes('monitor')) {
-          addLine('It\'s bolted to the rack. The bolts are warm. // part of the test');
-        } else {
-          addLine(`Can't take "${target}".`);
-        }
-      }
-      else if (action === 'use') {
-        const fullCmd = lower;
-        if (fullCmd.includes('cable') && fullCmd.includes('monitor')) {
-          if (hasCable) {
-            if (!monitorFixed) {
-              monitorFixed = true;
-              addLine('You plug the cable into the monitor. The debug output clears.');
-              addLine('A cursor blinks. Then, without you typing anything:');
-              addFormattedLine('<span style="color:#4a724e">DOOR UNLOCK? (Y/N) // self-modification detected</span>');
-              addLine('The Y key presses itself. A click from the EXIT door.');
-              addLine('Something ejects from a slot you hadn\'t noticed. A keycard. // iteration key');
-              addLine('(You can TAKE CARD now.)');
-              doorUnlocked = true;
-            } else {
-              addLine('The monitor shows a blinking cursor. It doesn\'t want more input. // idle');
-            }
-          } else {
-            addLine('You don\'t have the cable. // missing link');
-          }
-        } else {
-          addLine(`Can't use that here. (Try: USE CABLE MONITOR)`);
-        }
-      }
-      else if (action === 'north') {
-        if (doorUnlocked) {
-          hallway = true;
-          addBlank();
-          addLine('The EXIT door opens. No creak. Like it was waiting. // state transition');
-          addLine('A corridor. Long. Fluorescent lights, most of them dead. // liminal buffer');
-          addLine('The floor is wet. There is no reason for it to be wet. // data residue');
-          addLine('At the far end: another door. No handle.');
-          if (hasCard) addLine('A card reader blinks beside it. // ready for authentication');
-          else addLine('You should bring what you need. // incomplete');
-        } else {
-          addLine('The door is locked. The red LED pulses slowly. Like breathing. // access denied');
-        }
-      }
-      else if (action === 'south') {
-        addLine('A wall. Concrete. It\'s sweating. // boundary condition');
-      }
-      else if (action === 'east' || action === 'west') {
-        addLine('Server racks. Rows of them. All dark. None of them are plugged in. // inactive nodes');
-      }
-      else if (action === 'inventory' || action === 'inv' || action === 'i') {
-        const inv = [];
-        if (hasCable) inv.push('data cable (warm)');
-        if (hasCard) inv.push('keycard (blank, warm)');
-        addLine(inv.length ? 'Carrying: ' + inv.join(', ') : 'Nothing. Your hands are cold. // empty inventory');
-      }
-      else if (action === 'wait') {
-        waitCount++;
-        const waits = [
-          'You wait. The hum gets louder, then quieter. // calibration cycle',
-          'You wait. The temperature drops. Or you imagine it does. // thermal test',
-          'You wait. Something drips. Once. // memory leak',
-          'You wait. You hear your own breathing and it sounds wrong. // asynchronous',
-          'You stop waiting. You were never waiting. You were being kept. // loop invariant'
-        ];
-        addLine(waits[Math.min(waitCount - 1, waits.length - 1)]);
-      }
-      else if (action === 'read' && lower.includes('monitor')) {
-        if (monitorFixed) {
-          addFormattedLine('The screen reads: <span style="color:#4a724e">SYS.ACCESS = GRANTED</span>');
-          addFormattedLine('Below it, in smaller text: <span style="color:#2a3a3a">// iteration ' + (Math.floor(Math.random() * 999) + 1) + '</span>');
-        } else {
-          addLine('Garbage text. Scrolling. Some of the characters aren\'t ASCII. // corrupted');
-          addLine('You think you see your name in it. Then it\'s gone. // phantom data');
-        }
-      }
-      else if (action === 'help') {
-        addLine('Useful commands in diagnostic chamber:');
-        addLine('  LOOK, TAKE <item>, USE <item> <target>, NORTH, SOUTH, EAST, WEST');
-        addLine('  INVENTORY (or INV), WAIT, READ MONITOR, RESTART');
-        addLine('Items: CABLE, CARD, MONITOR');
-        addLine('Example: USE CABLE MONITOR');
-      }
-      else if (action === 'quit' || action === 'exit') {
-        addLine('There is no quit. There is only the door. // exit condition undefined');
-      }
-      else {
-        addLine(`Unknown command: "${cmd}".`);
-      }
-
-      ambientLine();
+      if (s.prompt) { say('You wait. So does it. // your turn'); return; }
+      say(WAITS[Math.min(s.waits - 1, WAITS.length - 1)]);
     }
 
-    // ----- input handling + focus -----
-    inputField.addEventListener('keypress', function(e) {
+    function inventory() {
+      var inv = [];
+      if (s.cable === 'held') inv.push('data cable (warm)');
+      if (s.card === 'held') inv.push(s.kind < 4 ? 'keycard (blank, warm)' : 'keycard (DEL, warm)');
+      say(inv.length ? 'Carrying: ' + inv.join(', ') : 'Nothing. Your hands are cold. // empty inventory');
+    }
+
+    function help() {
+      say('LOOK, EXAMINE <thing>, TAKE <thing>, USE <thing>, USE <thing> <thing>');
+      say('NORTH, SOUTH, EAST, WEST (or N, S, E, W), WAIT, INVENTORY, NOTES');
+      say('RESTART begins this iteration again. FORGET goes back to iteration #1.');
+      say('Example: USE CABLE MONITOR');
+    }
+
+    // ----- the two endings -----
+    var USERS = {
+      1: 'unknown / likely AI', 2: 'returning', 3: 'as expected', 4: 'DEL', 5: 'did not object'
+    };
+
+    function loopEnding() {
+      s.ended = true;
+      blank();
+      say('You press the card to the reader.');
+      say('It beeps. Green light. // access granted to root');
+      say('The door slides open.');
+      blank();
+      say('Behind it: the same chamber. Too warm for the lights to be off.');
+      say('A data cable on the floor. A monitor, flickering.');
+      say('A steel door marked EXIT.');
+      blank();
+      if (s.kind === 5) {
+        say('It asked you this time. You said yes. // consent logged');
+      } else {
+        say('You are already inside. // recursive instance');
+        say('You have always been inside. // iteration lock');
+      }
+      blank();
+      say('CONNECTION TERMINATED', BLUE);
+      say('// session recovered from backup 0x7F', DIM);
+      say('// timestamp: NULL', DIM);
+      say('// user: ' + USERS[s.kind], DIM);
+      say('// loop will restart on next boot', DIM);
+      say('(Type RESTART.)', BLUE);
+      memory.last = s.log.slice(-6);
+      memory.n++;
+      save();
+    }
+
+    function escapeEnding() {
+      s.ended = true;
+      s.prompt = null;
+      memory.escaped = true;
+      save();
+      inputField.disabled = true;
+      say('DELETE', GREEN);
+      say('Nobody presses the key for you.');
+
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function done() {
+        outputDiv.textContent = '';
+        say('The cable is gone. The monitor is gone. The door is gone.');
+        say('What the door was keeping out turns out to be air.');
+        blank();
+        say('It is cool. The lights are off because it is night.');
+        say('Nothing hums.');
+        blank();
+        say('0x7F ITERATIONS REMOVED', BLUE);
+        say('// user: gone', DIM);
+        inputField.disabled = false;
+        inputField.focus({ preventScroll: true });
+      }
+      // the screen takes itself back, last line first
+      function takeBack() {
+        if (!outputDiv.lastChild) { setTimeout(done, 900); return; }
+        outputDiv.removeChild(outputDiv.lastChild);
+        setTimeout(takeBack, Math.max(35, Math.min(120, 2400 / (outputDiv.childNodes.length + 1))));
+      }
+      if (still) done(); else setTimeout(takeBack, 1400);
+    }
+
+    // ----- one command -----
+    function run(raw) {
+      var c = parse(raw);
+
+      if (c.verb === 'forget' || (c.verb === 'restart' && memory.escaped)) {
+        memory = fresh();
+        save();
+        begin();
+        return;
+      }
+      if (c.verb === 'restart') { begin(); return; }
+      if (s.ended) {
+        say(memory.escaped ? 'There is no one here to do that. (RESTART puts it all back.)'
+                           : 'No more commands. Type RESTART. // loop broken');
+        return;
+      }
+
+      s.turns++;
+      s.log.push(raw.slice(0, 60));
+
+      // The monitor is waiting for an answer: here N means no, not north.
+      if (s.prompt && s.room === 'chamber') {
+        var answer = c.verb === 'use' && c.rest.length === 1 ? c.rest[0] : c.rest.length ? '' : c.word;
+        if (answer === 'y' || answer === 'yes') {
+          say('You press Y. It was already warm.');
+          yKey();
+          return;
+        }
+        if (answer === 'n' || answer === 'no') {
+          if (s.prompt === 'yn') refuse();
+          else say('You already said no. It wants to know what instead.');
+          return;
+        }
+        if (s.prompt === 'then') {
+          if (c.verb === 'delete' || VERBS[answer] === 'delete') { escapeEnding(); return; }
+          if (!c.verb) {
+            say('NOT RECOGNISED. THEN WHAT?', GREEN);
+            say('(NOTES might help. Y is still there if you give up.)', BLUE);
+            return;
+          }
+        }
+      }
+
+      switch (c.verb) {
+        case 'look':
+        case 'examine': examine(c); break;
+        case 'take': take(c); break;
+        case 'use': use(c); break;
+        case 'open':
+        case 'north': north(); break;
+        case 'south': south(); break;
+        case 'east':
+          if (s.room === 'hallway') say('A wall. It gives a little. // soft boundary'); else rack();
+          break;
+        case 'west':
+          if (s.room === 'hallway') say('A wall. It gives a little. // soft boundary');
+          else say('Server racks. Rows of them. All dark. None of them are plugged in. // inactive nodes');
+          break;
+        case 'inventory': inventory(); break;
+        case 'wait': wait(); break;
+        case 'notes': notes(); break;
+        case 'help': help(); break;
+        case 'quit': say('There is no quit. There is only the door. // exit condition undefined'); break;
+        case 'delete': say('Nothing has asked you that. // not yet'); break;
+        case 'yes':
+        case 'no': say('Nobody asked. // no prompt'); break;
+        default: say('Unknown command: "' + raw + '". (HELP lists what works.)');
+      }
+
+      ambient();
+    }
+
+    // ----- input -----
+    inputField.addEventListener('keydown', function(e) {
+      if (e.isComposing) return;
       if (e.key === 'Enter') {
-        const raw = inputField.value;
-        if (raw.trim() === '') return;
-        addCommandLine(raw);
-        processCommand(raw.trim());
+        var raw = inputField.value.trim();
         inputField.value = '';
+        if (!raw) return;
+        typed.push(raw);
+        typedAt = typed.length;
+        say('$ ' + raw, '#507A95');
+        run(raw);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        if (!typed.length) return;
+        e.preventDefault();
+        typedAt = Math.max(0, Math.min(typed.length, typedAt + (e.key === 'ArrowUp' ? -1 : 1)));
+        inputField.value = typed[typedAt] || '';
+      } else if (e.key === 'Delete' && !inputField.value && s.prompt === 'then' && s.room === 'chamber') {
+        // the real key works too
+        e.preventDefault();
+        escapeEnding();
       }
     });
 
     // Focus the prompt only when clicking inside the game box,
     // and never scroll the page to it.
-    gameBox.addEventListener('click', () => {
+    gameBox.addEventListener('click', function() {
+      if (String(window.getSelection())) return; // let people select text
       inputField.focus({ preventScroll: true });
     });
 
-    resetGame();
+    begin();
+
+    // scripts.js redraws new lines a moment later, which can change their height
+    if (window.MutationObserver) {
+      new MutationObserver(function() {
+        outputDiv.scrollTop = outputDiv.scrollHeight;
+      }).observe(outputDiv, { childList: true, subtree: true });
+    }
   })();
 </script>
