@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter2/
+moved_to: /akralith/chapter2/
+sitemap: false
+---
+
 ### **Chapter 2: The Forgotten Civilization**  
 
 ---

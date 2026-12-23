@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter28/
+moved_to: /akralith/chapter28/
+sitemap: false
+---
+
 ### **Chapter 28: The Ritual of Unmaking**  
 *(The Last Lie of the Etherbound)*  
 

@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter17/
+moved_to: /akralith/chapter17/
+sitemap: false
+---
+
 ### **Chapter 17: The Doom of the Forgotten**  
 
 ---

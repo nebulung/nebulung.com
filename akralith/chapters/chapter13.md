@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter13/
+moved_to: /akralith/chapter13/
+sitemap: false
+---
+
 ### **Chapter 13: The Bone Whistle**  
 
 ---

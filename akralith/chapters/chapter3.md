@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter3/
+moved_to: /akralith/chapter3/
+sitemap: false
+---
+
 ### Chapter 3: The Black Star and Its Influence
 
 #### **Introduction**  

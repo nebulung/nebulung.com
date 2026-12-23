@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter26/
+moved_to: /akralith/chapter26/
+sitemap: false
+---
+
 ### **Chapter 26: Marginal Notes and Annotations**  
 *(The Voices in the Void)*  
 

@@ -4,7 +4,7 @@ title: "NPR Morning Edition"
 date: 2022-10-19 11:56:15
 categories: ["linux"]
 tags: ["linux"]
-description: "Downloads the Morning Edition programs, combines, adds cover art and sends to media player #!/bin/bash wget -q"
+description: "Bash script that downloads the Morning Edition programs, combines them, adds cover art and plays the result."
 htmly_type: post
 ---
 

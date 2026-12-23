@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter7/
+moved_to: /akralith/chapter7/
+sitemap: false
+---
+
 ### **Chapter 7: The Elder Sign and Its Uses**
 
 ---

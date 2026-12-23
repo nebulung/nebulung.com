@@ -4,7 +4,7 @@ title: "SecKC MHN Globalization"
 date: 2023-05-15 20:46:26
 categories: ["web"]
 tags: ["hax"]
-description: "[][1] [https://mhn.h-i-r.net/dash][2] [1]: https://mhn.h-i-r.net/dash [2]: https://mhn.h-i-r.net/dash"
+description: "Link to the SecKC MHN dashboard."
 htmly_type: post
 ---
 

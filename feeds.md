@@ -5,8 +5,7 @@ permalink: /feeds/
 description: "RSS feeds"
 ---
 
-<script type="text/javascript" src="https://rss2json.com/gfapi.js"></script>
-<script type="text/javascript" src="/filez/rssdisplayer.js"></script>
+<script type="text/javascript" src="/filez/rssdisplayer.js?v=2"></script>
 
 <style>
 ul.custom-dots {

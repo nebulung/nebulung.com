@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter18/
+moved_to: /akralith/chapter18/
+sitemap: false
+---
+
 ### **Chapter 18: The Sunken City of R’lyeh**  
 
 ---

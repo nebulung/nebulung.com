@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter12/
+moved_to: /akralith/chapter12/
+sitemap: false
+---
+
 ### **Chapter 12: The Lantern of Lost Souls**
 
 ---

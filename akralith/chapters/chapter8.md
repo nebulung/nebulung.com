@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter8/
+moved_to: /akralith/chapter8/
+sitemap: false
+---
+
 ### Chapter 8: The Binding of the Hollowed Ones
 
 **Introduction**  

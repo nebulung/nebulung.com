@@ -4,7 +4,7 @@ title: "Interrupted Circle"
 date: 2026-12-18 15:51:36
 categories: ["games"]
 tags: ["mordun"]
-description: ""
+description: "There is a mark. An interrupted circle, with a single line entering it and ending inside."
 ---
 
 There is a mark. An interrupted circle, with a single line entering it and ending inside. It is not a code. It does not want to be solved.
@@ -24,7 +24,7 @@ That’s all you get for now.
 <svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="#d7e6ee"/></svg>
 </span>
 </span>
-<video preload="auto" playsinline webkit-playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #0d1820;">
+<video preload="metadata" playsinline webkit-playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: #0d1820;">
 <source src="{{ '/filez/opening_doom_wizard_720p.mp4' | relative_url }}" type="video/mp4">
 </video>
 </div>

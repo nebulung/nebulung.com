@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter6/
+moved_to: /akralith/chapter6/
+sitemap: false
+---
+
 ### **Chapter 6: The Great Old Ones**
 
 ---

@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter14/
+moved_to: /akralith/chapter14/
+sitemap: false
+---
+
 ### **Chapter 14: The Mirror of Truth**  
 
 ---  

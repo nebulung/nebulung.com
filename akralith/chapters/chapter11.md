@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter11/
+moved_to: /akralith/chapter11/
+sitemap: false
+---
+
 ## **Chapter 11: The Obsidian Shard**
 
 #### **Description**

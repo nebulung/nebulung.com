@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter15/
+moved_to: /akralith/chapter15/
+sitemap: false
+---
+
 ### **Chapter 15: The Whisperer’s Prophecies**  
 
 *"Where shadows speak, and the future devours its tail."*

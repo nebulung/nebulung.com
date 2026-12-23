@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter4/
+moved_to: /akralith/chapter4/
+sitemap: false
+---
+
 ### Chapter 4: Xal'tharoth, The Devourer of Ethers
 
 #### The Origins of the Devourer

@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter22/
+moved_to: /akralith/chapter22/
+sitemap: false
+---
+
 ### **Chapter 22: The Codex of the Etherbound**  
 
 ---

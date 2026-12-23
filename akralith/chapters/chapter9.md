@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter9/
+moved_to: /akralith/chapter9/
+sitemap: false
+---
+
 ### Chapter 9: The Summoning of the Whisperer
 
 **Introduction**  

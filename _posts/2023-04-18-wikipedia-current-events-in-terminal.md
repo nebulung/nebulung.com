@@ -4,7 +4,7 @@ title: "Wikipedia current events in terminal"
 date: 2023-04-18 21:00:38
 categories: ["linux"]
 tags: ["linux"]
-description: "Simple w3m -dump https://en.wikipedia.org/wiki/Portal:Current_events | less +/\"$(date '+%B %d')\" Filtered w3m -dump"
+description: "Read Wikipedia's current events in the terminal with w3m, simple or filtered."
 htmly_type: post
 ---
 

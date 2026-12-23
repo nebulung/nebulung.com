@@ -4,7 +4,7 @@ title: "AI Music Generation"
 date: 2023-07-23 18:02:21
 categories: ["web"]
 tags: ["AI", "web", "music"]
-description: "- [Simple and Controllable Music Generation][1] - [Github][2] - [Online demo][3] [1]: https://huggingface.co/papers/2306.05284 [2]:"
+description: "Simple and Controllable Music Generation: links to the MusicGen paper, code and online demo."
 htmly_type: post
 ---
 

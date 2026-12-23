@@ -4,7 +4,7 @@ title: "Youtube downloading with yt-dlp"
 date: 2023-05-03 16:10:26
 categories: ["linux"]
 tags: ["linux"]
-description: "Get yt-dlp sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/local/bin/yt-dlp sudo chmod a+rx /usr/local/bin/yt-dlp"
+description: "Commands for installing yt-dlp and downloading YouTube videos with the best audio and video."
 htmly_type: post
 ---
 

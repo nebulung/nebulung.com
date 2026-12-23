@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter16/
+moved_to: /akralith/chapter16/
+sitemap: false
+---
+
 ### **Chapter 16: The Signs of the Black Star**  
 
 ---

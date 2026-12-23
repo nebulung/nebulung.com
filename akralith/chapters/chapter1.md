@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter1/
+moved_to: /akralith/chapter1/
+sitemap: false
+---
+
 ### Chapter 1: The Ether and Its Breaches
 
 **Introduction**  

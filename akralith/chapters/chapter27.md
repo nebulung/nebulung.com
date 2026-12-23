@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter27/
+moved_to: /akralith/chapter27/
+sitemap: false
+---
+
 ### **Chapter 27: The True Nature of Xal’tharoth**  
 *(Revealed Under UV Light)*  
 

@@ -144,6 +144,26 @@
             const secs = Math.floor(seconds % 60);
             return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
         }
+        // Feeds are written by other people: their text only ever goes into the page
+        // as plain text, and only http(s) addresses are used. Never innerHTML.
+        function plainText(html) {
+            const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+            return doc.body.textContent.replace(/\s+/g, ' ').trim();
+        }
+        function safeUrl(address) {
+            try {
+                const parsed = new URL(plainText(address));
+                return /^https?:$/.test(parsed.protocol) ? parsed.href : null;
+            } catch (e) {
+                return null;
+            }
+        }
+        function textElement(tag, className, text) {
+            const el = document.createElement(tag);
+            el.className = className;
+            el.textContent = text;
+            return el;
+        }
         async function fetchPodcastData(rssUrl) {
             const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
             const response = await fetch(apiUrl);
@@ -210,23 +230,30 @@
                         const { data, feedConfig } = result;
                         const podcastInfo = data.feed;
                         const latestEpisode = data.items[0];
+                        const audioUrl = safeUrl(latestEpisode.enclosure && latestEpisode.enclosure.link);
+                        if (!audioUrl) return;
+                        const imageUrl = safeUrl(podcastInfo.image);
+                        const episodeTitle = plainText(latestEpisode.title);
                         const item = document.createElement('div');
                         item.className = 'podcast-item';
-                        item.innerHTML = `
-                            <img src="${podcastInfo.image}" alt="${feedConfig.name}">
-                            <div class="podcast-info">
-                                <p class="show-name">${feedConfig.name}</p>
-                                <h3 class="ep-title">${latestEpisode.title}</h3>
-                                <p class="time-ago">${timeAgo(latestEpisode.pubDate)}</p>
-                            </div>
-                        `;
+                        const image = document.createElement('img');
+                        if (imageUrl) image.src = imageUrl;
+                        image.alt = feedConfig.name;
+                        const info = document.createElement('div');
+                        info.className = 'podcast-info';
+                        info.append(
+                            textElement('p', 'show-name', feedConfig.name),
+                            textElement('h3', 'ep-title', episodeTitle),
+                            textElement('p', 'time-ago', timeAgo(latestEpisode.pubDate))
+                        );
+                        item.append(image, info);
                         const savedPos = parseInt(localStorage.getItem('podcast-pos:' + latestEpisode.enclosure.link) || '0', 10);
                         if (savedPos > 5) {
                             item.querySelector('.time-ago').textContent += ' · resume at ' + formatTime(savedPos);
                         }
                         item.addEventListener('click', () => {
                             currentKey = latestEpisode.enclosure.link;
-                            audioPlayer.src = latestEpisode.enclosure.link;
+                            audioPlayer.src = audioUrl;
                             const resumeAt = parseInt(localStorage.getItem('podcast-pos:' + currentKey) || '0', 10);
                             if (resumeAt > 5) {
                                 audioPlayer.addEventListener('loadedmetadata', function seekOnce() {
@@ -234,8 +261,8 @@
                                     if (resumeAt < audioPlayer.duration - 10) audioPlayer.currentTime = resumeAt;
                                 });
                             }
-                            playerImg.src = podcastInfo.image;
-                            playerTitle.textContent = latestEpisode.title;
+                            playerImg.src = imageUrl || '';
+                            playerTitle.textContent = episodeTitle;
                             playerPodcast.textContent = feedConfig.name;
                             playerBar.style.display = 'block';
                             audioPlayer.play();

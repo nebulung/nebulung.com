@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter23/
+moved_to: /akralith/chapter23/
+sitemap: false
+---
+
 ### **Chapter 23: The Fall of the Etherbound**  
 
 ---

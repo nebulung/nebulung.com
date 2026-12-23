@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter10/
+moved_to: /akralith/chapter10/
+sitemap: false
+---
+
 ### Chapter 10: The Warding of the Ether
 
 **Introduction**  

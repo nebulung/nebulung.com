@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter19/
+moved_to: /akralith/chapter19/
+sitemap: false
+---
+
 ### **Chapter 19: The Temple of the Forgotten**  
 
 ---

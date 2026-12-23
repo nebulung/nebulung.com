@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter21/
+moved_to: /akralith/chapter21/
+sitemap: false
+---
+
 ### **Chapter 21: The History of the Etherbound**  
 
 ---

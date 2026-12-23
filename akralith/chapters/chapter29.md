@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter29/
+moved_to: /akralith/chapter29/
+sitemap: false
+---
+
 ### **Chapter 29: The Whisperer’s Warning**  
 *(Revealed Under the Black Star’s Light)*  
 

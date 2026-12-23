@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter5/
+moved_to: /akralith/chapter5/
+sitemap: false
+---
+
 ### **Chapter 5: The Harbingers of the Void**
 
 ---

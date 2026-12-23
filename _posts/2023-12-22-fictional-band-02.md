@@ -4,7 +4,7 @@ title: "Fictional Band #02"
 date: 2023-12-22 14:22:42
 categories: ["art"]
 tags: ["art"]
-description: ".gallery-wrapper{ /*max-width:570px;*/ width:100%; margin:0 auto; padding:0 1em; display:grid; //grid-template-columns:repeat(5, 1fr);"
+description: "Fictional Band #02"
 htmly_type: post
 ---
 

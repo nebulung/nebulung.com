@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter25/
+moved_to: /akralith/chapter25/
+sitemap: false
+---
+
 ### **Chapter 25: Maps and Diagrams**  
 *(Beware the Cartographer’s Madness)*  
 

@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter24/
+moved_to: /akralith/chapter24/
+sitemap: false
+---
+
 ### **Chapter 24: Glossary of Terms**  
 *(From the Akralith’s Fractured Lexicon)*  
 

@@ -1,3 +1,10 @@
+---
+layout: akralith-moved
+permalink: /akralith/chapters/chapter20/
+moved_to: /akralith/chapter20/
+sitemap: false
+---
+
 ### **Chapter 20: The Whispering Woods**  
 
 ---
