@@ -134,3 +134,8 @@ new rssdisplayer("vibecodingdiv", "https://www.reddit.com/r/vibecoding/new/.rss"
 <script type="text/javascript">
 new rssdisplayer("claudecodediv", "https://www.reddit.com/r/ClaudeCode/new/.rss", 10);
 </script>
+
+<h1>Reddit AIGameDev</h1>
+<script type="text/javascript">
+new rssdisplayer("aigamedevdiv", "https://www.reddit.com/r/aigamedev/new/.rss", 10);
+</script>
