@@ -223,6 +223,11 @@ a:hover, a:focus { color: #4a724e; outline: 0; }
     background-repeat: repeat-x;
     animation: animatedBackground 28s linear infinite;
     z-index: 0;
+    -webkit-mask-image: url('../images/nebuheader2.png');
+    -webkit-mask-size: 100% 100%;
+    mask-image: url('../images/nebuheader2.png');
+    mask-size: 100% 100%;
+    mask-mode: luminance;
 }
 
 @media (prefers-reduced-motion: reduce) {
