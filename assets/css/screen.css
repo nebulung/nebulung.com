@@ -744,7 +744,10 @@ nav.pagination a:hover {
 
 .site-footer .inner {
     color: #223948;
+    line-height: 10px;
+    height: 10px;
 }
+.site-footer canvas { vertical-align: top !important; }
 
 footer.post-footer {
     background: transparent;
