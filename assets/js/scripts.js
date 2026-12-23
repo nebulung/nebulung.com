@@ -71,9 +71,10 @@ document.querySelectorAll('.gallery').forEach(function(gallery) {
             if (link) {
                 ['mouseenter', 'mouseleave', 'focus', 'blur'].forEach(function (ev) {
                     link.addEventListener(ev, function () {
-                        requestAnimationFrame(function () {
+                        /* color transitions over 0.15s; redraw after it settles */
+                        setTimeout(function () {
                             draw(canvas, text, getComputedStyle(parent).color, spacing);
-                        });
+                        }, 180);
                     });
                 });
             }
