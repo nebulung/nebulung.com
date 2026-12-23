@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap');
 /* =============================================================
    nebutheme / screen.css
    Rebuilt: mobile-first, no image assets, no jQuery dependency
@@ -85,7 +86,7 @@ html {
 body {
     background: #0e1920;
     color: #66767f;
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 13px;
     font-weight: 400;
     line-height: 1.5em;
@@ -409,7 +410,7 @@ h2.post-title {
 
 h1 {
     color: #586770;
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 16px;
     font-weight: 400;
     margin-top: 25px;
@@ -421,7 +422,7 @@ h1 {
 h2, h2.linkdiv {
     color: #33556a;
     margin-top: 0;
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 14px;
     font-weight: 600;
     text-transform: none;
@@ -518,7 +519,7 @@ a.read-more:hover {
 .post-excerpt,
 article.post,
 article.preview {
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 13px;
     line-height: 1.6em;
     color: #66767f;
@@ -528,7 +529,7 @@ article.preview {
 article.post.page .post-content,
 article.post.static .post-content,
 article.post.full .post-content {
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 13px;
     line-height: 1.6em;
     color: #66767f;
@@ -548,7 +549,7 @@ article.post.full .post-content {
 /* --- Blockquote --------------------------------------------- */
 blockquote {
     background-color: #122028;
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 13px;
     font-weight: 400;
     color: #3a4e5a;
@@ -610,7 +611,7 @@ pre {
 }
 
 code {
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 11px;
     font-weight: 400;
     color: #305746; /* fallback when background-clip:text is unsupported */
@@ -783,7 +784,7 @@ footer.post-footer {
 }
 
 .nebu-player__time {
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 10px;
     color: #273b47;
     white-space: nowrap;
@@ -919,7 +920,7 @@ footer.post-footer {
 .tab li {
     display: inline-block;
     color: #98958a;
-    font-family: 'Anonymous Pro', monospace;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 13px;
     padding: 2px 10px;
     margin: 0 2px 20px;
@@ -979,7 +980,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .drpdwn-inner input[type="text"][name="search"],
 .search-input {
     background: #0d1820; border: 1px solid #162732; border-radius: 4px;
-    color: #66767f; font-family: 'Anonymous Pro', monospace; font-size: 13px;
+    color: #66767f; font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 13px;
     padding: 7px 10px; outline: none;
 }
 .drpdwn-inner .search-input::placeholder, .search-input::placeholder { color: #33556a; }
@@ -994,7 +995,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .cat-list a { font-family: 'pixelmix', monospace; font-size: 8px; text-transform: uppercase; color: #2e4e60; }
 .cat-list a:hover { color: #4a724e; }
 
-h3 { color: #33556a; font-family: 'Anonymous Pro', monospace; font-size: 14px; }
+h3 { color: #33556a; font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 14px; }
 .post-tags { margin-top: 24px; color: #223948; font-size: 12px; }
 .post-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
             margin-top: 28px; padding-top: 16px;
@@ -1103,7 +1104,7 @@ table { max-width: 100%; display: block; overflow-x: auto; }
 }
 .drpdwn-inner .search-input {
     background: transparent; border: 0; box-shadow: none; outline: none;
-    font-family: 'Anonymous Pro', monospace; font-size: 12px;
+    font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 12px;
     color: #7fa0b5; padding: 0; text-transform: none;
 }
 .drpdwn-inner .search-input::placeholder { color: #273b47; }
