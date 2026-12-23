@@ -130,7 +130,7 @@ new rssdisplayer("godotdiv", "https://www.reddit.com/r/godot/new/.rss", 10);
 new rssdisplayer("localllamadiv", "https://www.reddit.com/r/LocalLLaMA/new/.rss", 10);
 </script>
 
-<h1>Reddit Machine Learning</h1>
+<h1>Reddit Claude Code</h1>
 <script type="text/javascript">
-new rssdisplayer("mldiv", "https://www.reddit.com/r/MachineLearning/new/.rss", 10);
+new rssdisplayer("claudecodediv", "https://www.reddit.com/r/ClaudeCode/new/.rss", 10);
 </script>
