@@ -139,7 +139,11 @@ html {
 
 /* --- Base --------------------------------------------------- */
 body {
-    background: #0e1920;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(38,64,80,0.35), rgba(0,0,0,0) 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.72 0 0 0 0 0.82 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+        #0e1920;
+    background-attachment: fixed, fixed, fixed;
     color: #66767f;
     font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 13px;
@@ -203,7 +207,7 @@ a:hover, a:focus { color: #4a724e; outline: 0; }
     width: 100%;
     max-width: 650px;
     height: auto;
-    background-color: #101c23;
+    background-color: transparent;
     /* No overflow:hidden — logo image bleeds below the strip naturally */
     position: relative;
     z-index: 1;
@@ -706,7 +710,7 @@ p code {
 
 /* --- Pagination --------------------------------------------- */
 nav.pagination {
-    background-color: #101c23;
+    background-color: transparent;
     text-align: center;
     margin: 0 auto;
     padding: 10px 0;
