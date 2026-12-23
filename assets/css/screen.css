@@ -1053,7 +1053,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 h3 { color: #33556a; font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 14px; }
 .post-tags { margin-top: 24px; color: #223948; font-size: 12px; }
 .post-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
-            margin-top: 28px; padding-top: 16px;
+            margin-top: 12px; padding-top: 10px;
             font-size: 12px; }
 .archive-cat { color: #33556a; font-size: 11px; }
 .search-hit { margin-bottom: 18px; }
