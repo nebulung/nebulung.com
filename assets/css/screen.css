@@ -1244,3 +1244,8 @@ table { max-width: 100%; display: block; overflow-x: auto; }
     pointer-events: none;
 }
 [data-zoom-src] { cursor: zoom-in; }
+
+/* Crisp pixel text: alpha-threshold filter removes anti-aliased edge pixels */
+#menul a, .site-footer {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='crisp'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/svg%3E#crisp");
+}
