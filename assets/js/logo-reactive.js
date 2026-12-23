@@ -1,6 +1,7 @@
 // Audio-reactive logo: while any <audio> on the page plays, the scrolling
 // texture behind the logo cutout speeds up with the bass and shifts hue.
-// Falls back silently if WebAudio is unavailable or the file is cross-origin.
+// Does nothing if WebAudio is unavailable. Audio from another site is left
+// alone unless its tag has crossorigin (see canAnalyse).
 (function () {
   var top = document.getElementById('top');
   if (!top || !window.AudioContext) return;
@@ -9,6 +10,16 @@
   var ctx = null, analyser = null, data = null, raf = null;
   var pos = 0, last = 0, level = 0;
   var hooked = new WeakSet();
+
+  // Browsers silence another site's audio once it goes through WebAudio,
+  // unless the tag has crossorigin and that site allows it (CORS).
+  function canAnalyse(audio) {
+    if (audio.crossOrigin !== null) return true;
+    var source = audio.querySelector('source');
+    var src = audio.currentSrc || audio.src || (source && source.src);
+    try { return new URL(src, location.href).origin === location.origin; }
+    catch (e) { return false; }
+  }
 
   function ensureGraph(audio) {
     if (!ctx) {
@@ -50,6 +61,7 @@
   }
 
   function start(audio) {
+    if (!canAnalyse(audio)) return;
     ensureGraph(audio);
     top.classList.add('logo-reactive');
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
