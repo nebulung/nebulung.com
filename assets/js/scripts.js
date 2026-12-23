@@ -46,7 +46,8 @@ document.querySelectorAll('.gallery').forEach(function(gallery) {
         while ((node = walker.nextNode())) {
             if (!node.nodeValue.trim()) continue;
             var parent = node.parentElement;
-            if (!parent || parent.closest('script,style,canvas,.sr-only')) continue;
+            if (!parent || parent.closest('script,style,canvas,.sr-only,pre,code,textarea')) continue;
+            if (getComputedStyle(parent).whiteSpace.indexOf('pre') === 0) continue;
             var cs = getComputedStyle(parent);
             if (cs.fontFamily.indexOf('pixelmix') === -1) continue;
             nodes.push(node);
