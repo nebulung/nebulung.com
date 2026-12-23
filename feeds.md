@@ -125,9 +125,9 @@ new rssdisplayer("gamedevdiv", "https://www.reddit.com/r/gamedev/new/.rss?limit=
 new rssdisplayer("godotdiv", "https://www.reddit.com/r/godot/new/.rss", 10);
 </script>
 
-<h1>Reddit LocalLLaMA</h1>
+<h1>Reddit Vibe Coding</h1>
 <script type="text/javascript">
-new rssdisplayer("localllamadiv", "https://www.reddit.com/r/LocalLLaMA/new/.rss", 10);
+new rssdisplayer("vibecodingdiv", "https://www.reddit.com/r/vibecoding/new/.rss", 10);
 </script>
 
 <h1>Reddit Claude Code</h1>
