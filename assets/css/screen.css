@@ -392,7 +392,7 @@ a:hover, a:focus { color: #4a724e; outline: 0; }
 
 .drpdwn-inner .search-button,
 .drpdwn-inner input[type="submit"] {
-    background: #0d1820;
+    background: #162732;
     border: 0px solid #162732;
     border-radius: 4px;
     color: #66767f60;
@@ -1068,8 +1068,8 @@ iframe, video, audio { max-width: 100%; }
 table { max-width: 100%; display: block; overflow-x: auto; }
 @media (max-width: 480px) {
     body { padding: 0.75em; }
-    #primary { padding: 24px 26px; background-size: 100% auto; margin-top: 0; }
-    .drpdwn { margin-top: -18px; }
+    #primary { padding: 24px 26px; background-size: 100% auto; margin-top: -18px; }
+    .drpdwn--open { margin-top: -18px; }
     #site-head { background-size: 100% auto; }
 }
 
