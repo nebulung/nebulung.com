@@ -10,7 +10,7 @@ description: "Lyrics as found. No further information available."
 
 <style>
 .lb-kicker{font-family:pixelmix,monospace;font-size:8px;letter-spacing:.25em;color:#4a724e;text-transform:uppercase}
-.lb-album{font-family:Georgia,serif;font-size:34px;color:#66767f;margin:6px 0 2px}
+.lb-album{font-family:Georgia,serif;font-size:34px;color:#33556a;margin:6px 0 2px}
 .lb-sub{font-style:italic;color:#5a6d77;margin:2px 0 18px}
 .lb-track{border-top:1px solid #162732;padding:10px 2px;cursor:pointer}
 .lb-num{font-family:pixelmix,monospace;font-size:8px;color:#4a724e;margin-right:10px}
@@ -445,10 +445,10 @@ Scars run deep, tattoos of the tortured,
 Lord blud reigns, a throne so distorted.
 Rusted crown gleams, eyes forever thwarted,
 Realm of the abyss, his court so morbid.</div></div>
-<img src="/filez/images/lord-blud-album.jpg" alt="Lord Blud album cover" style="display:block;max-width:100%;margin:22px auto 6px;opacity:1">
+<img id="lb-cover" src="/filez/images/lord-blud-album.jpg" alt="Lord Blud album cover" style="display:none;max-width:100%;margin:22px auto 6px;opacity:1">
 <div class="lb-foot">The album is not lying. It is incomplete.</div>
 <script>
-document.querySelectorAll('.lb-track').forEach(function(d){d.addEventListener('click',function(){var b=d.querySelector('.lb-lyrics');b.style.display=b.style.display==='block'?'none':'block';});});
+var tracks=document.querySelectorAll('.lb-track');tracks.forEach(function(d,i){d.addEventListener('click',function(){var b=d.querySelector('.lb-lyrics');var open=b.style.display!=='block';b.style.display=open?'block':'none';if(i===tracks.length-1){document.getElementById('lb-cover').style.display=open?'block':'none';}});});
 </script>
 
 </div>
