@@ -430,6 +430,7 @@ a:hover, a:focus { color: #4a724e; outline: 0; }
     height: 7px;
     max-width: 650px;
     background: transparent url('../images/btm.png');
+    background-size: 100% 100%;
     /* Replaces btm.png: a subtle border-only strip */
 }
 
