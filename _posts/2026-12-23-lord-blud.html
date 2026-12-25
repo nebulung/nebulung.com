@@ -7,21 +7,23 @@ tags: ["lyrics", "doom"]
 description: "Lyrics as found. No further information available."
 ---
 <div markdown="0">
-
 <style>
-.lb-kicker{font-family:pixelmix,monospace;font-size:8px;letter-spacing:.25em;color:#4a724e;text-transform:uppercase}
-.lb-album{font-family:Georgia,serif;font-size:34px;color:#33556a;margin:6px 0 2px}
-.lb-sub{font-style:italic;color:#5a6d77;margin:2px 0 18px}
-.lb-track{border-top:1px solid #162732;padding:10px 2px;cursor:pointer}
-.lb-num{font-family:pixelmix,monospace;font-size:8px;color:#4a724e;margin-right:10px}
-.lb-title{color:#33556a}
-.lb-plus{float:right;color:#3d525e;font-family:pixelmix,monospace;font-size:8px}
-.lb-lyrics{display:none;white-space:pre-wrap;line-height:1.7;padding:10px 0 4px 30px;color:#8fa3ad}
-.lb-foot{font-family:pixelmix,monospace;font-size:8px;letter-spacing:.15em;color:#3d525e;margin-top:18px;text-transform:uppercase}
+.lb-cover{position:relative;aspect-ratio:1;background:#000;border:1px solid #162732;overflow:hidden;font-family:Georgia,serif}
+.lb-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.lb-panel{position:absolute;inset:0;overflow:auto;padding:22px 24px;color:#e3ded0}
+.lb-kicker{font-family:pixelmix,monospace;font-size:8px;letter-spacing:.25em;color:#9fd0a4;text-transform:uppercase;text-shadow:0 1px 3px #000}
+.lb-sub{font-style:italic;color:#c3ccd0;margin:5px 0 16px;text-shadow:0 1px 3px #000}
+.lb-track{border-top:1px solid rgba(255,255,255,.22);padding:10px 2px;cursor:pointer;text-shadow:0 1px 3px #000}
+.lb-num{font-family:pixelmix,monospace;font-size:8px;color:#9fd0a4;margin-right:10px}
+.lb-plus{float:right;color:#c3ccd0;font-family:pixelmix,monospace;font-size:8px}
+.lb-lyrics{display:none;white-space:pre-wrap;line-height:1.7;padding:10px 0 4px 28px;color:#d5dde0}
+.lb-track.open .lb-lyrics{display:block}
+.lb-foot{font-family:pixelmix,monospace;font-size:8px;letter-spacing:.15em;color:#aeb9be;margin-top:16px;text-transform:uppercase;text-shadow:0 1px 3px #000}
 </style>
-
+<div class="lb-cover">
+<img src="/filez/images/lord-blud-album.jpg" alt="Lord Blud album cover">
+<div class="lb-panel">
 <div class="lb-kicker">Lord Blud</div>
-<div class="lb-album">The Album</div>
 <div class="lb-sub">Lyrics as found. No further information available.</div>
 <div class="lb-track"><span class="lb-num">01</span><span class="lb-title">Xal&#x27;tharoth</span><span class="lb-plus">+</span><div class="lb-lyrics">[Verse]
 
@@ -445,10 +447,10 @@ Scars run deep, tattoos of the tortured,
 Lord blud reigns, a throne so distorted.
 Rusted crown gleams, eyes forever thwarted,
 Realm of the abyss, his court so morbid.</div></div>
-<img id="lb-cover" src="/filez/images/lord-blud-album.jpg" alt="Lord Blud album cover" style="display:none;max-width:100%;margin:22px auto 6px;opacity:1">
-<div class="lb-foot">The album is not lying. It is incomplete.</div>
+<div class="lb-foot">Eight tracks &middot; click a title &middot; scroll inside the cover</div>
+</div>
+</div>
 <script>
-var tracks=document.querySelectorAll('.lb-track');tracks.forEach(function(d,i){d.addEventListener('click',function(){var b=d.querySelector('.lb-lyrics');var open=b.style.display!=='block';b.style.display=open?'block':'none';if(i===tracks.length-1){document.getElementById('lb-cover').style.display=open?'block':'none';}});});
+document.querySelectorAll('.lb-track').forEach(function(t){t.addEventListener('click',function(){var was=t.classList.contains('open');document.querySelectorAll('.lb-track').forEach(function(x){x.classList.remove('open');x.querySelector('.lb-plus').textContent='+'});if(!was){t.classList.add('open');t.querySelector('.lb-plus').textContent='\u2212'}})});
 </script>
-
 </div>
