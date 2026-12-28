@@ -666,9 +666,9 @@ pre {
     color: #172a2f;
 }
 
-code {
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    font-size: 11px;
+code, pre {
+    font-family: 'pixelmix', monospace;
+    font-size: 16px;
     font-weight: 400;
     color: #305746; /* fallback when background-clip:text is unsupported */
     -webkit-font-smoothing: none;
