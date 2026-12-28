@@ -126,7 +126,7 @@ htmly_type: post
 </style>
 
 <div class="hacker-text">
-<video autoplay muted loop playsinline>
+<video id="obsolete-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
 <source src="/filez/images/JpPH2kS.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
@@ -170,6 +170,15 @@ function typeWriter() {
 }
 
 // Start typing when page loads
+const obsoleteVideo = document.getElementById('obsolete-video');
+if (obsoleteVideo) {
+  obsoleteVideo.muted = true;
+  obsoleteVideo.defaultMuted = true;
+  const tryPlay = () => { const pr = obsoleteVideo.play(); if (pr) pr.catch(() => {}); };
+  tryPlay();
+  document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+  document.addEventListener('click', tryPlay, { once: true });
+}
 window.addEventListener('load', () => {
   setTimeout(typeWriter, 200); // Small delay before starting
 });
